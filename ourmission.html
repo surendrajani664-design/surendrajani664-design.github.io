@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8742971701886365"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#25134d">
+<meta name="description" content="Explore our mission to empower learners through digital, technology, business and life skills.">
+<title>Our Mission | My Website</title>
+
+<style>
+/* ========== DESIGN SYSTEM ========== */
+:root {
+  --bg: #faf9ff;
+  --surface: #ffffff;
+  --surface-soft: #f4f1ff;
+  --text: #1e1b4b;
+  --muted: #64748b;
+  --border: #e8e3f5;
+  --purple: #7c3aed;
+  --pink: #ec4899;
+  --cyan: #06b6d4;
+  --orange: #f97316;
+  --shadow: 0 18px 55px rgba(58, 37, 112, .08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+body.dark {
+  --bg: #101225;
+  --surface: #1c2038;
+  --surface-soft: #171b31;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --border: #383b5c;
+  --shadow: 0 18px 55px rgba(0, 0, 0, .2);
+}
+
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 3px;
+}
+
+.container { width: min(1200px, 90%); margin: auto; }
+.section { padding: 100px 0; }
+
+.section-head {
+  max-width: 740px;
+  margin: 0 auto 52px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 17px;
+  border-radius: 100px;
+  background: #f3e8ff;
+  color: #7e22ce;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-bottom: 19px;
+}
+
+.section-head h2 {
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.18;
+  letter-spacing: -1px;
+  margin-bottom: 17px;
+}
+
+.section-head p { color: var(--muted); }
+
+.gradient-text {
+  background: linear-gradient(90deg, #67e8f9, #fde68a, #f9a8d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(28, 17, 65, .97);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.nav-inner {
+  width: min(1200px, 90%);
+  min-height: 76px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  color: white;
+  font-size: 25px;
+  font-weight: 850;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.logo span {
+  background: linear-gradient(90deg, #67e8f9, #f9a8d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #e2dff4;
+  font-size: 13px;
+  font-weight: 650;
+  transition: color .25s;
+}
+
+.nav-links a:hover, .nav-links a.active { color: #f9a8d4; }
+
+.nav-actions { display: flex; gap: 10px; }
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.09);
+  color: white;
+  border-radius: 12px;
+  font-size: 21px;
+}
+
+.menu-btn { display: none; }
+
+/* ========== BUTTONS ========== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 26px;
+  border-radius: 13px;
+  font-weight: 750;
+  font-size: 14px;
+  transition: transform .3s, box-shadow .3s, background .3s;
+}
+
+.btn-primary {
+  background: linear-gradient(120deg, #f97316, #ec4899, #8b5cf6);
+  color: white;
+  box-shadow: 0 12px 30px rgba(236,72,153,.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(236,72,153,.35);
+}
+
+.btn-outline {
+  color: white;
+  border: 1px solid rgba(255,255,255,.4);
+  background: rgba(255,255,255,.07);
+}
+
+.btn-outline:hover { background: rgba(255,255,255,.17); }
+
+/* ========== HERO ========== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 105px 0 115px;
+  color: white;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(255,194,94,.22), transparent 35%),
+    radial-gradient(circle at 5% 90%, rgba(34,211,238,.23), transparent 38%),
+    linear-gradient(125deg, #21134f, #6330c5 52%, #c0268c);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.13);
+  right: -140px;
+  bottom: -170px;
+  pointer-events: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.hero-tag {
+  display: inline-block;
+  border: 1px solid rgba(255,255,255,.23);
+  background: rgba(255,255,255,.12);
+  border-radius: 50px;
+  padding: 9px 17px;
+  color: #fef08a;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 1px;
+  margin-bottom: 27px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 5vw, 67px);
+  letter-spacing: -2px;
+  line-height: 1.13;
+  margin-bottom: 25px;
+}
+
+.hero p {
+  color: #f0eaff;
+  font-size: 17px;
+  max-width: 560px;
+  margin-bottom: 34px;
+}
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 19px;
+  margin-top: 35px;
+  color: #e9d5ff;
+  font-size: 13px;
+}
+
+/* Dashboard */
+.dashboard {
+  padding: 23px;
+  border-radius: 27px;
+  border: 1px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.12);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 30px 75px rgba(25,10,65,.3);
+  animation: floating 6s ease-in-out infinite;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.dashboard-header strong { font-size: 15px; }
+
+.status {
+  background: rgba(52,211,153,.18);
+  color: #bbf7d0;
+  padding: 5px 10px;
+  border-radius: 30px;
+  font-size: 11px;
+}
+
+.dashboard-banner {
+  text-align: center;
+  padding: 28px 20px;
+  border-radius: 19px;
+  background: linear-gradient(135deg, #fb7185, #a855f7, #2563eb);
+}
+
+.dashboard-banner .rocket { font-size: 54px; }
+.dashboard-banner h3 { font-size: 23px; margin: 9px 0; }
+.dashboard-banner p { font-size: 12px; margin: 0; }
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  margin-top: 16px;
+}
+
+.dashboard-tile {
+  border-radius: 15px;
+  padding: 18px;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.1);
+}
+
+.dashboard-tile span { font-size: 25px; }
+.dashboard-tile h4 { font-size: 13px; margin-top: 7px; }
+
+/* ========== INTRODUCTION ========== */
+.intro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+
+.intro-card {
+  background: var(--surface);
+  padding: 39px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  transition: transform .3s;
+}
+
+.intro-card:hover { transform: translateY(-7px); }
+
+.intro-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: linear-gradient(90deg, #8b5cf6, #ec4899);
+}
+
+.intro-card:nth-child(2)::before {
+  background: linear-gradient(90deg, #06b6d4, #10b981);
+}
+
+.intro-icon {
+  display: grid;
+  place-items: center;
+  width: 67px;
+  height: 67px;
+  border-radius: 20px;
+  background: #f3e8ff;
+  font-size: 30px;
+  margin-bottom: 24px;
+}
+
+.intro-card:nth-child(2) .intro-icon { background: #ccfbf1; }
+.intro-card h3 { font-size: 25px; margin-bottom: 15px; }
+.intro-card p { color: var(--muted); }
+
+/* ========== SKILLS ========== */
+.skills-section {
+  background: var(--surface-soft);
+}
+
+.search-wrap {
+  max-width: 640px;
+  margin: 0 auto 27px;
+}
+
+.search-wrap input {
+  width: 100%;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 20px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.search-wrap input:focus { border-color: #a855f7; }
+
+.filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 38px;
+}
+
+.filter-btn {
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 10px 19px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.filter-btn:hover, .filter-btn.active {
+  color: white;
+  border-color: transparent;
+  background: linear-gradient(120deg, #8b5cf6, #ec4899);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.skill-card {
+  --accent: #8b5cf6;
+  --tint: #f3e8ff;
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 23px;
+  padding: 29px;
+  box-shadow: var(--shadow);
+  transition: transform .3s, box-shadow .3s;
+}
+
+.skill-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 48px rgba(88,51,140,.15);
+}
+
+.skill-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: var(--accent);
+}
+
+.skill-card[data-category="digital"] {
+  --accent: #ec4899; --tint: #fce7f3;
+}
+.skill-card[data-category="technology"] {
+  --accent: #0284c7; --tint: #e0f2fe;
+}
+.skill-card[data-category="business"] {
+  --accent: #f97316; --tint: #ffedd5;
+}
+.skill-card[data-category="communication"] {
+  --accent: #8b5cf6; --tint: #f3e8ff;
+}
+.skill-card[data-category="personal"] {
+  --accent: #059669; --tint: #d1fae5;
+}
+.skill-card[data-category="life"] {
+  --accent: #e11d48; --tint: #ffe4e6;
+}
+
+.skill-icon {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  border-radius: 18px;
+  background: var(--tint);
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.skill-card h3 { font-size: 21px; margin-bottom: 17px; }
+
+.skill-list { list-style: none; }
+.skill-list li { margin-bottom: 9px; }
+
+.skill-list a, .skill-list span {
+  display: block;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.skill-list a {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  transition: .25s;
+}
+
+.skill-list a::after { content: "↗"; color: var(--accent); }
+
+.skill-list a:hover {
+  color: var(--accent);
+  background: var(--tint);
+  transform: translateX(3px);
+}
+
+.skill-list span { color: var(--muted); }
+
+.skill-card[hidden], .skill-list li[hidden], #noResults[hidden] {
+  display: none !important;
+}
+
+#noResults {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+}
+
+/* ========== VISION ========== */
+.vision-box {
+  border-radius: 30px;
+  padding: 75px 40px;
+  text-align: center;
+  color: white;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(253,230,138,.25), transparent 35%),
+    linear-gradient(125deg, #6d28d9, #db2777, #f97316);
+  box-shadow: 0 25px 65px rgba(219,39,119,.18);
+}
+
+.vision-box .vision-icon { font-size: 60px; }
+.vision-box h2 { font-size: clamp(31px,4vw,46px); margin: 14px 0 20px; }
+.vision-box p { max-width: 740px; margin: auto; color: #fff1f8; }
+
+/* ========== COMMITMENT ========== */
+.commitment-section { background: var(--surface-soft); }
+
+.commitment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.commitment-card {
+  padding: 32px 25px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--accent);
+  border-radius: 20px;
+  transition: transform .3s;
+}
+
+.commitment-card:hover { transform: translateY(-7px); }
+.commitment-card span { font-size: 38px; }
+.commitment-card h3 { font-size: 19px; margin: 15px 0 8px; }
+.commitment-card p { font-size: 13px; color: var(--muted); }
+
+/* ========== CALL TO ACTION ========== */
+.join {
+  padding: 100px 20px;
+  color: white;
+  text-align: center;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(34,211,238,.25), transparent 35%),
+    linear-gradient(120deg, #312e81, #7c3aed, #db2777);
+}
+
+.join h2 { font-size: clamp(31px,4vw,48px); margin-bottom: 17px; }
+.join p { color: #f3e8ff; margin-bottom: 28px; }
+
+.join-steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 33px;
+}
+
+.join-steps span {
+  padding: 9px 17px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 50px;
+  background: rgba(255,255,255,.1);
+  font-size: 13px;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  padding: 70px 0 25px;
+  color: white;
+  background: linear-gradient(130deg, #180d35, #1e1b4b, #164e63);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 55px;
+  margin-bottom: 50px;
+}
+
+.footer-brand p {
+  color: #b8c1d8;
+  font-size: 14px;
+  margin-top: 17px;
+  max-width: 350px;
+}
+
+.footer h3 { margin-bottom: 18px; font-size: 16px; }
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 10px; }
+.footer-links a { color: #cbd5e1; font-size: 14px; }
+.footer-links a:hover { color: #f9a8d4; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.15);
+  padding-top: 24px;
+  color: #b8c1d8;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* ========== BACK TO TOP ========== */
+.back-top {
+  position: fixed;
+  right: 23px;
+  bottom: 23px;
+  z-index: 900;
+  width: 47px;
+  height: 47px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  color: white;
+  font-size: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: .3s;
+}
+
+.back-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ========== DARK MODE ========== */
+body.dark .eyebrow {
+  background: #33234e;
+  color: #e9d5ff;
+}
+
+body.dark .skill-list a,
+body.dark .skill-list span {
+  background: #282d49;
+}
+
+body.dark .skill-list a:hover {
+  background: #39365d;
+  color: #f5d0fe;
+}
+
+body.dark .skill-card,
+body.dark .intro-card,
+body.dark .commitment-card {
+  box-shadow: var(--shadow);
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes floating {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.js-ready .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1080px) {
+  .nav-links { gap: 14px; }
+  .skills-grid, .commitment-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-grid { gap: 35px; }
+}
+
+@media (max-width: 800px) {
+  .menu-btn { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 15px 5% 23px;
+    background: #21134f;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    box-shadow: 0 20px 35px rgba(0,0,0,.2);
+  }
+
+  .nav-links.open { display: flex; }
+  .nav-links a { display: block; padding: 12px 10px; }
+
+  .hero { padding: 75px 0; }
+  .hero-grid { grid-template-columns: 1fr; gap: 45px; }
+  .dashboard { max-width: 520px; margin: auto; }
+
+  .section { padding: 70px 0; }
+  .intro-grid, .skills-grid, .commitment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 35px; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 430px) {
+  .hero h1 { font-size: 38px; letter-spacing: -1px; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; }
+  .dashboard { padding: 15px; }
+  .intro-card, .skill-card { padding: 25px; }
+  .vision-box { padding: 50px 23px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-brand { grid-column: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js-ready .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+  <nav class="nav-inner" aria-label="Main navigation">
+    <a href="home.html" class="logo">My<span>Website.</span></a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="aboutus.html">About</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="language.html">Languages</a></li>
+      <li><a href="ourmission.html" class="active" aria-current="page">Our Mission</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button"
+        aria-label="Enable dark mode" aria-pressed="false">☾</button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button"
+        aria-label="Open navigation menu" aria-controls="navLinks"
+        aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+
+    <div>
+      <span class="hero-tag">✦ OUR PURPOSE • OUR PASSION</span>
+      <h1>
+        Empowering People.<br>
+        <span class="gradient-text">Creating Opportunities.</span>
+      </h1>
+      <p>
+        We believe everyone deserves the chance to learn valuable
+        skills, unlock creativity and build a meaningful future
+        in the digital world.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#skills" class="btn btn-primary">Explore Skills ↗</a>
+        <a href="#vision" class="btn btn-outline">Our Vision →</a>
+      </div>
+
+      <div class="hero-points">
+        <span>✓ Practical Learning</span>
+        <span>✓ Creative Growth</span>
+        <span>✓ New Opportunities</span>
+      </div>
+    </div>
+
+    <div class="dashboard" aria-label="Illustration of learning categories">
+      <div class="dashboard-header">
+        <strong>✦ Learning Ecosystem</strong>
+        <span class="status">● Keep Growing</span>
+      </div>
+
+      <div class="dashboard-banner">
+        <div class="rocket">🚀</div>
+        <h3>Learn. Create. Grow.</h3>
+        <p>Every new skill opens a new possibility.</p>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="dashboard-tile"><span>💻</span><h4>Digital Skills</h4></div>
+        <div class="dashboard-tile"><span>🖥️</span><h4>Technology</h4></div>
+        <div class="dashboard-tile"><span>📈</span><h4>Business</h4></div>
+        <div class="dashboard-tile"><span>🌱</span><h4>Personal Growth</h4></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOUNDATION -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">✦ OUR FOUNDATION</span>
+      <h2>Why We Do What We Do</h2>
+      <p>We believe practical knowledge, creativity and access to learning can transform opportunities.</p>
+    </div>
+
+    <div class="intro-grid">
+      <article class="intro-card reveal">
+        <div class="intro-icon">🌍</div>
+        <h3>Who We Are</h3>
+        <p>
+          Our mission is to empower students, freelancers, creators,
+          professionals and entrepreneurs with practical skills that
+          support careers, businesses, productivity and personal development.
+        </p>
+      </article>
+
+      <article class="intro-card reveal">
+        <div class="intro-icon">💡</div>
+        <h3>Why We Exist</h3>
+        <p>
+          Many talented people lack access to modern skills and opportunities.
+          We aim to bridge this gap by sharing knowledge, guidance and
+          learning resources that help people grow with confidence.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section skills-section" id="skills">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <span class="eyebrow">✦ EXPLORE LEARNING</span>
+      <h2>Discover Skills for Your Future</h2>
+      <p>Explore digital, technical, business, communication, personal development and life skills.</p>
+    </div>
+
+    <div class="search-wrap">
+      <input id="skillSearch" type="search"
+        placeholder="🔎 Search Python, SEO, Video Editing..."
+        aria-label="Search learning skills">
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter skill categories">
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Skills</button>
+      <button type="button" class="filter-btn" data-filter="digital" aria-pressed="false">🎨 Digital</button>
+      <button type="button" class="filter-btn" data-filter="technology" aria-pressed="false">💻 Technology</button>
+      <button type="button" class="filter-btn" data-filter="business" aria-pressed="false">📈 Business</button>
+      <button type="button" class="filter-btn" data-filter="communication" aria-pressed="false">🎤 Communication</button>
+      <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">🌱 Personal</button>
+      <button type="button" class="filter-btn" data-filter="life" aria-pressed="false">❤️ Life Skills</button>
+    </div>
+
+    <div class="skills-grid">
+
+      <article class="skill-card reveal" data-category="digital">
+        <div class="skill-icon">🎨</div>
+        <h3>Digital Skills</h3>
+        <ul class="skill-list">
+          <li><a href="videoediting.html">Video Editing</a></li>
+          <li><a href="graphicdesignenroll.html">Graphic Design</a></li>
+          <li><a href="contentcreation.html">Content Creation</a></li>
+          <li><a href="ytgrowth.html">YouTube Growth</a></li>
+          <li><a href="socialmediamarketingcourse.html">Social Media Marketing Course</a></li>
+          <li><a href="seo.html">SEO</a></li>
+          <li><a href="digitalbrand.html">Digital Branding</a></li>
+        </ul>
+      </article>
+
+      <article class="skill-card reveal" data-category="technology">
+        <div class="skill-icon">💻</div>
+        <h3>Technology Skills</h3>
+        <ul class="skill-list">
+          <li><a href="HTML &amp; CSS.html">HTML &amp; CSS</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+          <li><a href="reactjs.html">React JS</a></li>
+          <li><a href="nodejsfullcourse.html">Node JS</a></li>
+          <li><a href="mysqlpage.html">MySQL</a></li>
+          <li><a href="python.html">Python</a></li>
+          <li><a href="AI-TOOLS-COURSE.html">AI Tools</a></li>
+          <li><a href="cybersecurity.html">Cyber Security</a></li>
+        </ul>
+      </article>
+
+      <article class="skill-card reveal" data-category="business">
+        <div class="skill-icon">📈</div>
+        <h3>Business Skills</h3>
+        <ul class="skill-list">
+          <li><a href="entrepreneurship.html">Entrepreneurship</a></li>
+          <li><a href="freelancing.html">Freelancing</a></li>
+          <li><a href="projectmanagement.html">Project Management</a></li>
+          <li><a href="marketing.html">Marketing</a></li>
+          <li><a href="sales.html">Sales</a></li>
+          <li><a href="clienthandling.html">Client Handling</a></li>
+        </ul>
+      </article>
+
+      <article class="skill-card reveal" data-category="communication">
+        <div class="skill-icon">🎤</div>
+        <h3>Communication Skills</h3>
+        <ul class="skill-list">
+          <li><span>Public Speaking</span></li>
+          <li><span>Communication</span></li>
+          <li><span>Networking</span></li>
+          <li><span>Interview Skills</span></li>
+          <li><span>Professional Writing</span></li>
+        </ul>
+      </article>
+
+      <article class="skill-card reveal" data-category="personal">
+        <div class="skill-icon">🌱</div>
+        <h3>Personal Development</h3>
+        <ul class="skill-list">
+          <li><a href="finance.html">Financial Literacy</a></li>
+          <li><span>Time Management</span></li>
+          <li><span>Confidence Building</span></li>
+          <li><span>Problem Solving</span></li>
+          <li><span>Leadership</span></li>
+          <li><span>Goal Setting</span></li>
+          <li><span>Critical Thinking</span></li>
+        </ul>
+      </article>
+
+      <article class="skill-card reveal" data-category="life">
+        <div class="skill-icon">❤️</div>
+        <h3>Life Skills</h3>
+        <ul class="skill-list">
+          <li><span>Money Management</span></li>
+          <li><span>Healthy Lifestyle</span></li>
+          <li><span>Stress Management</span></li>
+          <li><span>Decision Making</span></li>
+          <li><span>Positive Mindset</span></li>
+          <li><span>Lifelong Learning</span></li>
+        </ul>
+      </article>
+
+    </div>
+
+    <p id="noResults" hidden aria-live="polite">
+      No matching skills found. Try another search or category.
+    </p>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="section" id="vision">
+  <div class="container">
+    <div class="vision-box reveal">
+      <div class="vision-icon">🌍</div>
+      <h2>Our Vision</h2>
+      <p>
+        To create a world where anyone can learn, grow, innovate and
+        pursue success regardless of their background. We envision
+        a future where practical knowledge, creativity and digital
+        opportunities are accessible to everyone.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- COMMITMENT -->
+<section class="section commitment-section" id="commitment">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">✦ OUR PROMISE</span>
+      <h2>Our Commitment to You</h2>
+      <p>Our guiding principles focus on useful learning, creativity and continuous growth.</p>
+    </div>
+
+    <div class="commitment-grid">
+      <article class="commitment-card reveal" style="--accent:#8b5cf6">
+        <span>📚</span><h3>Quality Learning</h3>
+        <p>Clear, useful and practical learning resources.</p>
+      </article>
+      <article class="commitment-card reveal" style="--accent:#ec4899">
+        <span>💼</span><h3>Career Growth</h3>
+        <p>Guidance for careers and freelancing opportunities.</p>
+      </article>
+      <article class="commitment-card reveal" style="--accent:#06b6d4">
+        <span>🚀</span><h3>Skill Development</h3>
+        <p>Practical knowledge that supports continuous improvement.</p>
+      </article>
+      <article class="commitment-card reveal" style="--accent:#f97316">
+        <span>🎨</span><h3>Creative Innovation</h3>
+        <p>Encouraging creativity, ideas and experimentation.</p>
+      </article>
+      <article class="commitment-card reveal" style="--accent:#10b981">
+        <span>🤝</span><h3>Supportive Community</h3>
+        <p>Promoting collaboration and shared learning.</p>
+      </article>
+      <article class="commitment-card reveal" style="--accent:#eab308">
+        <span>🌱</span><h3>Lifelong Learning</h3>
+        <p>Building confidence, curiosity and a growth mindset.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join">
+  <div class="container reveal">
+    <span class="hero-tag">✦ YOUR JOURNEY STARTS HERE</span>
+    <h2>Let's Build a Better Future Together</h2>
+    <p>Your success is our mission. Start exploring new skills today.</p>
+
+    <div class="join-steps">
+      <span>Learn</span>
+      <span>Create</span>
+      <span>Earn</span>
+      <span>Grow</span>
+      <span>Succeed</span>
+    </div>
+
+    <a href="#skills" class="btn btn-primary">Explore Learning Skills ↗</a>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="home.html" class="logo">My<span>Website.</span></a>
+        <p>
+          Empowering people through practical knowledge,
+          digital skills and creativity. Learn, create and grow.
+        </p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="service.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links">
+          <li><a href="ourmission.html">Our Mission</a></li>
+          <li><a href="language.html">Languages</a></li>
+          <li><a href="#skills">Learning Skills</a></li>
+          <li><a href="#vision">Our Vision</a></li>
+          <li><footer>
+  <a href="privacy-policy.html">Privacy Policy</a>
+  <a href="terms.html">Terms & Conditions</a>
+  <a href="disclaimer.html">Disclaimer</a>
+</footer></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="year">2026</span> My Website. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+
+<script>
+"use strict";
+
+/* ========== MOBILE NAVIGATION ========== */
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+function closeMenu() {
+  navLinks.classList.remove("open");
+  menuBtn.textContent = "☰";
+  menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.setAttribute("aria-label", "Open navigation menu");
+}
+
+menuBtn.addEventListener("click", () => {
+  const open = navLinks.classList.toggle("open");
+  menuBtn.textContent = open ? "✕" : "☰";
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label",
+    open ? "Close navigation menu" : "Open navigation menu");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeMenu();
+});
+
+document.addEventListener("click", event => {
+  if (!navLinks.contains(event.target) &&
+      !menuBtn.contains(event.target)) closeMenu();
+});
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 800) closeMenu();
+});
+
+/* ========== DARK MODE ========== */
+const themeBtn = document.getElementById("themeBtn");
+
+function updateTheme() {
+  const dark = document.body.classList.contains("dark");
+  themeBtn.textContent = dark ? "☀" : "☾";
+  themeBtn.setAttribute("aria-pressed", String(dark));
+  themeBtn.setAttribute("aria-label",
+    dark ? "Enable light mode" : "Enable dark mode");
+}
+
+themeBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  updateTheme();
+});
+updateTheme();
+
+/* ========== LIVE SEARCH AND FILTER ========== */
+const search = document.getElementById("skillSearch");
+const cards = document.querySelectorAll(".skill-card");
+const filterBtns = document.querySelectorAll(".filter-btn");
+const noResults = document.getElementById("noResults");
+
+let activeCategory = "all";
+
+function filterSkills() {
+  const query = search.value.trim().toLowerCase();
+  let visibleCards = 0;
+
+  cards.forEach(card => {
+    const categoryMatch =
+      activeCategory === "all" ||
+      card.dataset.category === activeCategory;
+
+    let matchingItems = 0;
+
+    card.querySelectorAll(".skill-list li").forEach(item => {
+      const matches = item.textContent.toLowerCase().includes(query);
+      item.hidden = !matches;
+      if (matches) matchingItems++;
+    });
+
+    const visible = categoryMatch && matchingItems > 0;
+    card.hidden = !visible;
+    if (visible) visibleCards++;
+  });
+
+  noResults.hidden = visibleCards > 0;
+}
+
+search.addEventListener("input", filterSkills);
+
+filterBtns.forEach(button => {
+  button.addEventListener("click", () => {
+    activeCategory = button.dataset.filter;
+
+    filterBtns.forEach(btn => {
+      const selected = btn === button;
+      btn.classList.toggle("active", selected);
+      btn.setAttribute("aria-pressed", String(selected));
+    });
+
+    filterSkills();
+  });
+});
+
+/* ========== SCROLL REVEAL ========== */
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+if ("IntersectionObserver" in window && !reducedMotion) {
+  const revealItems = document.querySelectorAll(".reveal");
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.documentElement.classList.add("js-ready");
+  revealItems.forEach(item => observer.observe(item));
+}
+
+/* ========== BACK TO TOP ========== */
+const backTop = document.getElementById("backTop");
+
+function updateBackTop() {
+  backTop.classList.toggle("show", window.scrollY > 400);
+}
+
+window.addEventListener("scroll", updateBackTop, { passive: true });
+updateBackTop();
+
+backTop.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: reducedMotion ? "auto" : "smooth"
+  });
+});
+
+/* ========== COPYRIGHT ========== */
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>

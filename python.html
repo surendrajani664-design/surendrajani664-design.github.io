@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8742971701886365"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172554">
+<meta name="description" content="Learn Python programming from beginner to advanced with simple English explanations, practical examples, exercises and projects.">
+<title>Python Complete Course | MyWebsite</title>
+
+<style>
+/* ===============================
+   GLOBAL DESIGN
+================================ */
+
+:root {
+  --bg: #f6f8ff;
+  --card: #ffffff;
+  --soft: #eef3ff;
+  --text: #192744;
+  --muted: #64748b;
+  --border: #e0e7f3;
+  --blue: #2563eb;
+  --purple: #7c3aed;
+  --cyan: #0891b2;
+  --yellow: #facc15;
+  --shadow: 0 15px 45px rgba(27,57,110,.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+body.dark {
+  --bg: #0d1629;
+  --card: #19263e;
+  --soft: #1b3050;
+  --text: #f1f5f9;
+  --muted: #b8c7d9;
+  --border: #34445d;
+  --shadow: 0 15px 45px rgba(0,0,0,.2);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(1200px, 92%);
+  margin: auto;
+}
+
+.section {
+  padding: 90px 0;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 50px;
+}
+
+.section-label {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 8px 18px;
+  border-radius: 40px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  font-size: clamp(29px, 4vw, 44px);
+  line-height: 1.2;
+  margin-bottom: 17px;
+}
+
+.section-heading p {
+  color: var(--muted);
+}
+
+/* ===============================
+   NAVIGATION
+================================ */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(13,27,57,.97);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.nav-inner {
+  width: min(1200px,92%);
+  min-height: 76px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  color: white;
+  font-size: 25px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: #67e8f9;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #dbeafe;
+  font-size: 14px;
+  font-weight: 650;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: #fde68a;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 12px;
+  background: rgba(255,255,255,.1);
+  color: white;
+  font-size: 21px;
+}
+
+.menu-btn {
+  display: none;
+}
+
+/* ===============================
+   BUTTONS
+================================ */
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 26px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 750;
+  transition: .3s;
+}
+
+.btn-primary {
+  background: linear-gradient(120deg,#facc15,#f59e0b);
+  color: #172554;
+  box-shadow: 0 12px 30px rgba(250,204,21,.2);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(255,255,255,.4);
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+}
+
+/* ===============================
+   HERO
+================================ */
+
+.hero {
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(250,204,21,.18),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(34,211,238,.18),
+      transparent 35%
+    ),
+    linear-gradient(
+      125deg,
+      #102047,
+      #1d4ed8,
+      #6d28d9
+    );
+
+  color: white;
+  padding: 105px 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 9px 18px;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 40px;
+  color: #fde68a;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(40px,5vw,68px);
+  line-height: 1.13;
+  letter-spacing: -2px;
+  margin-bottom: 25px;
+}
+
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    #fde68a,
+    #67e8f9,
+    #f9a8d4
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: #e0e7ff;
+  font-size: 17px;
+  margin-bottom: 33px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hero-points {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 33px;
+  color: #bfdbfe;
+  font-size: 13px;
+}
+
+/* ===============================
+   HERO CODE EDITOR
+================================ */
+
+.editor {
+  background: #101827;
+  border: 1px solid #43536b;
+  border-radius: 23px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(0,0,0,.25);
+  animation: floating 6s ease-in-out infinite;
+}
+
+.editor-top {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  background: #1e293b;
+  padding: 15px 20px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.red { background: #fb7185; }
+.yellow { background: #fbbf24; }
+.green { background: #34d399; }
+
+.editor-name {
+  margin-left: auto;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.editor pre {
+  padding: 25px;
+  color: #a5f3fc;
+  font: 14px/1.9 Consolas,monospace;
+  overflow-x: auto;
+}
+
+/* ===============================
+   OVERVIEW
+================================ */
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 22px;
+}
+
+.overview-card {
+  background: var(--card);
+  padding: 30px 20px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: .3s;
+}
+
+.overview-card:hover {
+  transform: translateY(-7px);
+}
+
+.overview-card .icon {
+  font-size: 39px;
+}
+
+.overview-card h3 {
+  margin: 13px 0 6px;
+  font-size: 19px;
+}
+
+.overview-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ===============================
+   BASIC EXPLANATIONS
+================================ */
+
+.basics-section {
+  background: var(--soft);
+}
+
+.basics-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+}
+
+.basic-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  transition: .3s;
+}
+
+.basic-card:hover {
+  transform: translateY(-7px);
+}
+
+.basic-card .icon {
+  font-size: 40px;
+  margin-bottom: 18px;
+}
+
+.basic-card h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.basic-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ===============================
+   LEARNING ROADMAP
+================================ */
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+}
+
+.roadmap-card {
+  background: var(--card);
+  padding: 33px;
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--accent);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.roadmap-number {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  color: var(--accent);
+  border-radius: 15px;
+  font-weight: 850;
+  margin-bottom: 20px;
+}
+
+.roadmap-card h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.roadmap-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ===============================
+   COURSE LAYOUT
+================================ */
+
+.course-section {
+  background: var(--soft);
+}
+
+.course-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0,1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 92px;
+  background: var(--card);
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.sidebar h3 {
+  margin-bottom: 15px;
+}
+
+.progress-track {
+  height: 11px;
+  background: var(--border);
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #2563eb,
+    #06b6d4,
+    #facc15
+  );
+  transition: width .3s;
+}
+
+.progress-text {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 13px;
+  margin: 22px 0;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.lesson-nav {
+  list-style: none;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.lesson-nav a {
+  display: block;
+  padding: 10px;
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.lesson-nav a:hover {
+  background: var(--soft);
+  color: var(--blue);
+}
+
+/* ===============================
+   LESSON CARDS
+================================ */
+
+.lesson-list {
+  display: grid;
+  gap: 25px;
+}
+
+.lesson-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.lesson-head {
+  background: var(--soft);
+  padding: 27px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lesson-head small {
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.lesson-head h3 {
+  font-size: 24px;
+  margin: 8px 0;
+}
+
+.lesson-head p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.lesson-body {
+  padding: 28px;
+}
+
+.lesson-body h4 {
+  font-size: 18px;
+  margin: 23px 0 10px;
+}
+
+.lesson-body h4:first-child {
+  margin-top: 0;
+}
+
+.lesson-body p {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 13px;
+}
+
+/* CODE BLOCK */
+
+.code-box {
+  background: #101827;
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.code-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e293b;
+  color: #cbd5e1;
+  padding: 10px 15px;
+  font-size: 12px;
+}
+
+.copy-btn {
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #334155;
+  color: white;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.code-box pre {
+  color: #a5f3fc;
+  padding: 20px;
+  overflow-x: auto;
+  font: 13px/1.8 Consolas,monospace;
+}
+
+.output-box {
+  background: var(--soft);
+  border-left: 4px solid #0891b2;
+  padding: 17px;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+.output-box pre {
+  white-space: pre-wrap;
+  font: 13px/1.7 Consolas,monospace;
+  color: var(--text);
+}
+
+.practice-box {
+  background: var(--soft);
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.practice-box h4 {
+  margin: 0 0 8px;
+}
+
+.practice-box p {
+  margin: 0;
+}
+
+.complete-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 22px;
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.complete-row input {
+  width: 19px;
+  height: 19px;
+  accent-color: #2563eb;
+}
+
+.lesson-card[hidden],
+#noResults[hidden] {
+  display: none !important;
+}
+
+#noResults {
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ===============================
+   CODE EXPLORER
+================================ */
+
+.lab-section {
+  background: var(--bg);
+}
+
+.lab-panel {
+  background: var(--card);
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.lab-panel > p {
+  color: var(--muted);
+  margin: 10px 0 23px;
+}
+
+.lab-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-bottom: 22px;
+}
+
+.lab-btn {
+  padding: 10px 17px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lab-btn.active {
+  background: #2563eb;
+  color: white;
+}
+
+.lab-code {
+  padding: 23px;
+  background: #101827;
+  color: #a5f3fc;
+  border-radius: 14px;
+  overflow-x: auto;
+  font: 13px/1.8 Consolas,monospace;
+  white-space: pre;
+}
+
+.run-btn {
+  padding: 13px 25px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(120deg,#2563eb,#7c3aed);
+  color: white;
+  font-weight: 750;
+  margin: 20px 0;
+}
+
+.lab-result {
+  background: var(--soft);
+  padding: 20px;
+  border-radius: 12px;
+  color: var(--text);
+  font: 14px/1.8 Consolas,monospace;
+  white-space: pre-wrap;
+}
+
+/* ===============================
+   PROJECTS
+================================ */
+
+.projects-section {
+  background: var(--soft);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+}
+
+.project-card {
+  background: var(--card);
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 21px;
+  box-shadow: var(--shadow);
+  transition: .3s;
+}
+
+.project-card:hover {
+  transform: translateY(-7px);
+}
+
+.project-icon {
+  font-size: 43px;
+  margin-bottom: 18px;
+}
+
+.project-card h3 {
+  font-size: 21px;
+  margin-bottom: 13px;
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.project-card ul {
+  margin-top: 15px;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ===============================
+   FAQ
+================================ */
+
+.faq-list {
+  max-width: 850px;
+  margin: auto;
+}
+
+.faq-list details {
+  background: var(--card);
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  margin-bottom: 14px;
+}
+
+.faq-list summary {
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.faq-list p {
+  color: var(--muted);
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+/* ===============================
+   FOOTER
+================================ */
+
+.footer {
+  background: #0d1b39;
+  color: white;
+  padding: 70px 0 25px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 50px;
+  margin-bottom: 45px;
+}
+
+.footer p {
+  color: #cbd5e1;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+.footer h3 {
+  margin-bottom: 17px;
+}
+
+.footer ul {
+  list-style: none;
+}
+
+.footer li {
+  margin-bottom: 10px;
+}
+
+.footer li a {
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.footer li a:hover {
+  color: #fde68a;
+}
+
+.footer-bottom {
+  padding-top: 23px;
+  border-top: 1px solid #334155;
+  text-align: center;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+/* ===============================
+   ANIMATIONS
+================================ */
+
+@keyframes floating {
+  0%,100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media(max-width:1050px) {
+  .overview-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .basics-grid,
+  .projects-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .course-layout {
+    grid-template-columns: 240px minmax(0,1fr);
+  }
+}
+
+@media(max-width:800px) {
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #0d1b39;
+    padding: 15px 5%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 12px;
+  }
+
+  .hero {
+    padding: 75px 0;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .editor {
+    max-width: 600px;
+    width: 100%;
+    margin: auto;
+  }
+
+  .section {
+    padding: 70px 0;
+  }
+
+  .course-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .basics-grid,
+  .projects-grid,
+  .roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1/-1;
+  }
+}
+
+@media(max-width:480px) {
+  .hero h1 {
+    font-size: 39px;
+    letter-spacing: -1px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-head,
+  .lesson-body {
+    padding: 20px;
+  }
+
+  .lab-panel {
+    padding: 20px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+  <nav class="nav-inner" aria-label="Main navigation">
+
+    <a href="home.html" class="logo">
+      My<span>Website.</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="ourmission.html">Our Mission</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#course">Lessons</a></li>
+      <li><a href="#lab">Practice</a></li>
+      <li><a href="#projects">Projects</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button
+        class="icon-btn"
+        id="themeBtn"
+        type="button"
+        aria-label="Enable dark mode"
+        aria-pressed="false"
+      >☾</button>
+
+      <button
+        class="icon-btn menu-btn"
+        id="menuBtn"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-controls="navLinks"
+        aria-expanded="false"
+      >☰</button>
+    </div>
+
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="container hero-grid">
+
+    <div>
+      <span class="hero-badge">
+        🐍 COMPLETE PYTHON PROGRAMMING COURSE
+      </span>
+
+      <h1>
+        Learn <span class="gradient-text">Python</span><br>
+        From Zero to Advanced
+      </h1>
+
+      <p>
+        Learn Python programming through simple English
+        explanations, real-life examples, practical exercises,
+        and beginner-friendly projects.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#course" class="btn btn-primary">
+          Start Learning →
+        </a>
+
+        <a href="#projects" class="btn btn-secondary">
+          Explore Projects
+        </a>
+      </div>
+
+      <div class="hero-points">
+        <span>✓ Beginner Friendly</span>
+        <span>✓ Practical Examples</span>
+        <span>✓ Project-Based Learning</span>
+      </div>
+    </div>
+
+    <div class="editor">
+      <div class="editor-top">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="editor-name">hello.py</span>
+      </div>
+
+<pre>print("Welcome to Python!")
+
+name = "Student"
+course = "Python Programming"
+
+print("Hello,", name)
+print("Course:", course)
+
+for number in range(1, 4):
+    print("Lesson", number)</pre>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">COURSE OVERVIEW</span>
+      <h2>Everything You Need to Learn Python</h2>
+      <p>
+        A structured course designed to make programming
+        easier to understand and practice.
+      </p>
+    </div>
+
+    <div class="overview-grid">
+
+      <article class="overview-card">
+        <div class="icon">📚</div>
+        <h3>18 Lessons</h3>
+        <p>Beginner to advanced topics</p>
+      </article>
+
+      <article class="overview-card">
+        <div class="icon">💻</div>
+        <h3>Code Examples</h3>
+        <p>Understand Python syntax</p>
+      </article>
+
+      <article class="overview-card">
+        <div class="icon">📝</div>
+        <h3>Practice Tasks</h3>
+        <p>Learn through exercises</p>
+      </article>
+
+      <article class="overview-card">
+        <div class="icon">🚀</div>
+        <h3>Real Projects</h3>
+        <p>Build practical applications</p>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- BASIC EXPLANATIONS -->
+
+<section class="section basics-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">UNDERSTAND PYTHON</span>
+      <h2>Python Explained in Simple English</h2>
+      <p>
+        Start with these important programming concepts.
+      </p>
+    </div>
+
+    <div class="basics-grid">
+
+      <article class="basic-card">
+        <div class="icon">🐍</div>
+        <h3>What Is Python?</h3>
+        <p>
+          Python is a programming language used to create
+          applications, automate tasks, analyze data,
+          and develop many kinds of software.
+        </p>
+      </article>
+
+      <article class="basic-card">
+        <div class="icon">💡</div>
+        <h3>What Is Programming?</h3>
+        <p>
+          Programming means writing instructions
+          that tell a computer what to do.
+          Python makes these instructions relatively easy to read.
+        </p>
+      </article>
+
+      <article class="basic-card">
+        <div class="icon">⌨️</div>
+        <h3>What Is Python Code?</h3>
+        <p>
+          Python code contains instructions such as
+          printing messages, performing calculations,
+          making decisions, and processing information.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ROADMAP -->
+
+<section class="section" id="roadmap">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">LEARNING ROADMAP</span>
+      <h2>Your Python Learning Journey</h2>
+      <p>Follow these stages to develop your programming skills.</p>
+    </div>
+
+    <div class="roadmap-grid">
+
+      <article class="roadmap-card" style="--accent:#2563eb">
+        <div class="roadmap-number">01</div>
+        <h3>Beginner</h3>
+        <p>
+          Learn Python installation, variables,
+          data types, operators, conditions,
+          loops, and functions.
+        </p>
+      </article>
+
+      <article class="roadmap-card" style="--accent:#7c3aed">
+        <div class="roadmap-number">02</div>
+        <h3>Intermediate</h3>
+        <p>
+          Understand lists, dictionaries,
+          file handling, exceptions,
+          modules, and object-oriented programming.
+        </p>
+      </article>
+
+      <article class="roadmap-card" style="--accent:#0891b2">
+        <div class="roadmap-number">03</div>
+        <h3>Advanced</h3>
+        <p>
+          Explore generators, decorators,
+          virtual environments, APIs,
+          databases, and real-world applications.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- COMPLETE COURSE -->
+
+<section class="section course-section" id="course">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">COMPLETE PYTHON COURSE</span>
+      <h2>Learn Python Step by Step</h2>
+      <p>
+        Every lesson includes an explanation,
+        example, expected output, and practice exercise.
+      </p>
+    </div>
+
+    <div class="course-layout">
+
+      <aside class="sidebar">
+
+        <h3>📊 Learning Progress</h3>
+
+        <div
+          class="progress-track"
+          id="progressBar"
+          role="progressbar"
+          aria-label="Course completion"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <p class="progress-text" id="progressText">
+          0% completed
+        </p>
+
+        <input
+          type="search"
+          id="lessonSearch"
+          class="search-input"
+          placeholder="Search Python lessons..."
+          aria-label="Search lessons"
+        >
+
+        <h3>Course Contents</h3>
+
+        <ul class="lesson-nav" id="lessonNav"></ul>
+
+      </aside>
+
+      <div>
+        <div class="lesson-list" id="lessonList"></div>
+        <p id="noResults" hidden>No matching lessons found.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- CODE EXPLORER -->
+
+<section class="section lab-section" id="lab">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">INTERACTIVE LEARNING</span>
+      <h2>Python Code Explorer 🧪</h2>
+      <p>
+        Select a Python example and explore its expected output.
+      </p>
+    </div>
+
+    <div class="lab-panel">
+
+      <h3>Python Output Simulator</h3>
+
+      <p>
+        This educational tool displays predefined outputs.
+        It does not execute Python code.
+      </p>
+
+      <div class="lab-buttons">
+        <button class="lab-btn active" data-example="hello" type="button">
+          Hello World
+        </button>
+
+        <button class="lab-btn" data-example="variables" type="button">
+          Variables
+        </button>
+
+        <button class="lab-btn" data-example="condition" type="button">
+          Conditions
+        </button>
+
+        <button class="lab-btn" data-example="loop" type="button">
+          Loops
+        </button>
+      </div>
+
+      <div class="lab-code" id="labCode">
+print("Hello, Python!")
+      </div>
+
+      <button class="run-btn" id="runExample" type="button">
+        ▶ Show Expected Output
+      </button>
+
+      <div class="lab-result" id="labResult" aria-live="polite">
+        Select an example and click the button.
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="section projects-section" id="projects">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">PRACTICAL PROJECTS</span>
+      <h2>Build Projects with Python</h2>
+      <p>
+        Apply your programming knowledge
+        by building useful applications.
+      </p>
+    </div>
+
+    <div class="projects-grid">
+
+      <article class="project-card">
+        <div class="project-icon">🧮</div>
+        <h3>Calculator</h3>
+        <p>Create a calculator that performs basic mathematical operations.</p>
+        <ul>
+          <li>User input</li>
+          <li>Functions</li>
+          <li>Arithmetic operators</li>
+        </ul>
+      </article>
+
+      <article class="project-card">
+        <div class="project-icon">✅</div>
+        <h3>To-Do List</h3>
+        <p>Build an application that stores and manages daily tasks.</p>
+        <ul>
+          <li>Lists</li>
+          <li>Loops</li>
+          <li>File handling</li>
+        </ul>
+      </article>
+
+      <article class="project-card">
+        <div class="project-icon">🎓</div>
+        <h3>Student Management</h3>
+        <p>Create a program to manage student names, marks, and grades.</p>
+        <ul>
+          <li>Dictionaries</li>
+          <li>Functions</li>
+          <li>Data storage</li>
+        </ul>
+      </article>
+
+      <article class="project-card">
+        <div class="project-icon">💰</div>
+        <h3>Expense Tracker</h3>
+        <p>Track income, expenses, and spending categories.</p>
+        <ul>
+          <li>Data structures</li>
+          <li>Calculations</li>
+          <li>CSV files</li>
+        </ul>
+      </article>
+
+      <article class="project-card">
+        <div class="project-icon">🐟</div>
+        <h3>Fish Business Manager</h3>
+        <p>Manage fish prices, quantities, and daily sales.</p>
+        <ul>
+          <li>Inventory management</li>
+          <li>Sales calculations</li>
+          <li>Database integration</li>
+        </ul>
+      </article>
+
+      <article class="project-card">
+        <div class="project-icon">🌐</div>
+        <h3>Python Web Application</h3>
+        <p>Build a basic web application using a Python web framework.</p>
+        <ul>
+          <li>Backend development</li>
+          <li>Web routes</li>
+          <li>Database connections</li>
+        </ul>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">COMMON QUESTIONS</span>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-list">
+
+      <details>
+        <summary>Can I learn Python without programming experience?</summary>
+        <p>
+          Yes. Start with variables, data types,
+          conditions, and loops. Practice small programs
+          before moving to advanced topics.
+        </p>
+      </details>
+
+      <details>
+        <summary>What software do I need?</summary>
+        <p>
+          Install Python 3 and use a code editor such as
+          VS Code to write and run Python files.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can Python work with MySQL?</summary>
+        <p>
+          Yes. Python applications can connect to MySQL
+          using suitable database connectors.
+        </p>
+      </details>
+
+      <details>
+        <summary>Does this webpage execute Python code?</summary>
+        <p>
+          No. The code explorer displays predefined outputs.
+          Run the lesson examples using a local Python interpreter.
+        </p>
+      </details>
+
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a href="home.html" class="logo">
+          My<span>Website.</span>
+        </a>
+
+        <p>
+          Learn programming, databases, digital skills,
+          and practical technology through structured courses.
+        </p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="ourmission.html">Our Mission</a></li>
+          <li><a href="service.html">Services</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Explore Courses</h3>
+        <ul>
+          <li><a href="python.html">Python</a></li>
+          <li><a href="mysql.html">MySQL</a></li>
+          <li><a href="nodejs.html">Node.js</a></li>
+          <li><a href="#projects">Projects</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="year">2026</span>
+      MyWebsite. All Rights Reserved.
+    </div>
+
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* =========================================
+   COMPLETE PYTHON LESSON DATA
+========================================= */
+
+const lessons = [
+  {
+    title: "Introduction to Python",
+    level: "BEGINNER",
+    explanation:
+      "Python is a programming language used to build applications, automate tasks, analyze data, and solve problems. Its readable syntax makes it a useful language for beginners.",
+    example:
+      "Imagine you want a computer to display a welcome message. Python lets you write a simple instruction to do that.",
+    code:
+`print("Welcome to Python!")`,
+    output:
+`Welcome to Python!`,
+    breakdown:
+      "print() displays information on the screen. Text written inside quotation marks is called a string.",
+    task:
+      "Write a Python program that prints your name, your city, and your favorite subject."
+  },
+
+  {
+    title: "Installing Python and Running Programs",
+    level: "BEGINNER",
+    explanation:
+      "To run Python programs locally, install Python 3 and use a terminal or code editor. Python programs are commonly saved with the .py file extension.",
+    example:
+      "Create a file named hello.py, write a print statement, and execute it using Python.",
+    code:
+`# Save this in hello.py
+print("My first Python program!")
+
+# Run in a terminal:
+# python hello.py`,
+    output:
+`My first Python program!`,
+    breakdown:
+      "The .py extension identifies a Python source file. The python command starts the interpreter. On some systems, the command may be python3 instead.",
+    task:
+      "Create hello.py in VS Code and run it from the terminal."
+  },
+
+  {
+    title: "Variables and Data Types",
+    level: "BEGINNER",
+    explanation:
+      "A variable is a name that refers to a value. Python supports numbers, text, Boolean values, and other data types.",
+    example:
+      "You can store a student's name, age, and enrollment status using variables.",
+    code:
+`name = "Rahul"
+age = 20
+height = 5.8
+enrolled = True
+
+print(name)
+print(age)
+print(type(height))
+print(enrolled)`,
+    output:
+`Rahul
+20
+<class 'float'>
+True`,
+    breakdown:
+      "name stores a string, age stores an integer, height stores a float, and enrolled stores a Boolean. type() displays the value's type.",
+    task:
+      "Create variables for your name, age, city, and whether you are learning Python."
+  },
+
+  {
+    title: "Operators and Calculations",
+    level: "BEGINNER",
+    explanation:
+      "Operators allow you to perform calculations and compare values. Python supports addition, subtraction, multiplication, division, and more.",
+    example:
+      "A shop can calculate the total cost of several products.",
+    code:
+`price = 150
+quantity = 3
+
+total = price * quantity
+
+print("Total:", total)
+print("Remainder:", 10 % 3)
+print("Power:", 2 ** 3)`,
+    output:
+`Total: 450
+Remainder: 1
+Power: 8`,
+    breakdown:
+      "* means multiplication, % returns the remainder, and ** performs exponentiation.",
+    task:
+      "Calculate the total price of 5 products costing 250 each."
+  },
+
+  {
+    title: "User Input",
+    level: "BEGINNER",
+    explanation:
+      "The input() function allows a program to receive information from a user. It returns text, so numbers often need conversion.",
+    example:
+      "Ask the user for their name and display a personalized greeting.",
+    code:
+`name = input("Enter your name: ")
+age = int(input("Enter your age: "))
+
+print("Hello,", name)
+print("Next year:", age + 1)`,
+    output:
+`Enter your name: Rahul
+Enter your age: 20
+Hello, Rahul
+Next year: 21`,
+    breakdown:
+      "input() reads text. int() converts suitable numeric text into an integer. The example output assumes the user enters Rahul and 20.",
+    task:
+      "Ask the user for two numbers and display their sum."
+  },
+
+  {
+    title: "If, Elif and Else",
+    level: "BEGINNER",
+    explanation:
+      "Conditional statements allow a program to make decisions. Python checks conditions and runs the matching block of code.",
+    example:
+      "A grading program can display whether a student passed or failed.",
+    code:
+`marks = 75
+
+if marks >= 80:
+    print("Excellent")
+elif marks >= 40:
+    print("Passed")
+else:
+    print("Failed")`,
+    output:
+`Passed`,
+    breakdown:
+      "if checks the first condition. elif checks another condition if needed. else handles the remaining case. Indentation defines each code block.",
+    task:
+      "Write a program that checks whether a number is positive, negative, or zero."
+  },
+
+  {
+    title: "For Loops",
+    level: "BEGINNER",
+    explanation:
+      "A for loop repeats instructions for items in a sequence. range() is useful when you need a sequence of numbers.",
+    example:
+      "Print numbers from 1 to 5 without writing five separate print statements.",
+    code:
+`for number in range(1, 6):
+    print(number)`,
+    output:
+`1
+2
+3
+4
+5`,
+    breakdown:
+      "range(1, 6) produces numbers starting at 1 and stopping before 6. The indented print statement runs for each number.",
+    task:
+      "Use a for loop to print the multiplication table of 5."
+  },
+
+  {
+    title: "While Loops",
+    level: "BEGINNER",
+    explanation:
+      "A while loop repeats instructions while its condition remains true. Make sure the condition can eventually become false.",
+    example:
+      "Create a countdown from 3 to 1.",
+    code:
+`count = 3
+
+while count > 0:
+    print(count)
+    count -= 1
+
+print("Go!")`,
+    output:
+`3
+2
+1
+Go!`,
+    breakdown:
+      "The loop runs while count is greater than zero. count -= 1 decreases the value after every iteration.",
+    task:
+      "Create a countdown from 10 to 1 using a while loop."
+  },
+
+  {
+    title: "Functions",
+    level: "BEGINNER",
+    explanation:
+      "A function groups reusable instructions. Functions help organize code and avoid repeating the same logic.",
+    example:
+      "Create a function that calculates the total cost of products.",
+    code:
+`def calculate_total(price, quantity):
+    return price * quantity
+
+result = calculate_total(200, 3)
+
+print(result)`,
+    output:
+`600`,
+    breakdown:
+      "def defines a function. price and quantity are parameters. return sends the calculated value back to the caller.",
+    task:
+      "Create a function that accepts two numbers and returns their sum."
+  },
+
+  {
+    title: "Lists and Tuples",
+    level: "INTERMEDIATE",
+    explanation:
+      "Lists store ordered collections that can be changed. Tuples also store ordered collections but cannot be modified after creation.",
+    example:
+      "Store a collection of student names in a list.",
+    code:
+`students = ["Rahul", "Priya", "Aman"]
+
+students.append("Neha")
+
+print(students[0])
+print(len(students))
+
+colors = ("red", "blue")
+print(colors[1])`,
+    output:
+`Rahul
+4
+blue`,
+    breakdown:
+      "append() adds an item to a list. Index 0 refers to the first item. len() returns the number of items.",
+    task:
+      "Create a list of five fruits, add one more fruit, and print the complete list."
+  },
+
+  {
+    title: "Dictionaries and Sets",
+    level: "INTERMEDIATE",
+    explanation:
+      "Dictionaries store information as key-value pairs. Sets store unique elements.",
+    example:
+      "A dictionary can store student details, while a set can store unique course names.",
+    code:
+`student = {
+    "name": "Rahul",
+    "age": 20,
+    "course": "Python"
+}
+
+print(student["name"])
+
+courses = {"Python", "MySQL", "Python"}
+
+print(len(courses))`,
+    output:
+`Rahul
+2`,
+    breakdown:
+      "A dictionary value is accessed using its key. A set removes duplicate elements, so the courses set contains two unique names.",
+    task:
+      "Create a dictionary containing your name, age, and city."
+  },
+
+  {
+    title: "Strings and String Methods",
+    level: "INTERMEDIATE",
+    explanation:
+      "Strings represent text. Python provides methods for changing case, replacing text, and splitting strings.",
+    example:
+      "Format a student's name and course information.",
+    code:
+`name = "python programming"
+
+print(name.upper())
+print(name.title())
+print(name.replace("python", "Java"))
+
+student = "Rahul"
+print(f"Welcome, {student}!")`,
+    output:
+`PYTHON PROGRAMMING
+Python Programming
+Java programming
+Welcome, Rahul!`,
+    breakdown:
+      "upper() converts text to uppercase, title() capitalizes words, replace() substitutes text, and f-strings insert values into strings.",
+    task:
+      "Write a program that converts your name to uppercase and counts its characters."
+  },
+
+  {
+    title: "File Handling",
+    level: "INTERMEDIATE",
+    explanation:
+      "Python can create, read, and update files. The with statement automatically closes a file after use.",
+    example:
+      "Save a short message in a text file and read it again.",
+    code:
+`with open("notes.txt", "w", encoding="utf-8") as file:
+    file.write("Learning Python is fun!")
+
+with open("notes.txt", "r", encoding="utf-8") as file:
+    content = file.read()
+
+print(content)`,
+    output:
+`Learning Python is fun!`,
+    breakdown:
+      "Mode w writes to a file and replaces its existing content. Mode r reads a file. with manages the file resource automatically.",
+    task:
+      "Create a text file containing three learning goals and read its contents."
+  },
+
+  {
+    title: "Exception Handling",
+    level: "INTERMEDIATE",
+    explanation:
+      "Exceptions are errors that occur while a program is running. try and except allow you to handle expected errors.",
+    example:
+      "Handle division by zero without immediately stopping the program.",
+    code:
+`try:
+    result = 10 / 0
+    print(result)
+except ZeroDivisionError:
+    print("Cannot divide by zero.")`,
+    output:
+`Cannot divide by zero.`,
+    breakdown:
+      "The try block contains code that might fail. The except block handles a specific exception.",
+    task:
+      "Write a program that handles invalid number input using ValueError."
+  },
+
+  {
+    title: "Modules and Libraries",
+    level: "INTERMEDIATE",
+    explanation:
+      "A module is a Python file containing reusable code. Python includes many standard-library modules, and additional packages can be installed when needed.",
+    example:
+      "Use the math module to calculate a square root.",
+    code:
+`import math
+
+number = 81
+
+print(math.sqrt(number))
+print(math.factorial(5))`,
+    output:
+`9.0
+120`,
+    breakdown:
+      "import makes a module available. math.sqrt() calculates a square root and math.factorial() calculates a factorial.",
+    task:
+      "Use the random module to generate a random integer between 1 and 10."
+  },
+
+  {
+    title: "Object-Oriented Programming",
+    level: "ADVANCED",
+    explanation:
+      "Object-oriented programming organizes code using classes and objects. A class defines the structure and behavior of objects.",
+    example:
+      "Create a Student class that stores a student's name and course.",
+    code:
+`class Student:
+    def __init__(self, name, course):
+        self.name = name
+        self.course = course
+
+    def introduce(self):
+        print(f"{self.name} studies {self.course}")
+
+student1 = Student("Rahul", "Python")
+student1.introduce()`,
+    output:
+`Rahul studies Python`,
+    breakdown:
+      "class defines a class. __init__ initializes an object. self refers to the current instance. A method is a function defined inside a class.",
+    task:
+      "Create a Product class containing a product name and price."
+  },
+
+  {
+    title: "Comprehensions, Generators and Decorators",
+    level: "ADVANCED",
+    explanation:
+      "List comprehensions provide a concise way to create lists. Generators produce values as needed. Decorators can wrap functions to add behavior.",
+    example:
+      "Generate squares using a comprehension and a generator expression.",
+    code:
+`squares = [x * x for x in range(1, 5)]
+print(squares)
+
+numbers = (x * 2 for x in range(3))
+
+print(next(numbers))
+print(next(numbers))`,
+    output:
+`[1, 4, 9, 16]
+0
+2`,
+    breakdown:
+      "A list comprehension creates a list. A generator expression produces values when requested. next() retrieves the next generator value.",
+    task:
+      "Create a list comprehension containing the squares of numbers from 1 to 10. Then explore a simple function decorator."
+  },
+
+  {
+    title: "Python Projects, APIs and Databases",
+    level: "ADVANCED",
+    explanation:
+      "Python can work with APIs, databases, and external packages. The standard library includes sqlite3 for working with SQLite databases. Larger applications can use other database systems and frameworks.",
+    example:
+      "Create a small SQLite database, insert a student, and retrieve the stored record.",
+    code:
+`import sqlite3
+
+connection = sqlite3.connect(":memory:")
+
+connection.execute(
+    "CREATE TABLE students (id INTEGER, name TEXT)"
+)
+
+connection.execute(
+    "INSERT INTO students VALUES (?, ?)",
+    (1, "Rahul")
+)
+
+rows = connection.execute(
+    "SELECT * FROM students"
+).fetchall()
+
+print(rows)
+
+connection.close()`,
+    output:
+`[(1, 'Rahul')]`,
+    breakdown:
+      "sqlite3.connect() creates a database connection. The in-memory database exists only during the session. Parameter placeholders help safely pass values into SQL statements.",
+    task:
+      "Create a student management program using SQLite. Add functions to insert, display, and search student records."
+  }
+];
+
+/* =========================================
+   RENDER LESSONS
+========================================= */
+
+const lessonList = document.getElementById("lessonList");
+const lessonNav = document.getElementById("lessonNav");
+const progressFill = document.getElementById("progressFill");
+const progressText = document.getElementById("progressText");
+const progressBar = document.getElementById("progressBar");
+
+const storageKey = "mywebsite-python-progress-v1";
+
+let completed = {};
+
+try {
+  completed = JSON.parse(localStorage.getItem(storageKey)) || {};
+
+  if (
+    typeof completed !== "object" ||
+    completed === null ||
+    Array.isArray(completed)
+  ) {
+    completed = {};
+  }
+} catch {
+  completed = {};
+}
+
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+
+  if (className) {
+    element.className = className;
+  }
+
+  if (text !== undefined) {
+    element.textContent = text;
+  }
+
+  return element;
+}
+
+function addTextSection(parent, heading, text) {
+  parent.appendChild(createElement("h4", "", heading));
+  parent.appendChild(createElement("p", "", text));
+}
+
+function renderLessons() {
+  lessons.forEach((lesson, index) => {
+    const id = `lesson-${index + 1}`;
+
+    const navItem = createElement("li");
+    const navLink = createElement(
+      "a",
+      "",
+      `${index + 1}. ${lesson.title}`
+    );
+
+    navLink.href = `#${id}`;
+    navItem.appendChild(navLink);
+    lessonNav.appendChild(navItem);
+
+    const card = createElement("article", "lesson-card");
+    card.id = id;
+
+    card.dataset.search = [
+      lesson.title,
+      lesson.level,
+      lesson.explanation,
+      lesson.breakdown
+    ].join(" ").toLowerCase();
+
+    const header = createElement("div", "lesson-head");
+
+    header.appendChild(
+      createElement(
+        "small",
+        "",
+        `${lesson.level} • LESSON ${index + 1}`
+      )
+    );
+
+    header.appendChild(
+      createElement("h3", "", lesson.title)
+    );
+
+    header.appendChild(
+      createElement(
+        "p",
+        "",
+        "Understand • Code • Practice"
+      )
+    );
+
+    const body = createElement("div", "lesson-body");
+
+    addTextSection(
+      body,
+      "📖 Simple Explanation",
+      lesson.explanation
+    );
+
+    addTextSection(
+      body,
+      "💡 Real-Life Example",
+      lesson.example
+    );
+
+    body.appendChild(
+      createElement("h4", "", "💻 Python Code")
+    );
+
+    const codeBox = createElement("div", "code-box");
+    const codeTop = createElement("div", "code-top");
+
+    codeTop.appendChild(
+      createElement("span", "", "Python Example")
+    );
+
+    const copyButton = createElement(
+      "button",
+      "copy-btn",
+      "Copy Code"
+    );
+
+    copyButton.type = "button";
+    codeTop.appendChild(copyButton);
+
+    const pre = createElement("pre");
+    const code = createElement("code", "", lesson.code);
+
+    pre.appendChild(code);
+    codeBox.append(codeTop, pre);
+    body.appendChild(codeBox);
+
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(lesson.code);
+        copyButton.textContent = "Copied!";
+      } catch {
+        copyButton.textContent = "Select code to copy";
+      }
+
+      setTimeout(() => {
+        copyButton.textContent = "Copy Code";
+      }, 1800);
+    });
+
+    body.appendChild(
+      createElement("h4", "", "🖥️ Expected Output")
+    );
+
+    const outputBox = createElement("div", "output-box");
+    outputBox.appendChild(
+      createElement("pre", "", lesson.output)
+    );
+
+    body.appendChild(outputBox);
+
+    addTextSection(
+      body,
+      "🔎 Understanding the Code",
+      lesson.breakdown
+    );
+
+    const practice = createElement("div", "practice-box");
+
+    practice.appendChild(
+      createElement("h4", "", "📝 Practice Exercise")
+    );
+
+    practice.appendChild(
+      createElement("p", "", lesson.task)
+    );
+
+    body.appendChild(practice);
+
+    const completeRow = createElement(
+      "label",
+      "complete-row"
+    );
+
+    const checkbox = createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = Boolean(completed[id]);
+
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) {
+        completed[id] = true;
+      } else {
+        delete completed[id];
+      }
+
+      try {
+        localStorage.setItem(
+          storageKey,
+          JSON.stringify(completed)
+        );
+      } catch {
+        // Progress still works during this session.
+      }
+
+      updateProgress();
+    });
+
+    completeRow.appendChild(checkbox);
+
+    completeRow.appendChild(
+      createElement(
+        "span",
+        "",
+        "Mark this lesson as completed"
+      )
+    );
+
+    body.appendChild(completeRow);
+    card.append(header, body);
+    lessonList.appendChild(card);
+  });
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const count = lessons.reduce(
+    (sum, _, index) =>
+      sum + (completed[`lesson-${index + 1}`] ? 1 : 0),
+    0
+  );
+
+  const percentage = Math.round(
+    (count / lessons.length) * 100
+  );
+
+  progressFill.style.width = `${percentage}%`;
+
+  progressText.textContent =
+    `${percentage}% completed (${count}/${lessons.length} lessons)`;
+
+  progressBar.setAttribute(
+    "aria-valuenow",
+    String(percentage)
+  );
+}
+
+renderLessons();
+
+/* =========================================
+   SEARCH LESSONS
+========================================= */
+
+const lessonSearch = document.getElementById("lessonSearch");
+const noResults = document.getElementById("noResults");
+
+lessonSearch.addEventListener("input", () => {
+  const query = lessonSearch.value.trim().toLowerCase();
+  let visibleCount = 0;
+
+  document.querySelectorAll(".lesson-card").forEach(card => {
+    const matches = card.dataset.search.includes(query);
+
+    card.hidden = !matches;
+
+    if (matches) {
+      visibleCount++;
+    }
+  });
+
+  noResults.hidden = visibleCount > 0;
+});
+
+/* =========================================
+   PYTHON OUTPUT EXPLORER
+========================================= */
+
+const examples = {
+  hello: {
+    code: `print("Hello, Python!")`,
+    output: `Hello, Python!`
+  },
+
+  variables: {
+    code:
+`name = "Rahul"
+age = 20
+
+print(name)
+print(age)`,
+    output:
+`Rahul
+20`
+  },
+
+  condition: {
+    code:
+`marks = 75
+
+if marks >= 40:
+    print("Passed")
+else:
+    print("Failed")`,
+    output: `Passed`
+  },
+
+  loop: {
+    code:
+`for number in range(1, 4):
+    print(number)`,
+    output:
+`1
+2
+3`
+  }
+};
+
+let activeExample = "hello";
+
+const labCode = document.getElementById("labCode");
+const labResult = document.getElementById("labResult");
+
+document.querySelectorAll(".lab-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    activeExample = button.dataset.example;
+
+    document.querySelectorAll(".lab-btn").forEach(btn => {
+      btn.classList.toggle("active", btn === button);
+    });
+
+    labCode.textContent = examples[activeExample].code;
+
+    labResult.textContent =
+      "Click Show Expected Output to view the result.";
+  });
+});
+
+document.getElementById("runExample").addEventListener(
+  "click",
+  () => {
+    labResult.textContent = examples[activeExample].output;
+  }
+);
+
+/* =========================================
+   MOBILE MENU
+========================================= */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+function closeMenu() {
+  navLinks.classList.remove("open");
+  menuBtn.textContent = "☰";
+
+  menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.setAttribute(
+    "aria-label",
+    "Open navigation menu"
+  );
+}
+
+menuBtn.addEventListener("click", () => {
+  const open = navLinks.classList.toggle("open");
+
+  menuBtn.textContent = open ? "✕" : "☰";
+
+  menuBtn.setAttribute(
+    "aria-expanded",
+    String(open)
+  );
+
+  menuBtn.setAttribute(
+    "aria-label",
+    open ? "Close navigation menu" : "Open navigation menu"
+  );
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeMenu();
+  }
+});
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 800) {
+    closeMenu();
+  }
+});
+
+/* =========================================
+   DARK / LIGHT MODE
+========================================= */
+
+const themeBtn = document.getElementById("themeBtn");
+
+themeBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+
+  const isDark = document.body.classList.contains("dark");
+
+  themeBtn.textContent = isDark ? "☀" : "☾";
+
+  themeBtn.setAttribute(
+    "aria-pressed",
+    String(isDark)
+  );
+
+  themeBtn.setAttribute(
+    "aria-label",
+    isDark ? "Enable light mode" : "Enable dark mode"
+  );
+});
+
+/* =========================================
+   COPYRIGHT
+========================================= */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+</script>
+
+</body>
+</html>

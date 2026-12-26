@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8742971701886365"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<title>ReactMaster | Complete ReactJS Course</title>
+
+<style>
+:root {
+  --bg:#080d1b;
+  --surface:#111a2e;
+  --surface2:#17233c;
+  --border:#293752;
+  --text:#f1f6ff;
+  --muted:#a8b7d0;
+  --blue:#61dafb;
+  --purple:#8b5cf6;
+  --green:#34d399;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.7;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button,input {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+.container {
+  width:min(1180px,92%);
+  margin:auto;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:#080d1bf0;
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+
+.navbar {
+  min-height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:25px;
+  font-weight:800;
+}
+
+.logo-icon {
+  color:var(--blue);
+  font-size:34px;
+}
+
+.logo span:last-child {
+  color:var(--blue);
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.nav-links a {
+  font-size:14px;
+  transition:.25s;
+}
+
+.nav-links a:hover {
+  color:var(--blue);
+}
+
+.menu-btn {
+  display:none;
+  background:transparent;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:8px 13px;
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px 22px;
+  border-radius:11px;
+  border:0;
+  background:linear-gradient(135deg,#0891b2,#6366f1);
+  color:white;
+  font-weight:700;
+  transition:transform .25s,box-shadow .25s;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 12px 30px #6366f144;
+}
+
+.btn-outline {
+  background:transparent;
+  border:1px solid #64748b;
+}
+
+.hero {
+  padding:100px 0;
+  background:
+    radial-gradient(circle at 75% 20%,#183b60 0%,transparent 45%),
+    radial-gradient(circle at 15% 80%,#241746 0%,transparent 40%);
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  align-items:center;
+  gap:50px;
+}
+
+.badge {
+  display:inline-block;
+  border:1px solid #265c77;
+  background:#103149;
+  color:#8ee8ff;
+  padding:7px 15px;
+  border-radius:30px;
+  font-size:13px;
+}
+
+h1 {
+  font-size:clamp(38px,5vw,66px);
+  line-height:1.13;
+  margin:20px 0;
+}
+
+.gradient {
+  background:linear-gradient(90deg,#61dafb,#a78bfa);
+  background-clip:text;
+  color:transparent;
+}
+
+.hero-description {
+  color:var(--muted);
+  font-size:18px;
+  max-width:600px;
+}
+
+.hero-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:13px;
+  margin-top:30px;
+}
+
+.stats {
+  display:flex;
+  flex-wrap:wrap;
+  gap:35px;
+  margin-top:38px;
+}
+
+.stats strong {
+  display:block;
+  font-size:26px;
+}
+
+.stats small {
+  color:var(--muted);
+}
+
+.code-window {
+  background:#0b1222;
+  border:1px solid #354563;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 25px 65px #0008;
+}
+
+.window-header {
+  background:#18243a;
+  padding:14px 18px;
+  color:#afc1da;
+  font-size:13px;
+}
+
+.dots {
+  color:#fb7185;
+  letter-spacing:5px;
+  margin-right:12px;
+}
+
+pre {
+  padding:22px;
+  margin:0;
+  overflow-x:auto;
+  color:#93e8ff;
+  font-size:13px;
+  line-height:1.8;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+section {
+  padding:80px 0;
+  scroll-margin-top:80px;
+}
+
+.section-head {
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.section-head h2 {
+  font-size:clamp(28px,4vw,40px);
+  margin:12px 0;
+}
+
+.section-head p {
+  color:var(--muted);
+}
+
+.features-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.feature-card,
+.module-card,
+.project-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:25px;
+  transition:.3s;
+}
+
+.feature-card:hover,
+.module-card:hover,
+.project-card:hover {
+  transform:translateY(-5px);
+  border-color:var(--blue);
+}
+
+.feature-icon {
+  font-size:32px;
+}
+
+.feature-card h3,
+.module-card h3 {
+  margin:12px 0;
+}
+
+.feature-card p,
+.module-card p,
+.project-card p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.curriculum-tools {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:25px;
+  flex-wrap:wrap;
+}
+
+.search-box {
+  width:min(400px,100%);
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:white;
+  padding:13px 17px;
+  border-radius:10px;
+  outline:none;
+}
+
+.search-box:focus {
+  border-color:var(--blue);
+}
+
+.module-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+
+.module-icon {
+  font-size:29px;
+}
+
+.module-number {
+  color:var(--blue);
+  font-size:12px;
+  font-weight:bold;
+}
+
+.module-card h3 {
+  font-size:18px;
+}
+
+.module-card button {
+  margin-top:15px;
+  background:#213957;
+  color:#e0f7ff;
+  border:1px solid #396180;
+  border-radius:8px;
+  padding:9px 15px;
+}
+
+.module-card button:hover {
+  background:#175b7a;
+}
+
+.progress-container {
+  max-width:680px;
+  margin:0 auto 35px;
+}
+
+.progress-bg {
+  height:12px;
+  background:#273550;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:10px;
+}
+
+.progress-bar {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+  transition:width .35s;
+}
+
+.lesson-box {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:32px;
+}
+
+.lesson-box h3 {
+  font-size:28px;
+  color:var(--blue);
+  margin:12px 0;
+}
+
+.lesson-box h4 {
+  margin:25px 0 12px;
+}
+
+.lesson-box p,
+.lesson-box li {
+  color:#cbd5e1;
+}
+
+.lesson-box ul {
+  padding-left:25px;
+}
+
+.lesson-box pre {
+  background:#080e1c;
+  border-radius:12px;
+  margin:15px 0;
+}
+
+.challenge {
+  padding:18px;
+  background:#153247;
+  border-left:4px solid var(--blue);
+  border-radius:8px;
+  color:#d0f4ff;
+}
+
+.lesson-actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+
+.project-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.project-card span {
+  color:var(--green);
+  font-size:12px;
+  font-weight:bold;
+}
+
+.project-card h3 {
+  margin:12px 0;
+}
+
+.project-card ul {
+  color:var(--muted);
+  font-size:14px;
+  padding-left:20px;
+}
+
+.roadmap {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+
+.roadmap-step {
+  background:var(--surface);
+  padding:25px;
+  border:1px solid var(--border);
+  border-radius:15px;
+}
+
+.roadmap-step strong {
+  color:var(--blue);
+}
+
+.roadmap-step p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+footer {
+  text-align:center;
+  padding:35px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+}
+
+footer a {
+  color:var(--blue);
+}
+
+@media(max-width:1050px) {
+  .module-grid {
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+@media(max-width:850px) {
+  .hero-grid {
+    grid-template-columns:1fr;
+  }
+
+  .module-grid,
+  .features-grid,
+  .project-grid,
+  .roadmap {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .menu-btn {
+    display:block;
+  }
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:75px;
+    left:0;
+    right:0;
+    padding:25px;
+    background:#10192b;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .nav-links.active {
+    display:flex;
+  }
+}
+
+@media(max-width:550px) {
+  .module-grid,
+  .features-grid,
+  .project-grid,
+  .roadmap {
+    grid-template-columns:1fr;
+  }
+
+  .hero {
+    padding:60px 0;
+  }
+
+  section {
+    padding:55px 0;
+  }
+
+  .lesson-box {
+    padding:19px;
+  }
+
+  pre {
+    padding:14px;
+    font-size:12px;
+  }
+
+  .stats {
+    gap:22px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="container navbar">
+
+<a href="#home" class="logo">
+<span class="logo-icon">⚛</span>
+React<span>Master.</span>
+</a>
+
+<button class="menu-btn" id="menuBtn"
+aria-label="Toggle menu" aria-expanded="false">
+☰
+</button>
+
+<div class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#features">Features</a>
+<a href="#curriculum">Curriculum</a>
+<a href="#lessons">Lessons</a>
+<a href="#projects">Projects</a>
+<a href="#roadmap">Roadmap</a>
+<a href="#lessons" class="btn">Start Learning</a>
+</div>
+
+</nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+<div>
+
+<span class="badge">⚛ Complete ReactJS Learning Program</span>
+
+<h1>
+Master <span class="gradient">ReactJS</span>
+From Beginner to Advanced
+</h1>
+
+<p class="hero-description">
+Learn modern React development with JSX, components,
+props, hooks, state management, API integration,
+routing and practical projects.
+</p>
+
+<div class="hero-actions">
+<a href="#lessons" class="btn">🚀 Start Learning</a>
+<a href="#curriculum" class="btn btn-outline">
+Explore Curriculum
+</a>
+</div>
+
+<div class="stats">
+<div><strong>20</strong><small>Modules</small></div>
+<div><strong>5</strong><small>Projects</small></div>
+<div><strong>100%</strong><small>Free</small></div>
+</div>
+
+</div>
+
+<div class="code-window">
+
+<div class="window-header">
+<span class="dots">● ● ●</span> App.jsx
+</div>
+
+<pre><code>import { useState } from "react";
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;div className="app"&gt;
+      &lt;h1&gt;Hello React! ⚛&lt;/h1&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+
+      &lt;button
+        onClick={() =&gt; setCount(count + 1)}
+      &gt;
+        Increase
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+
+</div>
+
+</div>
+</section>
+
+<!-- FEATURES -->
+
+<section id="features">
+<div class="container">
+
+<div class="section-head">
+<span class="badge">Why Learn React?</span>
+<h2>Learn Through Practical Development</h2>
+<p>Understand concepts and apply them to real projects.</p>
+</div>
+
+<div class="features-grid">
+
+<div class="feature-card">
+<div class="feature-icon">🧩</div>
+<h3>Reusable Components</h3>
+<p>Build interfaces using independent, reusable components.</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">⚡</div>
+<h3>Interactive Applications</h3>
+<p>Manage user interactions with state, props and events.</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">🚀</div>
+<h3>Real-World Projects</h3>
+<p>Practice React concepts through useful application ideas.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CURRICULUM -->
+
+<section id="curriculum">
+<div class="container">
+
+<div class="section-head">
+<span class="badge">Complete Learning Roadmap</span>
+<h2>ReactJS Course Curriculum</h2>
+<p>20 modules covering beginner to advanced React development.</p>
+</div>
+
+<div class="curriculum-tools">
+
+<p class="module-number" id="moduleCount">20 Modules Available</p>
+
+<input
+type="search"
+class="search-box"
+id="moduleSearch"
+placeholder="Search React topics..."
+aria-label="Search course modules"
+>
+
+</div>
+
+<div class="module-grid" id="moduleGrid"></div>
+
+</div>
+</section>
+
+<!-- LESSONS -->
+
+<section id="lessons">
+<div class="container">
+
+<div class="section-head">
+<span class="badge">Interactive Lessons</span>
+<h2>Learn React Step by Step</h2>
+<p>Study examples, practice code and track your progress.</p>
+</div>
+
+<div class="progress-container">
+
+<p>
+Course Progress:
+<strong id="progressText">0 / 20 completed</strong>
+</p>
+
+<div class="progress-bg">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+</div>
+
+<div class="lesson-box" id="lessonBox" aria-live="polite"></div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container">
+
+<div class="section-head">
+<span class="badge">Hands-On Learning</span>
+<h2>Build 5 React Projects</h2>
+<p>Apply your skills through progressively challenging applications.</p>
+</div>
+
+<div class="project-grid">
+
+<div class="project-card">
+<span>BEGINNER</span>
+<h3>✅ React To-Do App</h3>
+<p>Build a task manager with interactive controls.</p>
+<ul>
+<li>Add and delete tasks</li>
+<li>Mark tasks completed</li>
+<li>Manage state with useState</li>
+</ul>
+</div>
+
+<div class="project-card">
+<span>BEGINNER</span>
+<h3>🧮 Calculator App</h3>
+<p>Create a functional calculator using React components.</p>
+<ul>
+<li>Reusable buttons</li>
+<li>State management</li>
+<li>Input validation</li>
+</ul>
+</div>
+
+<div class="project-card">
+<span>INTERMEDIATE</span>
+<h3>🌤 Weather Dashboard</h3>
+<p>Build a weather interface connected to an API.</p>
+<ul>
+<li>API requests</li>
+<li>Loading states</li>
+<li>Error handling</li>
+</ul>
+</div>
+
+<div class="project-card">
+<span>INTERMEDIATE</span>
+<h3>🛒 E-Commerce Store</h3>
+<p>Create a shopping interface with cart functionality.</p>
+<ul>
+<li>Product components</li>
+<li>Shopping cart</li>
+<li>Context API</li>
+</ul>
+</div>
+
+<div class="project-card">
+<span>ADVANCED</span>
+<h3>🎓 Student Dashboard</h3>
+<p>Create a student management interface.</p>
+<ul>
+<li>Student profiles</li>
+<li>Course management</li>
+<li>Dashboard components</li>
+</ul>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ROADMAP -->
+
+<section id="roadmap">
+<div class="container">
+
+<div class="section-head">
+<span class="badge">Learning Path</span>
+<h2>Your React Developer Roadmap</h2>
+<p>Follow these stages to develop your React skills.</p>
+</div>
+
+<div class="roadmap">
+
+<div class="roadmap-step">
+<strong>STEP 01</strong>
+<h3>Fundamentals</h3>
+<p>JavaScript ES6+, JSX, components, props and events.</p>
+</div>
+
+<div class="roadmap-step">
+<strong>STEP 02</strong>
+<h3>React Hooks</h3>
+<p>useState, useEffect, useRef and custom hooks.</p>
+</div>
+
+<div class="roadmap-step">
+<strong>STEP 03</strong>
+<h3>Application Development</h3>
+<p>Routing, forms, API integration and state management.</p>
+</div>
+
+<div class="roadmap-step">
+<strong>STEP 04</strong>
+<h3>Advanced Projects</h3>
+<p>Performance, testing, deployment and portfolio projects.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 ReactMaster | Complete ReactJS Course</p>
+<p>
+Learn • Practice • Build
+</p>
+<p>
+<a href="https://react.dev/learn"
+target="_blank" rel="noopener noreferrer">
+Official React Documentation ↗
+</a>
+</p>
+</footer>
+
+<script>
+
+/* ==========================
+   COMPLETE COURSE CONTENT
+========================== */
+
+const modules = [
+
+{
+title:"Introduction to React",
+icon:"⚛️",
+level:"Beginner",
+desc:"Understand React and component-based development.",
+content:`
+<p>React is a JavaScript library for building user interfaces.</p>
+<ul>
+<li>React applications use reusable components.</li>
+<li>Components describe what should appear on the screen.</li>
+<li>React updates the interface when state changes.</li>
+<li>React works with JavaScript, HTML-like JSX and CSS.</li>
+</ul>
+<p><strong>Prerequisites:</strong> HTML, CSS and JavaScript fundamentals.</p>
+`,
+code:`function Welcome() {
+  return <h1>Hello React!</h1>;
+}
+
+export default Welcome;`,
+task:"Create a Welcome component that displays your name."
+},
+
+{
+title:"React Environment Setup",
+icon:"🛠️",
+level:"Beginner",
+desc:"Install Node.js and create a React project with Vite.",
+content:`
+<p>React projects generally use a development environment that supports JSX and modern JavaScript modules.</p>
+<p>For learning, Vite provides a convenient React development setup.</p>
+<ul>
+<li>Install Node.js and npm.</li>
+<li>Create a project using Vite.</li>
+<li>Install dependencies.</li>
+<li>Start the development server.</li>
+</ul>
+<p>Run the following commands in the VS Code terminal.</p>
+`,
+code:`npm create vite@latest my-react-app -- --template react
+
+cd my-react-app
+
+npm install
+
+npm run dev`,
+task:"Create your first React project and open it in your browser."
+},
+
+{
+title:"JSX Fundamentals",
+icon:"📝",
+level:"Beginner",
+desc:"Learn JSX syntax and JavaScript expressions.",
+content:`
+<p>JSX is a syntax extension that lets you describe UI using HTML-like markup inside JavaScript.</p>
+<ul>
+<li>Return a single parent element or Fragment.</li>
+<li>Use className instead of class.</li>
+<li>Use curly braces for JavaScript expressions.</li>
+<li>Close all JSX tags.</li>
+</ul>
+`,
+code:`function App() {
+  const name = "Developer";
+
+  return (
+    <div className="container">
+      <h1>Hello {name}</h1>
+      <p>Welcome to ReactJS!</p>
+    </div>
+  );
+}
+
+export default App;`,
+task:"Create a JSX component displaying your name, city and skills."
+},
+
+{
+title:"React Components",
+icon:"🧩",
+level:"Beginner",
+desc:"Build reusable functional components.",
+content:`
+<p>A React component is a JavaScript function that returns JSX.</p>
+<p>Component names should start with a capital letter.</p>
+<p>Split large interfaces into smaller components for easier maintenance.</p>
+`,
+code:`function Header() {
+  return <header><h1>My Website</h1></header>;
+}
+
+function Footer() {
+  return <footer>Copyright 2026</footer>;
+}
+
+export default function App() {
+  return (
+    <>
+      <Header />
+      <main>Welcome!</main>
+      <Footer />
+    </>
+  );
+}`,
+task:"Create Navbar, Hero and Footer components."
+},
+
+{
+title:"Props",
+icon:"📦",
+level:"Beginner",
+desc:"Pass data between parent and child components.",
+content:`
+<p>Props are values passed from a parent component to a child component.</p>
+<p>Props let components display different information while reusing the same structure.</p>
+<p>Props should be treated as read-only.</p>
+`,
+code:`function Student({ name, course }) {
+  return (
+    <div>
+      <h2>{name}</h2>
+      <p>Course: {course}</p>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <Student
+      name="Rahul"
+      course="ReactJS"
+    />
+  );
+}`,
+task:"Create a reusable ProductCard component using props."
+},
+
+{
+title:"Conditional Rendering",
+icon:"🔀",
+level:"Beginner",
+desc:"Display UI based on conditions.",
+content:`
+<p>Conditional rendering controls which elements appear.</p>
+<p>Use if statements, ternary operators or logical AND expressions.</p>
+<p>This is useful for authentication states, loading messages and notifications.</p>
+`,
+code:`function Dashboard({ isLoggedIn }) {
+  return (
+    <div>
+      {isLoggedIn
+        ? <h2>Welcome Back!</h2>
+        : <h2>Please Login</h2>}
+    </div>
+  );
+}
+
+export default function App() {
+  return <Dashboard isLoggedIn={true} />;
+}`,
+task:"Display different messages for logged-in and logged-out users."
+},
+
+{
+title:"Lists and Keys",
+icon:"📋",
+level:"Beginner",
+desc:"Render dynamic lists using map().",
+content:`
+<p>Use JavaScript array methods to render collections of elements.</p>
+<p>Each element in a rendered list needs a stable, unique key among its siblings.</p>
+<p>Prefer IDs from your data instead of array indexes when items can change order.</p>
+`,
+code:`const students = [
+  { id: 1, name: "Amit" },
+  { id: 2, name: "Ravi" },
+  { id: 3, name: "Priya" }
+];
+
+export default function App() {
+  return (
+    <ul>
+      {students.map(student => (
+        <li key={student.id}>
+          {student.name}
+        </li>
+      ))}
+    </ul>
+  );
+}`,
+task:"Render a list of five courses using map() and unique keys."
+},
+
+{
+title:"Events in React",
+icon:"🖱️",
+level:"Beginner",
+desc:"Handle clicks and user interactions.",
+content:`
+<p>React uses event handlers to respond to user actions.</p>
+<p>Common event props include onClick, onChange and onSubmit.</p>
+<p>Pass the handler function instead of calling it during rendering.</p>
+`,
+code:`export default function App() {
+  function handleClick() {
+    alert("Button clicked!");
+  }
+
+  return (
+    <button onClick={handleClick}>
+      Click Me
+    </button>
+  );
+}`,
+task:"Create three buttons with different click actions."
+},
+
+{
+title:"useState Hook",
+icon:"🔄",
+level:"Intermediate",
+desc:"Manage changing data inside components.",
+content:`
+<p>useState lets a component remember information between renders.</p>
+<p>It returns the current state value and a setter function.</p>
+<p>Use the functional updater form when the next value depends on the previous value.</p>
+`,
+code:`import { useState } from "react";
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <h2>Count: {count}</h2>
+
+      <button onClick={() =>
+        setCount(c => c + 1)
+      }>
+        Increase
+      </button>
+
+      <button onClick={() =>
+        setCount(c => c - 1)
+      }>
+        Decrease
+      </button>
+    </div>
+  );
+}`,
+task:"Build a counter with increase, decrease and reset buttons."
+},
+
+{
+title:"useEffect Hook",
+icon:"⏳",
+level:"Intermediate",
+desc:"Synchronize components with external systems.",
+content:`
+<p>useEffect is used to synchronize components with external systems.</p>
+<p>Examples include subscriptions, browser events and network connections.</p>
+<p>Effects can return cleanup functions.</p>
+<p>Do not use an Effect for calculations that can happen during rendering.</p>
+`,
+code:`import { useEffect, useState } from "react";
+
+export default function App() {
+  const [width, setWidth] = useState(
+    window.innerWidth
+  );
+
+  useEffect(() => {
+    function updateWidth() {
+      setWidth(window.innerWidth);
+    }
+
+    window.addEventListener(
+      "resize", updateWidth
+    );
+
+    return () => {
+      window.removeEventListener(
+        "resize", updateWidth
+      );
+    };
+  }, []);
+
+  return <h2>Width: {width}px</h2>;
+}`,
+task:"Create a component that displays the current browser width."
+},
+
+{
+title:"Forms in React",
+icon:"📝",
+level:"Intermediate",
+desc:"Build controlled forms and validate input.",
+content:`
+<p>Controlled inputs receive their values from React state.</p>
+<p>Use onChange to update state when users type.</p>
+<p>Use onSubmit to process form submissions and prevent default browser navigation when appropriate.</p>
+`,
+code:`import { useState } from "react";
+
+export default function App() {
+  const [name, setName] = useState("");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    alert("Hello " + name);
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input
+        value={name}
+        onChange={e =>
+          setName(e.target.value)
+        }
+        placeholder="Your name"
+        required
+      />
+
+      <button type="submit">
+        Submit
+      </button>
+    </form>
+  );
+}`,
+task:"Create a student registration form with name, email and course."
+},
+
+{
+title:"useRef Hook",
+icon:"🎯",
+level:"Intermediate",
+desc:"Access DOM elements and store mutable references.",
+content:`
+<p>useRef creates a reference that persists across renders.</p>
+<p>Changing a ref does not trigger a re-render.</p>
+<p>Refs are commonly used for focusing inputs and integrating with browser APIs.</p>
+`,
+code:`import { useRef } from "react";
+
+export default function App() {
+  const inputRef = useRef(null);
+
+  function focusInput() {
+    inputRef.current?.focus();
+  }
+
+  return (
+    <div>
+      <input ref={inputRef} />
+
+      <button onClick={focusInput}>
+        Focus Input
+      </button>
+    </div>
+  );
+}`,
+task:"Create a search input that receives focus when a button is clicked."
+},
+
+{
+title:"Context API",
+icon:"🌐",
+level:"Intermediate",
+desc:"Share data across components without prop drilling.",
+content:`
+<p>Context allows components to access shared information from a provider.</p>
+<p>It is useful for themes, language settings and other values needed by many components.</p>
+<p>Use context when passing props through many unrelated intermediate components becomes inconvenient.</p>
+`,
+code:`import {
+  createContext,
+  useContext
+} from "react";
+
+const ThemeContext = createContext("light");
+
+function Header() {
+  const theme = useContext(ThemeContext);
+
+  return <h2>Theme: {theme}</h2>;
+}
+
+export default function App() {
+  return (
+    <ThemeContext.Provider value="dark">
+      <Header />
+    </ThemeContext.Provider>
+  );
+}`,
+task:"Create a light/dark theme switcher using Context API."
+},
+
+{
+title:"Custom Hooks",
+icon:"🪝",
+level:"Advanced",
+desc:"Extract reusable stateful logic.",
+content:`
+<p>Custom hooks are JavaScript functions whose names start with use.</p>
+<p>They can call built-in hooks and share stateful logic between components.</p>
+<p>Each call to a custom hook maintains its own state unless shared state is managed separately.</p>
+`,
+code:`import { useState } from "react";
+
+function useToggle(initial = false) {
+  const [value, setValue] = useState(initial);
+
+  function toggle() {
+    setValue(v => !v);
+  }
+
+  return [value, toggle];
+}
+
+export default function App() {
+  const [open, toggle] = useToggle();
+
+  return (
+    <button onClick={toggle}>
+      {open ? "Open" : "Closed"}
+    </button>
+  );
+}`,
+task:"Create a reusable useToggle hook for showing and hiding content."
+},
+
+{
+title:"API Integration",
+icon:"🌍",
+level:"Advanced",
+desc:"Fetch remote data and handle loading states.",
+content:`
+<p>React applications can retrieve information from APIs.</p>
+<p>Manage loading, success and error states.</p>
+<p>When fetching inside an Effect, clean up or ignore stale requests when dependencies change.</p>
+`,
+code:`import { useEffect, useState } from "react";
+
+export default function Users() {
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch(
+      "https://jsonplaceholder.typicode.com/users",
+      { signal: controller.signal }
+    )
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("Request failed");
+        }
+        return response.json();
+      })
+      .then(setUsers)
+      .catch(error => {
+        if (error.name !== "AbortError") {
+          console.error(error);
+        }
+      });
+
+    return () => controller.abort();
+  }, []);
+
+  return (
+    <ul>
+      {users.map(user => (
+        <li key={user.id}>
+          {user.name}
+        </li>
+      ))}
+    </ul>
+  );
+}`,
+task:"Fetch a list of users and display loading, error and success states."
+},
+
+{
+title:"React Router",
+icon:"🧭",
+level:"Advanced",
+desc:"Build multi-page navigation in React applications.",
+content:`
+<p>Routing lets a React application display different views for different URLs.</p>
+<p>React Router is a separate routing library.</p>
+<p>Learn routes, navigation links, route parameters and nested layouts.</p>
+<p>The following example uses the declarative React Router package.</p>
+`,
+code:`// Install: npm install react-router
+
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link
+} from "react-router";
+
+function Home() {
+  return <h2>Home Page</h2>;
+}
+
+function About() {
+  return <h2>About Page</h2>;
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <nav>
+        <Link to="/">Home</Link>
+        <Link to="/about">About</Link>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}`,
+task:"Build a website with Home, About and Contact routes."
+},
+
+{
+title:"useReducer",
+icon:"⚙️",
+level:"Advanced",
+desc:"Manage complex state updates with reducers.",
+content:`
+<p>useReducer manages state through a reducer function and dispatched actions.</p>
+<p>A reducer receives the previous state and an action, then returns the next state.</p>
+<p>It can help organize complex state transitions.</p>
+`,
+code:`import { useReducer } from "react";
+
+function reducer(state, action) {
+  switch (action.type) {
+    case "increment":
+      return { count: state.count + 1 };
+
+    case "decrement":
+      return { count: state.count - 1 };
+
+    default:
+      return state;
+  }
+}
+
+export default function App() {
+  const [state, dispatch] = useReducer(
+    reducer,
+    { count: 0 }
+  );
+
+  return (
+    <div>
+      <h2>{state.count}</h2>
+
+      <button onClick={() =>
+        dispatch({ type: "increment" })
+      }>
+        +
+      </button>
+
+      <button onClick={() =>
+        dispatch({ type: "decrement" })
+      }>
+        -
+      </button>
+    </div>
+  );
+}`,
+task:"Build a shopping cart quantity manager using useReducer."
+},
+
+{
+title:"React Performance",
+icon:"🚀",
+level:"Advanced",
+desc:"Understand memoization and rendering performance.",
+content:`
+<p>React provides tools such as useMemo, useCallback and memo for optimizing rendering work.</p>
+<p>useMemo caches the result of a calculation between renders when dependencies remain unchanged.</p>
+<p>Measure performance before adding optimizations.</p>
+`,
+code:`import { useMemo, useState } from "react";
+
+export default function App() {
+  const [numbers] = useState([1, 2, 3, 4]);
+  const [count, setCount] = useState(0);
+
+  const total = useMemo(() => {
+    return numbers.reduce(
+      (sum, number) => sum + number,
+      0
+    );
+  }, [numbers]);
+
+  return (
+    <div>
+      <h2>Total: {total}</h2>
+      <p>Count: {count}</p>
+
+      <button onClick={() =>
+        setCount(c => c + 1)
+      }>
+        Increase
+      </button>
+    </div>
+  );
+}`,
+task:"Use useMemo to calculate a filtered product list."
+},
+
+{
+title:"Testing React Applications",
+icon:"🧪",
+level:"Advanced",
+desc:"Learn component testing and debugging.",
+content:`
+<p>Testing helps verify that components behave as expected.</p>
+<p>Common tools include Vitest and React Testing Library.</p>
+<p>Focus on testing user-visible behavior rather than internal implementation details.</p>
+`,
+code:`// Example: Counter.test.jsx
+// Requires Vitest and React Testing Library
+
+import { test, expect } from "vitest";
+import {
+  render,
+  screen
+} from "@testing-library/react";
+
+import App from "./App";
+
+test("renders the heading", () => {
+  render(<App />);
+
+  expect(
+    screen.getByRole("heading")
+  ).toBeTruthy();
+});`,
+task:"Write a test that checks whether your page heading appears."
+},
+
+{
+title:"Build & Deployment",
+icon:"🌟",
+level:"Advanced",
+desc:"Prepare a React application for production.",
+content:`
+<p>After development, build your application for production.</p>
+<p>With a Vite React project, npm run build creates production assets.</p>
+<p>Test the production build before deploying.</p>
+<p>For client-side routing, configure your hosting provider to serve the application entry point for supported routes.</p>
+`,
+code:`# Build the application
+npm run build
+
+# Preview the production build
+npm run preview
+
+# Production files are generated
+# in the dist directory by default.`,
+task:"Build your final React project and prepare it for deployment."
+}
+
+];
+
+/* ==========================
+   MODULE CARDS
+========================== */
+
+const moduleGrid = document.getElementById("moduleGrid");
+const lessonBox = document.getElementById("lessonBox");
+
+const storageKey = "reactMasterProgressV1";
+
+let completed = [];
+
+try {
+  const saved = JSON.parse(
+    localStorage.getItem(storageKey) || "[]"
+  );
+
+  if (Array.isArray(saved)) {
+    completed = [...new Set(
+      saved.filter(index =>
+        Number.isInteger(index) &&
+        index >= 0 &&
+        index < modules.length
+      )
+    )];
+  }
+} catch (error) {
+  completed = [];
+}
+
+function renderModules(search = "") {
+  moduleGrid.innerHTML = "";
+
+  let count = 0;
+
+  modules.forEach((module, index) => {
+    const query = search.toLowerCase().trim();
+
+    const searchable = (
+      module.title + " " +
+      module.desc + " " +
+      module.level
+    ).toLowerCase();
+
+    if (!searchable.includes(query)) {
+      return;
+    }
+
+    count++;
+
+    const card = document.createElement("article");
+    card.className = "module-card";
+
+    card.innerHTML = `
+      <div class="module-icon">${module.icon}</div>
+
+      <span class="module-number">
+        MODULE ${String(index + 1).padStart(2, "0")}
+        • ${module.level}
+      </span>
+
+      <h3>${module.title}</h3>
+      <p>${module.desc}</p>
+
+      <button type="button">
+        Open Lesson →
+      </button>
+    `;
+
+    card.querySelector("button").addEventListener(
+      "click",
+      () => openLesson(index)
+    );
+
+    moduleGrid.appendChild(card);
+  });
+
+  document.getElementById("moduleCount").textContent =
+    `${count} Modules Available`;
+}
+
+/* ==========================
+   LESSON VIEWER
+========================== */
+
+function openLesson(index) {
+  const module = modules[index];
+
+  lessonBox.innerHTML = `
+    <span class="module-number">
+      MODULE ${index + 1} OF ${modules.length}
+    </span>
+
+    <h3>${module.icon} ${module.title}</h3>
+
+    ${module.content}
+
+    <h4>💻 React Code Example</h4>
+
+    <pre><code id="lessonCode"></code></pre>
+
+    <button class="btn btn-outline" id="copyExample">
+      📋 Copy Code
+    </button>
+
+    <h4>🎯 Practice Challenge</h4>
+
+    <div class="challenge">
+      ${module.task}
+    </div>
+
+    <div class="lesson-actions">
+
+      <button class="btn" id="completeBtn">
+        ${completed.includes(index)
+          ? "✓ Completed"
+          : "Mark Complete ✓"}
+      </button>
+
+      <button class="btn btn-outline" id="nextBtn">
+        Next Lesson →
+      </button>
+
+      <button class="btn btn-outline" id="previousBtn">
+        ← Previous
+      </button>
+
+    </div>
+  `;
+
+  document.getElementById("lessonCode").textContent =
+    module.code;
+
+  document.getElementById("copyExample").onclick = () => {
+    copyCode(module.code);
+  };
+
+  document.getElementById("completeBtn").onclick = () => {
+    markComplete(index);
+  };
+
+  document.getElementById("nextBtn").onclick = () => {
+    openLesson((index + 1) % modules.length);
+  };
+
+  document.getElementById("previousBtn").onclick = () => {
+    openLesson(
+      (index - 1 + modules.length) % modules.length
+    );
+  };
+
+  document.getElementById("lessons").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+/* ==========================
+   COURSE PROGRESS
+========================== */
+
+function markComplete(index) {
+  if (!completed.includes(index)) {
+    completed.push(index);
+  }
+
+  try {
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify(completed)
+    );
+  } catch (error) {
+    console.warn("Progress could not be saved.");
+  }
+
+  updateProgress();
+  openLesson(index);
+}
+
+function updateProgress() {
+  const count = completed.length;
+
+  document.getElementById("progressText").textContent =
+    `${count} / ${modules.length} completed`;
+
+  document.getElementById("progressBar").style.width =
+    `${(count / modules.length) * 100}%`;
+}
+
+/* ==========================
+   COPY CODE
+========================== */
+
+async function copyCode(code) {
+  try {
+    await navigator.clipboard.writeText(code);
+    alert("React code copied successfully!");
+  } catch (error) {
+    alert(
+      "Clipboard unavailable. Please select and copy the code manually."
+    );
+  }
+}
+
+/* ==========================
+   SEARCH
+========================== */
+
+document.getElementById("moduleSearch")
+.addEventListener("input", event => {
+  renderModules(event.target.value);
+});
+
+/* ==========================
+   MOBILE NAVIGATION
+========================== */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  const active = navLinks.classList.toggle("active");
+
+  menuBtn.setAttribute(
+    "aria-expanded",
+    String(active)
+  );
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    menuBtn.setAttribute("aria-expanded", "false");
+  });
+});
+
+/* ==========================
+   INITIALIZATION
+========================== */
+
+renderModules();
+updateProgress();
+openLesson(0);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8742971701886365"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Security Master Course</title>
+
+<style>
+:root {
+  --bg: #080e1c;
+  --card: #111c30;
+  --card2: #17253d;
+  --border: #293c55;
+  --green: #00e6a8;
+  --blue: #38bdf8;
+  --text: #eef6ff;
+  --muted: #aabbd0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.container {
+  width: min(1200px, 94%);
+  margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+  background: #0d1729;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: white;
+}
+
+.logo span {
+  color: var(--green);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.nav-links a {
+  color: #d3e0f1;
+  font-size: 14px;
+}
+
+.nav-links a:hover {
+  color: var(--green);
+}
+
+/* HERO */
+
+.hero {
+  padding: 95px 0;
+  background:
+    radial-gradient(circle at 85% 20%, #008f7040, transparent 38%),
+    radial-gradient(circle at 15% 80%, #1766a030, transparent 45%),
+    #080e1c;
+}
+
+.hero-content {
+  max-width: 800px;
+}
+
+.badge {
+  display: inline-block;
+  background: #073f38;
+  border: 1px solid #16856c;
+  color: #80ffe0;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 6vw, 64px);
+  line-height: 1.15;
+  margin: 25px 0;
+}
+
+.gradient {
+  background: linear-gradient(90deg, var(--green), var(--blue));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 670px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--green);
+  color: #031a16;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 19px;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  background: #6affd5;
+}
+
+.btn-outline {
+  background: #243750;
+  color: white;
+}
+
+.btn-outline:hover {
+  background: #36516e;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 45px;
+  max-width: 650px;
+}
+
+.stat {
+  background: #ffffff09;
+  border: 1px solid #ffffff1c;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  color: var(--green);
+  font-size: 30px;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* SECTIONS */
+
+.section {
+  padding: 75px 0;
+}
+
+.section-title {
+  font-size: clamp(26px, 4vw, 37px);
+  margin-bottom: 12px;
+}
+
+.section-desc {
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+/* COURSE */
+
+.progress-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 24px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.progress-info span {
+  color: var(--green);
+}
+
+.progress-bar {
+  height: 12px;
+  background: #29394e;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 18px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--green), var(--blue));
+  transition: width .4s;
+}
+
+.course-layout {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.sidebar {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 18px;
+  max-height: 650px;
+  overflow-y: auto;
+}
+
+.sidebar h3 {
+  margin-bottom: 16px;
+}
+
+.lesson-btn {
+  width: 100%;
+  display: block;
+  padding: 12px;
+  background: transparent;
+  color: #bfd0e4;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  text-align: left;
+  margin-bottom: 7px;
+  font-size: 13px;
+}
+
+.lesson-btn:hover {
+  background: #22354b;
+}
+
+.lesson-btn.active {
+  background: #07594b;
+  border-color: #0a997b;
+  color: white;
+}
+
+.lesson-content {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 30px;
+  min-height: 550px;
+}
+
+.lesson-number {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.lesson-content h2 {
+  margin: 13px 0;
+  font-size: clamp(24px, 4vw, 32px);
+}
+
+.lesson-content > p {
+  color: var(--muted);
+}
+
+.content-box {
+  background: #0b1527;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 21px;
+  margin-top: 22px;
+}
+
+.content-box h3 {
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.content-box p {
+  color: #c4d3e6;
+}
+
+.content-box ol,
+.content-box ul {
+  padding-left: 23px;
+  color: #c4d3e6;
+}
+
+.content-box li {
+  margin-bottom: 10px;
+}
+
+.example {
+  background: #071d1d;
+  border-left: 4px solid var(--green);
+  padding: 15px;
+  border-radius: 8px;
+  color: #b5ffe8;
+  overflow-wrap: anywhere;
+}
+
+.quiz-option {
+  display: block;
+  border: 1px solid #344962;
+  padding: 12px;
+  border-radius: 9px;
+  margin: 9px 0;
+  cursor: pointer;
+  color: #d6e3f3;
+}
+
+.quiz-option:hover {
+  background: #21354d;
+}
+
+.quiz-option input {
+  accent-color: var(--green);
+  margin-right: 7px;
+}
+
+.feedback {
+  margin-top: 12px;
+  min-height: 25px;
+  font-weight: 700;
+}
+
+.lesson-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+/* CARDS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px;
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--green);
+}
+
+.card-icon {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.project-label {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.resources {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: 15px;
+}
+
+.resources ul {
+  padding-left: 20px;
+}
+
+.resources li {
+  margin: 12px 0;
+}
+
+footer {
+  background: #0d1729;
+  border-top: 1px solid var(--border);
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .course-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+}
+
+@media(max-width: 720px) {
+  .navbar {
+    flex-direction: column;
+    padding: 15px 0;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .hero {
+    padding: 65px 0;
+  }
+
+  .course-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    max-height: 270px;
+  }
+
+  .lesson-content {
+    padding: 19px;
+  }
+
+  .section {
+    padding: 50px 0;
+  }
+}
+
+@media(max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    gap: 8px;
+  }
+
+  .stat {
+    padding: 15px 5px;
+  }
+
+  .stat strong {
+    font-size: 23px;
+  }
+
+  .stat span {
+    font-size: 11px;
+  }
+
+  .btn {
+    padding: 11px 14px;
+    font-size: 13px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container navbar">
+    <a href="#home" class="logo">🛡 Cyber<span>Academy</span></a>
+
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#course">Course</a>
+      <a href="#topics">Topics</a>
+      <a href="#projects">Projects</a>
+      <a href="#resources">Resources</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+
+      <span class="badge">🔐 COMPLETE CYBER SECURITY COURSE</span>
+
+      <h1>
+        Learn <span class="gradient">Cyber Security</span><br>
+        From Zero to Advanced
+      </h1>
+
+      <p>
+        Start your cybersecurity journey with easy English lessons.
+        Learn networking, Linux, online safety, encryption,
+        ethical hacking concepts, web security and defensive
+        cybersecurity skills through practical exercises.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#course" class="btn">Start Learning →</a>
+        <a href="#topics" class="btn btn-outline">Explore Topics</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <strong>16</strong>
+          <span>Lessons</span>
+        </div>
+
+        <div class="stat">
+          <strong>6</strong>
+          <span>Practice Projects</span>
+        </div>
+
+        <div class="stat">
+          <strong>100%</strong>
+          <span>Self-Paced</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="course">
+  <div class="container">
+
+    <h2 class="section-title">Cyber Security Learning Path</h2>
+
+    <p class="section-desc">
+      Follow every lesson in order. Read the explanation,
+      complete the exercise and check your understanding.
+    </p>
+
+    <div class="progress-card">
+      <div class="progress-info">
+        <h3>Your Learning Progress</h3>
+        <span id="progressText">0 of 16 lessons completed</span>
+      </div>
+
+      <div class="progress-bar"
+           id="progressBar"
+           role="progressbar"
+           aria-label="Course progress"
+           aria-valuemin="0"
+           aria-valuemax="16"
+           aria-valuenow="0">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="course-layout">
+
+      <aside class="sidebar">
+        <h3>📚 Course Curriculum</h3>
+        <div id="lessonNavigation"></div>
+      </aside>
+
+      <main class="lesson-content" id="lessonContent"></main>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="topics">
+  <div class="container">
+
+    <h2 class="section-title">What You Will Learn</h2>
+    <p class="section-desc">
+      Build strong foundations before moving into advanced security concepts.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>Cybersecurity Basics</h3>
+        <p>Understand threats, vulnerabilities, risk and protection.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>Networking</h3>
+        <p>Learn IP addresses, DNS, routers, protocols and firewalls.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🐧</div>
+        <h3>Linux Fundamentals</h3>
+        <p>Understand Linux, files, permissions and basic commands.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔑</div>
+        <h3>Account Security</h3>
+        <p>Learn password security, MFA and access control.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔍</div>
+        <h3>Ethical Security Testing</h3>
+        <p>Understand authorized testing and responsible reporting.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">💻</div>
+        <h3>Web Application Security</h3>
+        <p>Learn common web risks and secure development concepts.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔐</div>
+        <h3>Cryptography</h3>
+        <p>Understand encryption, hashing and secure communication.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🚨</div>
+        <h3>Incident Response</h3>
+        <p>Learn how organizations detect and respond to incidents.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">☁️</div>
+        <h3>Cloud Security</h3>
+        <p>Explore permissions, data protection and cloud risks.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="container">
+
+    <h2 class="section-title">Practical Cybersecurity Projects</h2>
+
+    <p class="section-desc">
+      Practice defensive cybersecurity skills using your own
+      devices, fictional scenarios and authorized environments.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <span class="project-label">PROJECT 01</span>
+        <h3>🔑 Password Safety Checklist</h3>
+        <p>
+          Create a checklist for strong passwords,
+          password managers and multifactor authentication.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="project-label">PROJECT 02</span>
+        <h3>📧 Phishing Awareness</h3>
+        <p>
+          Review fictional suspicious messages and identify
+          warning signs without opening unknown links.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="project-label">PROJECT 03</span>
+        <h3>🌐 Home Network Diagram</h3>
+        <p>
+          Draw a diagram of your own router, devices
+          and internet connection.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="project-label">PROJECT 04</span>
+        <h3>💻 Linux Practice</h3>
+        <p>
+          Practice basic Linux file and directory commands
+          in a personal learning environment.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="project-label">PROJECT 05</span>
+        <h3>🛡️ Website Security Review</h3>
+        <p>
+          Review your own website's security checklist,
+          authentication design and update practices.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="project-label">PROJECT 06</span>
+        <h3>🚨 Incident Response Plan</h3>
+        <p>
+          Create a response plan for a fictional
+          lost-device or suspicious-login incident.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="resources">
+  <div class="container">
+
+    <h2 class="section-title">Official Learning Resources</h2>
+
+    <div class="resources">
+      <p>
+        Continue learning through trusted cybersecurity resources.
+      </p>
+
+      <ul>
+        <li>
+          <a href="https://www.cisa.gov/"
+             target="_blank" rel="noopener noreferrer">
+            CISA - Cybersecurity Guidance
+          </a>
+        </li>
+
+        <li>
+          <a href="https://www.nist.gov/cyberframework"
+             target="_blank" rel="noopener noreferrer">
+            NIST Cybersecurity Framework
+          </a>
+        </li>
+
+        <li>
+          <a href="https://owasp.org/www-project-top-ten/"
+             target="_blank" rel="noopener noreferrer">
+            OWASP Top 10 Web Security Risks
+          </a>
+        </li>
+
+        <li>
+          <a href="https://top10.owasp.org/2025/"
+             target="_blank" rel="noopener noreferrer">
+            OWASP Top 10:2025
+          </a>
+        </li>
+      </ul>
+
+      <p style="margin-top:18px;color:#aabbd0">
+        Important: Practice security testing only on systems
+        you own or have explicit permission to assess.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 CyberAcademy | Learn • Practice • Protect</p>
+</footer>
+
+<script>
+const lessons = [
+  {
+    title: "Introduction to Cybersecurity",
+    description:
+      "Cybersecurity means protecting computers, networks, accounts and information from unauthorized access, damage and disruption.",
+    points: [
+      "Cybersecurity protects digital information and systems.",
+      "A threat is something that could cause harm.",
+      "A vulnerability is a weakness that could be exploited.",
+      "Risk combines the possibility of an incident with its potential impact.",
+      "Security is an ongoing process, not a one-time action."
+    ],
+    example:
+      "Example: A person uses a strong password and multifactor authentication to help protect an email account.",
+    task:
+      "Write down five digital things you want to protect, such as your email, phone and personal files.",
+    question:
+      "What is the main purpose of cybersecurity?",
+    options: [
+      "Protect systems and information",
+      "Make computers slower",
+      "Share private information"
+    ],
+    answer: 0
+  },
+
+  {
+    title: "CIA Triad: Security Fundamentals",
+    description:
+      "The CIA Triad describes three important goals of information security: Confidentiality, Integrity and Availability.",
+    points: [
+      "Confidentiality means only authorized people can access information.",
+      "Integrity means information stays accurate and is not changed improperly.",
+      "Availability means systems and information are accessible when needed.",
+      "Access controls support confidentiality.",
+      "Backups and recovery planning support availability."
+    ],
+    example:
+      "A student management system should keep student records private, accurate and available to authorized staff.",
+    task:
+      "Explain how confidentiality, integrity and availability apply to an online banking application.",
+    question:
+      "Which CIA principle focuses on keeping data accurate?",
+    options: [
+      "Availability",
+      "Integrity",
+      "Confidentiality"
+    ],
+    answer: 1
+  },
+
+  {
+    title: "Computer Networking Basics",
+    description:
+      "A computer network connects devices so they can exchange information. Understanding networking helps you understand how security controls protect communication.",
+    points: [
+      "An IP address identifies a network interface.",
+      "A router helps move data between networks.",
+      "DNS helps translate domain names into IP addresses.",
+      "TCP and UDP are transport protocols.",
+      "HTTPS is used for encrypted web communication.",
+      "A firewall applies rules to network traffic."
+    ],
+    example:
+      "When you open a website, your browser may use DNS to find its address and HTTPS to communicate securely.",
+    task:
+      "Draw your home network with a router, phone, computer and internet connection.",
+    question:
+      "What does DNS help computers do?",
+    options: [
+      "Translate domain names to IP addresses",
+      "Charge a laptop",
+      "Create computer hardware"
+    ],
+    answer: 0
+  },
+
+  {
+    title: "Operating Systems and Linux",
+    description:
+      "An operating system manages computer hardware, applications, files and user access. Linux is widely used in servers and technical learning environments.",
+    points: [
+      "Windows and Linux are examples of operating systems.",
+      "Linux uses directories to organize files.",
+      "A terminal allows text-based interaction.",
+      "The pwd command shows the current directory.",
+      "The ls command lists directory contents.",
+      "The cd command changes directories.",
+      "File permissions control access to files."
+    ],
+    example:
+      "Safe practice commands in your own Linux environment: pwd, ls, mkdir practice, cd practice.",
+    task:
+      "Create a practice folder on your own Linux system and navigate into it.",
+    question:
+      "Which Linux command displays the current directory?",
+    options: [
+      "pwd",
+      "mkdir",
+      "clear"
+    ],
+    answer: 0
+  },
+
+  {
+    title: "Passwords and Authentication",
+    description:
+      "Authentication verifies identity. Strong, unique passwords and multifactor authentication help protect accounts.",
+    points: [
+      "Use a unique password for every important account.",
+      "Long, randomly generated passwords are preferable.",
+      "A password manager can help store passwords.",
+      "Multifactor authentication adds another verification step.",
+      "Never share passwords or one-time security codes.",
+      "Review account recovery options regularly."
+    ],
+    example:
+      "A password manager can generate a unique password for an email account while MFA adds another protection step.",
+    task:
+      "Create an account-security checklist without writing down any real passwords.",
+    question:
+      "What is the purpose of multifactor authentication?",
+    options: [
+      "Remove all passwords",
+      "Add another identity verification step",
+      "Make passwords public"
+    ],
+    answer: 1
+  },
+
+  {
+    title: "Malware and Computer Threats",
+    description:
+      "Malware is malicious software designed to harm, disrupt or gain unauthorized access to devices and information.",
+    points: [
+      "A virus is malware that can attach to other files.",
+      "A worm can spread between systems.",
+      "Ransomware may block access to information.",
+      "Spyware may secretly collect information.",
+      "Security updates reduce exposure to known weaknesses.",
+      "Backups help with recovery after data loss."
+    ],
+    example:
+      "A suspicious attachment may contain malware. Avoid opening unexpected files and verify the sender through a trusted channel.",
+    task:
+      "Prepare a checklist for keeping your personal computer updated and backed up.",
+    question:
+      "What is malware?",
+    options: [
+      "A type of computer screen",
+      "Malicious software",
+      "A safe password"
+    ],
+    answer: 1
+  },
+
+  {
+    title: "Phishing and Social Engineering",
+    description:
+      "Phishing and social engineering use deception to convince people to reveal information or take unsafe actions.",
+    points: [
+      "Phishing messages may impersonate trusted organizations.",
+      "Urgent language can be a warning sign.",
+      "Unexpected links and attachments deserve caution.",
+      "Check requests using an independently verified contact method.",
+      "Do not share passwords or verification codes.",
+      "Report suspicious messages using appropriate channels."
+    ],
+    example:
+      "A fictional email says your account will close immediately unless you enter your password. This is a warning sign that should be independently verified.",
+    task:
+      "Write five warning signs of a suspicious email using fictional examples.",
+    question:
+      "What should you do with an unexpected suspicious link?",
+    options: [
+      "Click immediately",
+      "Forward it to everyone",
+      "Avoid clicking and verify independently"
+    ],
+    answer: 2
+  },
+
+  {
+    title: "Firewalls and Network Protection",
+    description:
+      "Network security uses policies and technical controls to protect communication and limit unauthorized access.",
+    points: [
+      "A firewall allows or blocks traffic based on rules.",
+      "Network segmentation separates different groups of devices.",
+      "Secure Wi-Fi settings help protect wireless access.",
+      "Unnecessary services increase exposure.",
+      "Monitoring can help identify unusual network activity.",
+      "Router firmware should be kept updated."
+    ],
+    example:
+      "A home router can separate guest devices from personal devices when guest-network isolation is supported.",
+    task:
+      "Review the security settings of your own router without changing settings you do not understand.",
+    question:
+      "What is a firewall mainly used for?",
+    options: [
+      "Filtering network traffic",
+      "Editing photographs",
+      "Charging devices"
+    ],
+    answer: 0
+  },
+
+  {
+    title: "Cryptography and Data Protection",
+    description:
+      "Cryptography helps protect information using mathematical techniques. Encryption and hashing serve different purposes.",
+    points: [
+      "Encryption transforms readable data into protected ciphertext.",
+      "Decryption restores encrypted data using appropriate keys.",
+      "Symmetric encryption uses a shared secret key.",
+      "Asymmetric cryptography uses a related public and private key pair.",
+      "Hash functions produce fixed-length outputs.",
+      "Passwords should be stored using suitable password-hashing methods."
+    ],
+    example:
+      "HTTPS uses cryptographic protocols to help protect data exchanged between a browser and a website.",
+    task:
+      "Write a comparison between encryption and hashing with one everyday example of each.",
+    question:
+      "Which technique is designed to recover original data with the correct key?",
+    options: [
+      "Encryption",
+      "One-way hashing",
+      "File naming"
+    ],
+    answer: 0
+  },
+
+  {
+    title: "Ethical Hacking Fundamentals",
+    description:
+      "Ethical security testing involves assessing systems with explicit authorization to identify and help fix weaknesses.",
+    points: [
+      "Permission is required before testing a system.",
+      "The scope defines which systems and activities are allowed.",
+      "Testing should minimize disruption.",
+      "Findings should be documented accurately.",
+      "Sensitive information must be handled responsibly.",
+      "The purpose is to improve security, not cause harm."
+    ],
+    example:
+      "A company gives written permission to review its own test website under clearly defined rules.",
+    task:
+      "Write a sample authorization checklist for a fictional security assessment.",
+    question:
+      "What must come before security testing?",
+    options: [
+      "Explicit authorization",
+      "Guessing passwords",
+      "Accessing unknown systems"
+    ],
+    answer: 0
+  },
+
+  {
+    title: "Web Application Security",
+    description:
+      "Web application security focuses on protecting websites and applications from weaknesses involving access, input, configuration and software components.",
+    points: [
+      "Authentication checks who a user is.",
+      "Authorization checks what a user may access.",
+      "Input validation checks whether data follows expected rules.",
+      "Parameterized database queries help prevent SQL injection.",
+      "Secure session handling protects authenticated sessions.",
+      "Software dependencies and configuration require regular review."
+    ],
+    example:
+      "A student portal must verify on the server that a student is authorized to view a particular record.",
+    task:
+      "Create a defensive security checklist for a fictional student management website.",
+    question:
+      "What does authorization determine?",
+    options: [
+      "The screen brightness",
+      "What resources a user can access",
+      "The computer's brand"
+    ],
+    answer: 1
+  },
+
+  {
+    title: "OWASP Top 10 Security Risks",
+    description:
+      "OWASP Top 10:2025 is an awareness resource describing major categories of web application security risk.",
+    points: [
+      "Broken Access Control: incorrect restrictions on access.",
+      "Security Misconfiguration: unsafe or incorrect settings.",
+      "Software Supply Chain Failures: weaknesses in software dependencies and delivery.",
+      "Cryptographic Failures: inadequate protection of sensitive data.",
+      "Injection: untrusted input changes the meaning of a command or query.",
+      "Insecure Design: security weaknesses in system design.",
+      "Authentication Failures: weaknesses in identity verification.",
+      "Software or Data Integrity Failures: insufficient integrity protection.",
+      "Security Logging and Alerting Failures: poor detection visibility.",
+      "Mishandling of Exceptional Conditions: unsafe handling of unexpected situations."
+    ],
+    example:
+      "A website should check user permissions on the server before returning private information.",
+    task:
+      "Choose three OWASP categories and write one preventive design idea for each.",
+    question:
+      "Which organization publishes the OWASP Top 10?",
+    options: [
+      "OWASP",
+      "A weather service",
+      "A hardware manufacturer"
+    ],
+    answer: 0
+  },
+
+  {
+    title: "Security Monitoring and Incident Response",
+    description:
+      "Security teams monitor systems for suspicious events and use incident response plans to handle possible security incidents.",
+    points: [
+      "Logs record events such as sign-ins and system errors.",
+      "Monitoring helps identify unusual activity.",
+      "An alert signals something that needs investigation.",
+      "Incident response starts with understanding what happened.",
+      "Containment aims to limit further harm.",
+      "Recovery restores normal operations safely.",
+      "Lessons learned improve future defenses."
+    ],
+    example:
+      "A security team investigates an unusual sign-in alert and follows its approved incident response process.",
+    task:
+      "Write a simple incident response plan for a fictional lost laptop.",
+    question:
+      "What is a purpose of security monitoring?",
+    options: [
+      "Detect suspicious activity",
+      "Delete every system log",
+      "Disable all security settings"
+    ],
+    answer: 0
+  },
+
+  {
+    title: "Cloud Security and Data Privacy",
+    description:
+      "Cloud security protects data, applications and services hosted on cloud platforms. Data privacy focuses on appropriate collection, use and protection of personal information.",
+    points: [
+      "Understand which information is stored in the cloud.",
+      "Use least-privilege access permissions.",
+      "Enable multifactor authentication where supported.",
+      "Review sharing permissions.",
+      "Protect sensitive information.",
+      "Understand the cloud provider and customer responsibilities.",
+      "Maintain appropriate backups and recovery plans."
+    ],
+    example:
+      "A cloud document containing private customer information should only be shared with authorized people.",
+    task:
+      "Review the sharing settings of a non-sensitive document in your own cloud account.",
+    question:
+      "What does least privilege mean?",
+    options: [
+      "Give everyone full access",
+      "Provide only the access needed",
+      "Share every password"
+    ],
+    answer: 1
+  },
+
+  {
+    title: "Cybersecurity Framework and Risk Management",
+    description:
+      "NIST Cybersecurity Framework 2.0 helps organizations understand and manage cybersecurity risks using six connected functions.",
+    points: [
+      "Govern: establish cybersecurity strategy, roles and policies.",
+      "Identify: understand assets, systems and risks.",
+      "Protect: use safeguards to reduce risk.",
+      "Detect: identify possible cybersecurity incidents.",
+      "Respond: take action when an incident occurs.",
+      "Recover: restore affected capabilities and improve resilience."
+    ],
+    example:
+      "A small business identifies important customer records, protects them, monitors access and prepares a recovery plan.",
+    task:
+      "Create a six-part cybersecurity plan for a fictional online store using the NIST functions.",
+    question:
+      "Which NIST function focuses on restoring affected services?",
+    options: [
+      "Identify",
+      "Recover",
+      "Govern"
+    ],
+    answer: 1
+  },
+
+  {
+    title: "Final Projects and Cybersecurity Career Path",
+    description:
+      "Bring your knowledge together through practical defensive projects. Build a portfolio that demonstrates clear thinking, documentation and responsible security practices.",
+    points: [
+      "Complete a personal account-security checklist.",
+      "Create a fictional phishing awareness guide.",
+      "Draw a home network diagram.",
+      "Document basic Linux practice.",
+      "Prepare a defensive website-security review.",
+      "Create an incident response plan.",
+      "Explore roles such as security analyst, security engineer and security auditor.",
+      "Continue learning with official resources and authorized practice."
+    ],
+    example:
+      "A beginner portfolio might contain a network diagram, a security checklist, a fictional incident report and a documented website security review.",
+    task:
+      "Choose two projects, complete them and write a short explanation of what you learned.",
+    question:
+      "What is an appropriate way to develop cybersecurity skills?",
+    options: [
+      "Test systems without permission",
+      "Use authorized practice environments",
+      "Access private accounts"
+    ],
+    answer: 1
+  }
+];
+
+const navigation = document.getElementById("lessonNavigation");
+const content = document.getElementById("lessonContent");
+
+let currentLesson = 0;
+let completedLessons = [];
+
+try {
+  const saved = JSON.parse(
+    localStorage.getItem("cyberCourseProgress") || "[]"
+  );
+
+  if (Array.isArray(saved)) {
+    completedLessons = [...new Set(
+      saved.filter(
+        n => Number.isInteger(n) &&
+             n >= 0 &&
+             n < lessons.length
+      )
+    )];
+  }
+} catch (error) {
+  completedLessons = [];
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(
+      "cyberCourseProgress",
+      JSON.stringify(completedLessons)
+    );
+  } catch (error) {
+    console.log("Progress could not be saved.");
+  }
+}
+
+function updateProgress() {
+  const done = completedLessons.length;
+  const total = lessons.length;
+  const percentage = (done / total) * 100;
+
+  document.getElementById("progressFill").style.width =
+    percentage + "%";
+
+  document.getElementById("progressText").textContent =
+    `${done} of ${total} lessons completed`;
+
+  document.getElementById("progressBar")
+    .setAttribute("aria-valuenow", done);
+}
+
+function createElement(tag, text, className = "") {
+  const element = document.createElement(tag);
+  element.textContent = text;
+
+  if (className) {
+    element.className = className;
+  }
+
+  return element;
+}
+
+function renderNavigation() {
+  navigation.innerHTML = "";
+
+  lessons.forEach((lesson, index) => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "lesson-btn";
+
+    if (index === currentLesson) {
+      button.classList.add("active");
+      button.setAttribute("aria-current", "step");
+    }
+
+    const completed = completedLessons.includes(index);
+
+    button.textContent =
+      `${completed ? "✓ " : ""}${String(index + 1).padStart(2, "0")}. ${lesson.title}`;
+
+    button.addEventListener("click", () => {
+      openLesson(index);
+    });
+
+    navigation.appendChild(button);
+  });
+}
+
+function createBox(title) {
+  const box = document.createElement("section");
+  box.className = "content-box";
+
+  box.appendChild(createElement("h3", title));
+  content.appendChild(box);
+
+  return box;
+}
+
+function renderLesson() {
+  content.innerHTML = "";
+
+  const lesson = lessons[currentLesson];
+
+  content.appendChild(
+    createElement(
+      "span",
+      `LESSON ${currentLesson + 1} OF ${lessons.length}`,
+      "lesson-number"
+    )
+  );
+
+  content.appendChild(
+    createElement("h2", lesson.title)
+  );
+
+  content.appendChild(
+    createElement("p", lesson.description)
+  );
+
+  // Explanation
+  const explanationBox = createBox(
+    "📖 Step-by-Step Explanation"
+  );
+
+  const list = document.createElement("ol");
+
+  lesson.points.forEach(point => {
+    list.appendChild(createElement("li", point));
+  });
+
+  explanationBox.appendChild(list);
+
+  // Example
+  const exampleBox = createBox("💡 Easy Example");
+
+  exampleBox.appendChild(
+    createElement("div", lesson.example, "example")
+  );
+
+  // Practice
+  const practiceBox = createBox("🎯 Practice Exercise");
+
+  practiceBox.appendChild(
+    createElement("p", lesson.task)
+  );
+
+  // Quiz
+  const quizBox = createBox("🧠 Knowledge Check");
+
+  quizBox.appendChild(
+    createElement("p", lesson.question)
+  );
+
+  lesson.options.forEach((option, index) => {
+    const label = document.createElement("label");
+    label.className = "quiz-option";
+
+    const input = document.createElement("input");
+
+    input.type = "radio";
+    input.name = "lessonQuiz";
+    input.value = index;
+
+    label.appendChild(input);
+    label.appendChild(
+      document.createTextNode(option)
+    );
+
+    quizBox.appendChild(label);
+  });
+
+  const checkButton = createElement(
+    "button",
+    "Check Answer",
+    "btn btn-outline"
+  );
+
+  checkButton.type = "button";
+
+  const feedback = createElement(
+    "p",
+    "",
+    "feedback"
+  );
+
+  feedback.setAttribute("aria-live", "polite");
+
+  checkButton.addEventListener("click", () => {
+    const selected = quizBox.querySelector(
+      'input[name="lessonQuiz"]:checked'
+    );
+
+    if (!selected) {
+      feedback.textContent = "Please select an answer.";
+      feedback.style.color = "#ffd166";
+      return;
+    }
+
+    if (Number(selected.value) === lesson.answer) {
+      feedback.textContent = "✅ Correct! Excellent work.";
+      feedback.style.color = "#00e6a8";
+    } else {
+      feedback.textContent =
+        "❌ Not correct. Review the explanation and try again.";
+      feedback.style.color = "#ff8c8c";
+    }
+  });
+
+  quizBox.appendChild(checkButton);
+  quizBox.appendChild(feedback);
+
+  // Lesson controls
+  const actions = document.createElement("div");
+  actions.className = "lesson-actions";
+
+  const completeButton = createElement(
+    "button",
+    completedLessons.includes(currentLesson)
+      ? "✓ Lesson Completed"
+      : "Mark Lesson Complete",
+    "btn"
+  );
+
+  completeButton.type = "button";
+
+  completeButton.addEventListener("click", () => {
+    if (!completedLessons.includes(currentLesson)) {
+      completedLessons.push(currentLesson);
+      saveProgress();
+    }
+
+    updateProgress();
+    renderNavigation();
+
+    completeButton.textContent = "✓ Lesson Completed";
+  });
+
+  actions.appendChild(completeButton);
+
+  if (currentLesson > 0) {
+    const previousButton = createElement(
+      "button",
+      "← Previous",
+      "btn btn-outline"
+    );
+
+    previousButton.type = "button";
+
+    previousButton.addEventListener("click", () => {
+      openLesson(currentLesson - 1);
+    });
+
+    actions.appendChild(previousButton);
+  }
+
+  if (currentLesson < lessons.length - 1) {
+    const nextButton = createElement(
+      "button",
+      "Next Lesson →",
+      "btn btn-outline"
+    );
+
+    nextButton.type = "button";
+
+    nextButton.addEventListener("click", () => {
+      openLesson(currentLesson + 1);
+    });
+
+    actions.appendChild(nextButton);
+  }
+
+  content.appendChild(actions);
+}
+
+function openLesson(index) {
+  if (index < 0 || index >= lessons.length) {
+    return;
+  }
+
+  currentLesson = index;
+
+  renderNavigation();
+  renderLesson();
+  updateProgress();
+
+  if (window.innerWidth <= 720) {
+    document.getElementById("lessonContent")
+      .scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+  }
+}
+
+// Initialize website
+openLesson(0);
+</script>
+
+</body>
+</html>

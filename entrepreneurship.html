@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8742971701886365"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrepreneur Academy | Complete Business Course</title>
+
+<style>
+:root {
+  --primary:#635bff;
+  --secondary:#06b6d4;
+  --dark:#111827;
+  --muted:#64748b;
+  --bg:#f5f7ff;
+  --white:#ffffff;
+  --border:#e5e7eb;
+  --green:#10b981;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+  line-height:1.7;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:var(--primary)}
+header{
+  background:white;
+  border-bottom:1px solid var(--border);
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo{
+  font-size:22px;
+  font-weight:800;
+  color:var(--primary);
+}
+.logo span{color:var(--dark)}
+nav a{
+  text-decoration:none;
+  color:var(--dark);
+  margin-left:20px;
+  font-weight:600;
+}
+.btn{
+  background:var(--primary);
+  color:white;
+  border:0;
+  padding:12px 22px;
+  border-radius:12px;
+  font-weight:bold;
+  transition:.25s;
+}
+.btn:hover{
+  background:#4f46e5;
+  transform:translateY(-2px);
+}
+.btn:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+.btn-light{
+  background:#eef2ff;
+  color:var(--primary);
+}
+.hero{
+  background:linear-gradient(125deg,#312e81,#635bff,#0891b2);
+  color:white;
+  padding:75px 6%;
+  text-align:center;
+}
+.hero h1{
+  font-size:clamp(32px,5vw,58px);
+  max-width:850px;
+  margin:15px auto;
+  line-height:1.2;
+}
+.hero p{
+  max-width:650px;
+  margin:20px auto;
+  color:#e0e7ff;
+  font-size:18px;
+}
+.badge{
+  display:inline-block;
+  background:#ffffff24;
+  border:1px solid #ffffff55;
+  padding:7px 18px;
+  border-radius:30px;
+}
+.hero .btn{
+  background:white;
+  color:#4338ca;
+  margin-top:15px;
+}
+.stats{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  flex-wrap:wrap;
+  margin-top:35px;
+}
+.stats strong{
+  display:block;
+  font-size:25px;
+}
+.container{
+  max-width:1300px;
+  margin:auto;
+  padding:35px 20px;
+}
+.course-layout{
+  display:grid;
+  grid-template-columns:300px minmax(0,1fr);
+  gap:25px;
+  align-items:start;
+}
+.sidebar,.lesson,.panel{
+  background:white;
+  border-radius:20px;
+  box-shadow:0 8px 30px #1725540a;
+  border:1px solid var(--border);
+}
+.sidebar{
+  padding:22px;
+  position:sticky;
+  top:90px;
+}
+.sidebar h2{margin-top:0}
+.search{
+  width:100%;
+  border:1px solid #dbe1ee;
+  border-radius:10px;
+  padding:12px;
+  margin:12px 0;
+}
+.progress{
+  height:10px;
+  background:#e2e8f0;
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#10b981,#06b6d4);
+  transition:.3s;
+}
+#lessonList{
+  max-height:55vh;
+  overflow:auto;
+  margin-top:18px;
+}
+.lesson-link{
+  width:100%;
+  padding:13px;
+  border:0;
+  background:transparent;
+  text-align:left;
+  border-radius:10px;
+  margin:3px 0;
+  color:#334155;
+}
+.lesson-link:hover{background:#f1f5ff}
+.lesson-link.active{
+  background:#ede9fe;
+  color:#4f46e5;
+  font-weight:bold;
+}
+.lesson-link.done{border-left:4px solid var(--green)}
+.lesson{
+  padding:35px;
+  min-height:500px;
+}
+.lesson-label{
+  color:var(--primary);
+  font-weight:bold;
+  text-transform:uppercase;
+  font-size:13px;
+  letter-spacing:1px;
+}
+.lesson h2{
+  font-size:clamp(26px,3vw,38px);
+  line-height:1.25;
+}
+.lesson h3{
+  margin-top:28px;
+  color:#312e81;
+}
+.lesson p,.lesson li{color:#475569}
+.example{
+  background:#ecfdf5;
+  border-left:4px solid #10b981;
+  padding:18px;
+  border-radius:12px;
+  margin:25px 0;
+}
+.tip{
+  background:#eff6ff;
+  border-left:4px solid #3b82f6;
+  padding:18px;
+  border-radius:12px;
+  margin:25px 0;
+}
+.task{
+  background:#fff7ed;
+  border-left:4px solid #f97316;
+  padding:18px;
+  border-radius:12px;
+  margin:25px 0;
+}
+.lesson-footer{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  border-top:1px solid var(--border);
+  padding-top:25px;
+  margin-top:35px;
+}
+.section-title{
+  text-align:center;
+  font-size:34px;
+  margin:45px 0 10px;
+}
+.section-subtitle{
+  text-align:center;
+  color:var(--muted);
+  margin-bottom:30px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+.panel{padding:25px}
+.panel h3{margin-top:5px}
+.icon{font-size:34px}
+.panel p{color:var(--muted)}
+.calculator{
+  max-width:750px;
+  margin:30px auto;
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+label{
+  display:block;
+  font-weight:bold;
+  font-size:14px;
+}
+label input{
+  display:block;
+  width:100%;
+  margin-top:7px;
+  border:1px solid #cbd5e1;
+  padding:12px;
+  border-radius:10px;
+}
+.result{
+  margin-top:20px;
+  padding:22px;
+  background:#eef2ff;
+  border-radius:15px;
+  font-size:20px;
+  font-weight:bold;
+}
+.quiz-option{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:#f8fafc;
+  border:1px solid #cbd5e1;
+  padding:14px;
+  border-radius:10px;
+  margin:10px 0;
+}
+.quiz-option:hover{background:#eef2ff}
+.quiz-option.selected{
+  border-color:var(--primary);
+  background:#ede9fe;
+}
+footer{
+  background:#111827;
+  color:white;
+  padding:35px 20px;
+  text-align:center;
+}
+footer p{color:#cbd5e1}
+@media(max-width:900px){
+  .course-layout{grid-template-columns:1fr}
+  .sidebar{position:static}
+  #lessonList{max-height:260px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  header{padding:14px}
+  .logo{font-size:18px}
+  nav a{margin-left:8px;font-size:13px}
+  .hero{padding:55px 20px}
+  .stats{gap:20px}
+  .lesson{padding:22px}
+  .grid,.form-grid{grid-template-columns:1fr}
+  .lesson-footer .btn{flex:1}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🚀 Entrepreneur<span> Academy</span></div>
+  <nav>
+    <a href="#course">Course</a>
+    <a href="#tools">Tools</a>
+    <a href="#practice">Practice</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <span class="badge">Beginner to Advanced • Free Learning</span>
+  <h1>Learn Entrepreneurship From Zero to Business Owner</h1>
+  <p>
+    Understand business ideas, customers, marketing, money,
+    startups, and growth through simple English and practical examples.
+  </p>
+  <a href="#course"><button class="btn">Start Learning →</button></a>
+
+  <div class="stats">
+    <div><strong>15</strong>Easy Lessons</div>
+    <div><strong>100%</strong>Beginner Friendly</div>
+    <div><strong>5</strong>Practice Questions</div>
+  </div>
+</section>
+
+<main class="container">
+
+<section id="course">
+  <h2 class="section-title">Complete Entrepreneurship Course</h2>
+  <p class="section-subtitle">
+    Learn one topic at a time. Complete lessons to track your progress.
+  </p>
+
+  <div class="course-layout">
+
+    <aside class="sidebar">
+      <h2>📚 Course Lessons</h2>
+
+      <p id="progressText">0 of 15 lessons completed</p>
+      <div class="progress">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <input
+        class="search"
+        id="search"
+        placeholder="Search lessons..."
+        aria-label="Search lessons"
+      >
+
+      <div id="lessonList"></div>
+    </aside>
+
+    <article class="lesson">
+      <div id="lessonContent"></div>
+
+      <div class="lesson-footer">
+        <button class="btn btn-light" id="prevBtn">← Previous</button>
+        <button class="btn" id="completeBtn">Mark Complete ✓</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="tools">
+  <h2 class="section-title">Business Learning Tools</h2>
+  <p class="section-subtitle">Practice what you learn with simple calculations.</p>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="icon">💡</div>
+      <h3>Idea Validation</h3>
+      <p>Identify a customer problem and check whether people want your solution.</p>
+    </div>
+
+    <div class="panel">
+      <div class="icon">📊</div>
+      <h3>Business Planning</h3>
+      <p>Define your customers, product, costs, sales channels, and goals.</p>
+    </div>
+
+    <div class="panel">
+      <div class="icon">💰</div>
+      <h3>Financial Skills</h3>
+      <p>Understand revenue, expenses, profit, and break-even points.</p>
+    </div>
+  </div>
+
+  <div class="panel calculator">
+    <h2>💰 Business Profit Calculator</h2>
+    <p>Enter your estimated monthly business numbers.</p>
+
+    <div class="form-grid">
+      <label>Price per Product (₹)
+        <input type="number" id="price" value="500" min="0">
+      </label>
+
+      <label>Products Sold per Month
+        <input type="number" id="quantity" value="100" min="0">
+      </label>
+
+      <label>Cost per Product (₹)
+        <input type="number" id="cost" value="250" min="0">
+      </label>
+
+      <label>Monthly Fixed Expenses (₹)
+        <input type="number" id="expenses" value="10000" min="0">
+      </label>
+    </div>
+
+    <button class="btn" id="calculateBtn" style="margin-top:20px">
+      Calculate Profit
+    </button>
+
+    <div class="result" id="profitResult" aria-live="polite"></div>
+    <p><small>Illustrative estimate before taxes and other unlisted costs.</small></p>
+  </div>
+</section>
+
+<section id="practice">
+  <h2 class="section-title">Test Your Knowledge</h2>
+  <p class="section-subtitle">Answer five beginner-friendly questions.</p>
+
+  <div class="panel" style="max-width:750px;margin:auto">
+    <div id="quizBox"></div>
+    <p id="quizFeedback" aria-live="polite"></p>
+    <button class="btn" id="quizNext">Next Question →</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h2>🚀 Entrepreneur Academy</h2>
+  <p>Learn • Build • Test • Improve • Grow</p>
+  <p>Educational content only. Business results are not guaranteed.</p>
+</footer>
+
+<script>
+const lessons = [
+{
+title:"What Is Entrepreneurship?",
+intro:"Entrepreneurship means identifying a problem, creating a useful solution, and building an organization or business around it.",
+points:[
+["Who is an entrepreneur?","An entrepreneur is someone who starts and develops a business while accepting uncertainty and risk."],
+["How does a business work?","A business offers a product or service. Customers pay for it. The business uses that money to cover expenses and hopefully earn profit."],
+["Why do people start businesses?","Common reasons include solving problems, earning income, creating jobs, and building something independently."]
+],
+example:"A student notices that local shops need attractive social media posts. The student offers affordable design services and starts earning from customers.",
+task:"Write three everyday problems that people around you face."
+},
+{
+title:"Entrepreneurial Mindset",
+intro:"An entrepreneurial mindset means thinking creatively, learning from mistakes, and taking thoughtful action.",
+points:[
+["Problem-solving","Instead of asking only why something is difficult, ask how it could become easier."],
+["Calculated risk","Study possible losses before spending money or making important commitments."],
+["Consistency","Small actions repeated regularly can help you develop useful business skills."],
+["Adaptability","Change your approach when customer feedback shows that something is not working."]
+],
+example:"A designer receives poor feedback on a first design, improves it, and offers a better version.",
+task:"Write one skill you want to improve and three actions you can take."
+},
+{
+title:"Finding Business Ideas",
+intro:"A business idea is a possible solution to a problem that customers may be willing to pay to solve.",
+points:[
+["Observe problems","Notice what people complain about, struggle with, or spend time doing."],
+["Use your skills","Consider services you can already provide, such as editing, teaching, design, or programming."],
+["Explore demand","Check whether customers already pay for similar solutions."],
+["Choose carefully","Compare your skills, available budget, competition, and customer needs."]
+],
+example:"A video editor sees that small creators struggle with short-form videos and offers an editing service.",
+task:"List five business ideas and the customer problem each one solves."
+},
+{
+title:"Market Research",
+intro:"Market research means learning about potential customers, competitors, demand, and prices before launching.",
+points:[
+["Identify customers","Decide exactly who needs your product."],
+["Interview people","Ask about their current problems and how they solve them."],
+["Study competitors","Understand what similar businesses offer and where customers remain dissatisfied."],
+["Check willingness to pay","Interest alone is not proof that someone will purchase."]
+],
+example:"Before opening a snack shop, ask nearby customers about preferred foods, prices, and buying habits.",
+task:"Interview five potential customers about one problem. Record their answers."
+},
+{
+title:"Business Models",
+intro:"A business model explains how a business creates value and earns money.",
+points:[
+["Product sales","Sell physical or digital products directly to customers."],
+["Service business","Charge customers for work such as consulting, editing, repairs, or design."],
+["Subscription","Charge a recurring fee for ongoing access or service."],
+["Marketplace","Connect buyers and sellers and potentially earn a fee for completed transactions."]
+],
+example:"A video-editing marketplace connects creators with editors and charges an agreed platform fee.",
+task:"Choose one business model and explain who pays, for what, and how often."
+},
+{
+title:"Creating a Business Plan",
+intro:"A business plan is a written guide explaining what you want to sell, who will buy it, and how the business will operate.",
+points:[
+["Business summary","Describe your business in two or three sentences."],
+["Target market","Explain who your ideal customers are."],
+["Value proposition","Describe why customers should choose your offering."],
+["Operations","List tools, suppliers, staff, and daily activities."],
+["Financial plan","Estimate startup costs, sales, expenses, and cash needs."]
+],
+example:"An editing agency plans to serve local businesses with monthly video packages.",
+task:"Write a one-page plan covering your product, customers, pricing, costs, and first sales strategy."
+},
+{
+title:"Building an MVP",
+intro:"MVP stands for Minimum Viable Product. It is a simple first version that helps you test whether your solution is useful.",
+points:[
+["Start small","Focus on the most important customer problem."],
+["Build the essential solution","Avoid spending heavily on unnecessary features."],
+["Find early users","Let real customers try the solution."],
+["Collect feedback","Ask what works, what is confusing, and what needs improvement."],
+["Improve","Use evidence from customers to decide what to change."]
+],
+example:"Instead of building a complete marketplace app immediately, manually connect a few clients and editors to test demand.",
+task:"Describe the simplest version of your business idea that a customer could actually use."
+},
+{
+title:"Startup Costs and Funding",
+intro:"Startup costs are the expenses required to prepare and launch a business.",
+points:[
+["One-time costs","Examples include equipment, setup fees, and initial inventory."],
+["Recurring costs","Examples include rent, internet, software, salaries, and subscriptions."],
+["Bootstrapping","Using personal savings or business earnings to fund operations."],
+["Loans and investors","Borrowing creates repayment obligations; investment can involve giving up ownership."],
+["Emergency planning","Prepare for unexpected expenses and slower-than-expected sales."]
+],
+example:"A freelance designer may begin with existing equipment and affordable software rather than renting an office.",
+task:"Create a startup budget with essential and optional expenses."
+},
+{
+title:"Revenue, Profit and Cash Flow",
+intro:"Financial management helps you understand whether your business earns enough to cover its costs.",
+points:[
+["Revenue","The total amount received from sales before deducting expenses."],
+["Expenses","Money spent to operate the business."],
+["Profit","Revenue minus expenses over a defined period."],
+["Cash flow","The movement of money entering and leaving the business."],
+["Break-even","The sales level where total revenue equals total costs."]
+],
+example:"If sales are ₹50,000 and total expenses are ₹35,000, profit is ₹15,000 before tax.",
+task:"Use the calculator below to estimate monthly revenue and profit."
+},
+{
+title:"Branding and Marketing",
+intro:"Branding shapes how customers recognize your business. Marketing helps the right customers discover your offering.",
+points:[
+["Brand identity","Choose a memorable name, consistent visual style, and clear message."],
+["Target audience","Create content that addresses the needs of your ideal customers."],
+["Content marketing","Share useful information, demonstrations, and customer success stories with permission."],
+["Marketing channels","Consider search engines, social media, email, referrals, and local promotion."],
+["Measurement","Track inquiries, conversions, costs, and actual sales."]
+],
+example:"A small bakery shares clear product photos, prices, and ordering information to attract nearby customers.",
+task:"Write a business tagline and plan three useful social media posts."
+},
+{
+title:"Sales and Customer Service",
+intro:"Sales is the process of helping customers understand an offering and decide whether it meets their needs.",
+points:[
+["Listen first","Understand the customer's goals before presenting your offer."],
+["Explain value","Describe benefits clearly instead of listing features alone."],
+["Be transparent","Communicate prices, timelines, limitations, and refund conditions."],
+["Follow up respectfully","Answer questions without pressuring people."],
+["Build trust","Deliver what you promise and respond professionally to problems."]
+],
+example:"A video editor shows a relevant portfolio, explains the package, and agrees on revisions before accepting payment.",
+task:"Write a short, honest sales message for your chosen business."
+},
+{
+title:"Operations and Team Management",
+intro:"Operations are the everyday activities required to deliver products and services consistently.",
+points:[
+["Workflow","Create a repeatable process from customer inquiry to delivery."],
+["Quality control","Check work before giving it to customers."],
+["Time management","Prioritize tasks and track deadlines."],
+["Delegation","Assign responsibilities based on skills and available capacity."],
+["Documentation","Keep organized records of orders, expenses, agreements, and feedback."]
+],
+example:"An editing business uses a checklist for receiving footage, editing, reviewing, and delivering final videos.",
+task:"Write the five main steps needed to complete one customer order."
+},
+{
+title:"Business Registration and Legal Basics",
+intro:"Businesses may need registrations, tax compliance, permits, contracts, and other legal arrangements depending on location and activity.",
+points:[
+["Business structure","Understand the ownership, responsibility, and tax implications of available structures."],
+["Registration","Check the requirements applicable to your location and business type."],
+["Taxes","Maintain accurate records and learn which taxes apply."],
+["Contracts","Document payment terms, deliverables, ownership, and responsibilities."],
+["Customer data","Protect customer information and use it responsibly."]
+],
+example:"A freelancer should clearly document project scope, payment milestones, and usage rights.",
+task:"Make a checklist of legal and tax questions to verify with an appropriate local professional."
+},
+{
+title:"Growing and Scaling a Business",
+intro:"Growth means increasing business activity. Scaling focuses on handling more demand without costs rising at the same rate.",
+points:[
+["Improve retention","Give existing customers reasons to return."],
+["Measure performance","Track revenue, profit, repeat purchases, and customer satisfaction."],
+["Standardize processes","Create systems that maintain quality as demand increases."],
+["Expand carefully","Test new products or locations before making large commitments."],
+["Manage cash","Check whether the business can afford additional inventory, staff, or marketing."]
+],
+example:"A freelancer develops repeatable editing packages before hiring additional editors.",
+task:"Identify three conditions that should be met before expanding your business."
+},
+{
+title:"Your 30-Day Startup Action Plan",
+intro:"This practice plan helps you turn course knowledge into small, measurable actions.",
+points:[
+["Days 1–7: Explore","List problems, select one idea, and identify potential customers."],
+["Days 8–14: Research","Interview customers, examine alternatives, and estimate costs."],
+["Days 15–21: Test","Create a simple offer or prototype and collect honest feedback."],
+["Days 22–30: Improve","Refine pricing, delivery, marketing, and financial assumptions."],
+["Review","Decide whether to continue, adjust your idea, or test another problem."]
+],
+example:"A beginner tests a video-editing offer with a small group of creators before investing in a full platform.",
+task:"Write your own 30-day checklist with clear, realistic milestones."
+}
+];
+
+let current=0;
+let completed=new Set();
+
+try {
+  const saved=JSON.parse(localStorage.getItem("entrepreneurProgress")||"[]");
+  if(Array.isArray(saved)){
+    completed=new Set(saved.filter(n=>Number.isInteger(n)&&n>=0&&n<lessons.length));
+  }
+}catch(e){completed=new Set()}
+
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function renderList(){
+  const search=document.getElementById("search").value.toLowerCase();
+  const list=document.getElementById("lessonList");
+  list.innerHTML="";
+
+  lessons.forEach((lesson,i)=>{
+    if(!lesson.title.toLowerCase().includes(search))return;
+
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className="lesson-link"+
+      (i===current?" active":"")+
+      (completed.has(i)?" done":"");
+    btn.textContent=(completed.has(i)?"✓ ":"")+
+      (i+1)+". "+lesson.title;
+    btn.addEventListener("click",()=>showLesson(i));
+    list.appendChild(btn);
+  });
+
+  if(!list.children.length){
+    list.textContent="No matching lessons found.";
+  }
+}
+
+function showLesson(index){
+  current=Math.max(0,Math.min(index,lessons.length-1));
+  const lesson=lessons[current];
+
+  const points=lesson.points.map(([heading,text])=>
+    `<h3>${escapeHTML(heading)}</h3>
+     <p>${escapeHTML(text)}</p>`
+  ).join("");
+
+  document.getElementById("lessonContent").innerHTML=`
+    <span class="lesson-label">
+      Lesson ${current+1} of ${lessons.length}
+    </span>
+    <h2>${escapeHTML(lesson.title)}</h2>
+    <p>${escapeHTML(lesson.intro)}</p>
+
+    ${points}
+
+    <div class="example">
+      <strong>💡 Simple Example</strong>
+      <p>${escapeHTML(lesson.example)}</p>
+    </div>
+
+    <div class="tip">
+      <strong>✅ Remember</strong>
+      <p>Focus on understanding this lesson and applying it
+      to a real business situation.</p>
+    </div>
+
+    <div class="task">
+      <strong>📝 Practical Assignment</strong>
+      <p>${escapeHTML(lesson.task)}</p>
+    </div>
+  `;
+
+  document.getElementById("prevBtn").disabled=current===0;
+  document.getElementById("nextBtn").disabled=current===lessons.length-1;
+
+  document.getElementById("completeBtn").textContent=
+    completed.has(current)?"✓ Completed":"Mark Complete ✓";
+
+  renderList();
+  updateProgress();
+}
+
+function updateProgress(){
+  const count=completed.size;
+  const percent=Math.round(count/lessons.length*100);
+
+  document.getElementById("progressText").textContent=
+    `${count} of ${lessons.length} lessons completed (${percent}%)`;
+
+  document.getElementById("progressFill").style.width=percent+"%";
+}
+
+document.getElementById("prevBtn").addEventListener("click",()=>{
+  showLesson(current-1);
+});
+
+document.getElementById("nextBtn").addEventListener("click",()=>{
+  showLesson(current+1);
+});
+
+document.getElementById("completeBtn").addEventListener("click",()=>{
+  completed.add(current);
+  try{
+    localStorage.setItem("entrepreneurProgress",
+      JSON.stringify([...completed]));
+  }catch(e){}
+  showLesson(current);
+});
+
+document.getElementById("search").addEventListener("input",renderList);
+
+function calculateProfit(){
+  const ids=["price","quantity","cost","expenses"];
+  const values=ids.map(id=>Number(document.getElementById(id).value));
+
+  const result=document.getElementById("profitResult");
+
+  if(values.some(n=>!Number.isFinite(n)||n<0||n>1e9)||
+     !Number.isInteger(values[1])){
+    result.textContent="Enter valid non-negative numbers. Quantity must be a whole number.";
+    return;
+  }
+
+  const [price,quantity,cost,expenses]=values;
+  const revenue=price*quantity;
+  const totalCost=cost*quantity+expenses;
+  const profit=revenue-totalCost;
+
+  const money=n=>"₹"+n.toLocaleString("en-IN",{
+    maximumFractionDigits:2
+  });
+
+  result.innerHTML=`
+    Revenue: ${money(revenue)}<br>
+    Total Costs: ${money(totalCost)}<br>
+    Estimated Profit: 
+    <span style="color:${profit>=0?'#047857':'#dc2626'}">
+      ${money(profit)}
+    </span>
+  `;
+}
+
+document.getElementById("calculateBtn")
+  .addEventListener("click",calculateProfit);
+
+const questions=[
+{
+q:"What is an entrepreneur?",
+options:[
+"Someone who starts and develops a business",
+"Someone who never takes risks",
+"Someone who only buys products"
+],
+answer:0,
+explanation:"Entrepreneurs build businesses and manage uncertainty."
+},
+{
+q:"Why is market research important?",
+options:[
+"It guarantees success",
+"It helps understand customers and competitors",
+"It removes all business costs"
+],
+answer:1,
+explanation:"Research helps you make better-informed decisions."
+},
+{
+q:"What does MVP mean?",
+options:[
+"Maximum Value Pricing",
+"Minimum Viable Product",
+"Monthly Venture Profit"
+],
+answer:1,
+explanation:"An MVP is a simple first version used to test value."
+},
+{
+q:"Revenue is ₹40,000 and expenses are ₹30,000. What is profit?",
+options:["₹70,000","₹10,000","₹30,000"],
+answer:1,
+explanation:"Profit = Revenue − Expenses = ₹10,000."
+},
+{
+q:"Which is a good way to improve a new product?",
+options:[
+"Ignore customer feedback",
+"Add every possible feature immediately",
+"Test with users and improve based on feedback"
+],
+answer:2,
+explanation:"Real user feedback can guide useful improvements."
+}
+];
+
+let questionIndex=0;
+let selected=null;
+let score=0;
+
+function renderQuiz(){
+  const box=document.getElementById("quizBox");
+  const next=document.getElementById("quizNext");
+  const feedback=document.getElementById("quizFeedback");
+
+  selected=null;
+  feedback.textContent="";
+  next.disabled=true;
+
+  if(questionIndex>=questions.length){
+    box.innerHTML=`
+      <h2>🎉 Practice Completed!</h2>
+      <p>Your score: <strong>${score}/${questions.length}</strong></p>
+      <p>Review any topics you found difficult.</p>
+    `;
+    next.textContent="Try Again";
+    next.disabled=false;
+    return;
+  }
+
+  const question=questions[questionIndex];
+
+  box.innerHTML=`
+    <p class="lesson-label">
+      Question ${questionIndex+1} of ${questions.length}
+    </p>
+    <h3>${escapeHTML(question.q)}</h3>
+    <div id="answers"></div>
+  `;
+
+  const answers=document.getElementById("answers");
+
+  question.options.forEach((option,i)=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="quiz-option";
+    button.textContent=option;
+
+    button.addEventListener("click",()=>{
+      selected=i;
+      document.querySelectorAll(".quiz-option").forEach(b=>
+        b.classList.remove("selected")
+      );
+      button.classList.add("selected");
+      next.disabled=false;
+    });
+
+    answers.appendChild(button);
+  });
+
+  next.textContent="Check Answer →";
+}
+
+let checked=false;
+
+document.getElementById("quizNext").addEventListener("click",()=>{
+  if(questionIndex>=questions.length){
+    questionIndex=0;
+    score=0;
+    checked=false;
+    renderQuiz();
+    return;
+  }
+
+  if(!checked){
+    if(selected===null)return;
+
+    const q=questions[questionIndex];
+    if(selected===q.answer)score++;
+
+    document.getElementById("quizFeedback").textContent=
+      (selected===q.answer?"✅ Correct! ":"❌ Not quite. ")+q.explanation;
+
+    document.querySelectorAll(".quiz-option").forEach(b=>b.disabled=true);
+    document.getElementById("quizNext").textContent=
+      questionIndex===questions.length-1?"View Score →":"Next Question →";
+
+    checked=true;
+  }else{
+    questionIndex++;
+    checked=false;
+    renderQuiz();
+  }
+});
+
+showLesson(0);
+calculateProfit();
+renderQuiz();
+</script>
+
+</body>
+</html>

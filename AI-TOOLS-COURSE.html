@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8742971701886365"
+     crossorigin="anonymous"></script>  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn AI tools from beginner to advanced with practical lessons, prompts and quizzes.">
+<title>AI Tools Master Course | Learn AI from Zero</title>
+
+<style>
+:root {
+  --bg: #0b1020;
+  --surface: #171e35;
+  --surface-2: #202a46;
+  --border: #303b59;
+  --text: #edf1ff;
+  --muted: #b8c4df;
+  --primary: #8065f5;
+  --secondary: #38d8c3;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button, a { -webkit-tap-highlight-color: transparent; }
+
+button { cursor: pointer; font: inherit; }
+
+button:focus-visible, a:focus-visible {
+  outline: 3px solid #ffd76b;
+  outline-offset: 3px;
+}
+
+a { color: #a6e9ff; }
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 22px;
+}
+
+header {
+  background: #10172b;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 21px;
+  color: white;
+  text-decoration: none;
+}
+
+.logo span { color: #aa98ff; }
+
+.navlinks {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.navlinks a {
+  text-decoration: none;
+  font-size: 14px;
+  color: #d4ddf4;
+}
+
+.navlinks a:hover { color: white; }
+
+.hero {
+  padding: 90px 0;
+  background:
+    radial-gradient(circle at 85% 15%, #563ba270, transparent 40%),
+    linear-gradient(135deg, #172047, #0b1020);
+}
+
+.hero-content { max-width: 760px; }
+
+.badge {
+  display: inline-block;
+  background: #463c80;
+  border: 1px solid #7566ba;
+  color: #e5ddff;
+  padding: 9px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 6vw, 65px);
+  line-height: 1.13;
+  margin: 22px 0;
+}
+
+.gradient {
+  background: linear-gradient(90deg, #a996ff, #48e2cf);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.hero p { font-size: 17px; max-width: 650px; }
+
+.btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 11px;
+  padding: 13px 20px;
+  background: var(--primary);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .2s, background .2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  background: #987eff;
+}
+
+.btn-secondary { background: #33405f; }
+.btn-secondary:hover { background: #465578; }
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 42px;
+  max-width: 650px;
+}
+
+.stat {
+  background: #ffffff10;
+  border: 1px solid #ffffff22;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 28px;
+  color: white;
+}
+
+.stat span { color: #b8c4df; font-size: 13px; }
+
+.section { padding: 70px 0; }
+
+.section-title {
+  font-size: clamp(26px, 4vw, 36px);
+  margin: 0 0 12px;
+}
+
+.section-intro { margin-bottom: 30px; }
+
+.progress-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 23px;
+  margin-bottom: 25px;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.progress-top h3 { margin: 0; }
+
+.progress-bar {
+  height: 12px;
+  border-radius: 30px;
+  background: #313c59;
+  overflow: hidden;
+  margin-top: 18px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #8065f5, #38d8c3);
+  transition: width .35s;
+}
+
+.course-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.sidebar, .lesson-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.sidebar { padding: 15px; }
+
+.sidebar h3 {
+  padding: 0 10px;
+  font-size: 16px;
+}
+
+.lesson-nav {
+  display: block;
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #c4cee7;
+  text-align: left;
+  padding: 13px 11px;
+  border-radius: 10px;
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+.lesson-nav:hover { background: #293450; }
+
+.lesson-nav.active {
+  background: #453984;
+  border-color: #7767bc;
+  color: white;
+}
+
+.lesson-panel {
+  padding: 28px;
+  min-height: 500px;
+}
+
+.lesson-number {
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.lesson-panel h2 {
+  font-size: clamp(25px, 4vw, 34px);
+  margin: 12px 0;
+}
+
+.content-box {
+  background: #10182d;
+  border: 1px solid #34405d;
+  border-radius: 13px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.content-box h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.content-box ol {
+  padding-left: 23px;
+  color: #cbd5eb;
+  line-height: 1.9;
+}
+
+.prompt {
+  background: #090f20;
+  border: 1px solid #293652;
+  padding: 18px;
+  border-radius: 10px;
+  color: #a7f2dc;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-bottom: 15px;
+}
+
+.quiz-option {
+  display: block;
+  padding: 11px;
+  margin: 9px 0;
+  border: 1px solid #3a4663;
+  border-radius: 9px;
+  color: #d4def3;
+  cursor: pointer;
+}
+
+.quiz-option:hover { background: #24304b; }
+.quiz-option input { accent-color: #967eff; }
+
+.feedback {
+  min-height: 24px;
+  color: #8de7c6;
+  font-weight: 700;
+}
+
+.lesson-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.tools-grid, .projects-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tool-card, .project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: 16px;
+  transition: transform .25s, border-color .25s;
+}
+
+.tool-card:hover, .project-card:hover {
+  transform: translateY(-5px);
+  border-color: #8065f5;
+}
+
+.tool-icon { font-size: 32px; }
+
+.tool-card h3, .project-card h3 { margin-bottom: 8px; }
+
+.tool-card p, .project-card p { font-size: 14px; }
+
+.project-number {
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.resources {
+  background: #121a31;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px;
+}
+
+.resources li {
+  margin: 12px 0;
+  color: var(--muted);
+}
+
+footer {
+  background: #10172b;
+  padding: 28px 20px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+footer p { margin: 0; font-size: 13px; }
+
+@media (max-width: 1000px) {
+  .tools-grid, .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 750px) {
+  .navbar { flex-direction: column; }
+  .navlinks { justify-content: center; gap: 15px; }
+  .hero { padding: 60px 0; }
+  .course-layout { grid-template-columns: 1fr; }
+  .sidebar { max-height: 300px; overflow-y: auto; }
+  .lesson-panel { padding: 18px; }
+  .section { padding: 48px 0; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 15px; }
+  .stats { gap: 8px; }
+  .stat { padding: 15px 5px; }
+  .stat strong { font-size: 23px; }
+  .stat span { font-size: 11px; }
+  .tools-grid, .projects-grid { grid-template-columns: 1fr; }
+  .progress-top { align-items: flex-start; }
+  .btn { padding: 12px 14px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container navbar">
+    <a class="logo" href="#home">AI<span>Master</span></a>
+
+    <div class="navlinks">
+      <a href="#home">Home</a>
+      <a href="#course">Course</a>
+      <a href="#tools">AI Tools</a>
+      <a href="#projects">Projects</a>
+      <a href="#resources">Resources</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <span class="badge">✦ COMPLETE AI LEARNING COURSE</span>
+
+      <h1>
+        Master <span class="gradient">AI Tools</span><br>
+        From Zero to Pro
+      </h1>
+
+      <p>
+        Learn Artificial Intelligence in simple English.
+        Explore powerful AI tools, master prompt engineering,
+        create content, design graphics, write code and build
+        real-world projects.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#course" class="btn">Start Learning →</a>
+        <a href="#tools" class="btn btn-secondary">Explore AI Tools</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <strong>12</strong>
+          <span>Lessons</span>
+        </div>
+        <div class="stat">
+          <strong>4</strong>
+          <span>Projects</span>
+        </div>
+        <div class="stat">
+          <strong>100%</strong>
+          <span>Self-Paced</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="course">
+  <div class="container">
+
+    <h2 class="section-title">Your AI Learning Journey</h2>
+    <p class="section-intro">
+      Follow the lessons step by step. Practice each topic
+      and track your learning progress.
+    </p>
+
+    <div class="progress-card">
+      <div class="progress-top">
+        <h3>Course Progress</h3>
+        <span id="progressText">0 of 12 lessons completed</span>
+      </div>
+
+      <div class="progress-bar"
+           id="progressBar"
+           role="progressbar"
+           aria-label="Course progress"
+           aria-valuemin="0"
+           aria-valuemax="12"
+           aria-valuenow="0">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="course-layout">
+      <aside class="sidebar">
+        <h3>📚 Course Curriculum</h3>
+        <nav id="lessonNavigation" aria-label="Course lessons"></nav>
+      </aside>
+
+      <main class="lesson-panel" id="lessonContent"></main>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="tools">
+  <div class="container">
+
+    <h2 class="section-title">Explore Popular AI Tools</h2>
+    <p class="section-intro">
+      Discover AI assistants and creative tools for different tasks.
+    </p>
+
+    <div class="tools-grid">
+
+      <div class="tool-card">
+        <div class="tool-icon">💬</div>
+        <h3>ChatGPT</h3>
+        <p>Learn, write, brainstorm, explain topics and get coding help.</p>
+        <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">
+          Explore Tool ↗
+        </a>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-icon">✨</div>
+        <h3>Microsoft Copilot</h3>
+        <p>Generate ideas, draft content and improve productivity.</p>
+        <a href="https://copilot.microsoft.com" target="_blank" rel="noopener noreferrer">
+          Explore Tool ↗
+        </a>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-icon">🌟</div>
+        <h3>Google Gemini</h3>
+        <p>Get explanations, learning assistance and creative ideas.</p>
+        <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">
+          Explore Tool ↗
+        </a>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-icon">🎨</div>
+        <h3>Canva AI</h3>
+        <p>Create graphics, presentations, posters and social content.</p>
+        <a href="https://www.canva.com/en_in/canva-ai/"
+           target="_blank" rel="noopener noreferrer">
+          Explore Tool ↗
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="container">
+
+    <h2 class="section-title">Practical AI Projects</h2>
+    <p class="section-intro">
+      Apply your knowledge by building useful projects.
+    </p>
+
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <span class="project-number">PROJECT 01</span>
+        <h3>📅 AI Study Planner</h3>
+        <p>Create a seven-day study schedule using an AI assistant.</p>
+      </div>
+
+      <div class="project-card">
+        <span class="project-number">PROJECT 02</span>
+        <h3>📱 Social Media Campaign</h3>
+        <p>Generate captions, content ideas and a design brief.</p>
+      </div>
+
+      <div class="project-card">
+        <span class="project-number">PROJECT 03</span>
+        <h3>💻 Portfolio Website</h3>
+        <p>Use AI to help build and test a responsive webpage.</p>
+      </div>
+
+      <div class="project-card">
+        <span class="project-number">PROJECT 04</span>
+        <h3>🎬 Video Content</h3>
+        <p>Write a video script and create a scene-by-scene storyboard.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="resources">
+  <div class="container">
+    <h2 class="section-title">Official Learning Resources</h2>
+
+    <div class="resources">
+      <p>
+        Use these official guides to learn more about AI tools.
+        Features and subscription limits may change.
+      </p>
+
+      <ul>
+        <li>
+          <a href="https://openai.com/academy/using-chatgpt/"
+             target="_blank" rel="noopener noreferrer">
+            OpenAI Academy
+          </a>
+        </li>
+
+        <li>
+          <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot"
+             target="_blank" rel="noopener noreferrer">
+            Microsoft Copilot Prompting Guide
+          </a>
+        </li>
+
+        <li>
+          <a href="https://support.google.com/gemini/"
+             target="_blank" rel="noopener noreferrer">
+            Google Gemini Help
+          </a>
+        </li>
+
+        <li>
+          <a href="https://www.canva.com/help/canva-ai/"
+             target="_blank" rel="noopener noreferrer">
+            Canva AI Help
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 AI Master Course | Learn • Practice • Create</p>
+  <footer>
+  <a href="privacy-policy.html">Privacy Policy</a>
+  <a href="terms.html">Terms & Conditions</a>
+  <a href="disclaimer.html">Disclaimer</a>
+</footer>
+</footer>
+
+<script>
+const lessons = [
+  {
+    title: "What is Artificial Intelligence?",
+    description:
+      "Artificial Intelligence, or AI, is technology that helps computers perform tasks such as understanding language, recognizing patterns and generating content. Generative AI can create text, images and other media.",
+    steps: [
+      "Understand that AI is technology, not a human being.",
+      "Learn that AI systems identify patterns in data.",
+      "Discover how AI helps with writing, learning and creativity.",
+      "Remember that AI-generated information can be incorrect."
+    ],
+    prompt:
+      "Explain Artificial Intelligence to a complete beginner using five simple everyday examples.",
+    task:
+      "Ask an AI assistant to explain AI in five short sentences.",
+    question:
+      "What should you do before trusting important AI-generated information?",
+    options: [
+      "Believe everything",
+      "Verify important facts",
+      "Share your passwords"
+    ],
+    answer: 1
+  },
+
+  {
+    title: "Types of AI Tools",
+    description:
+      "Different AI tools are designed for different tasks. Some help with writing, some create designs, and others assist with coding, audio or video.",
+    steps: [
+      "Chat AI: writing, questions and explanations.",
+      "Design AI: graphics, posters and presentations.",
+      "Coding AI: programming assistance and debugging.",
+      "Audio AI: speech and voice generation.",
+      "Video AI: video ideas and media creation."
+    ],
+    prompt:
+      "Explain five categories of AI tools with two practical examples for each category.",
+    task:
+      "Identify three tasks in your daily life that AI tools could help with.",
+    question:
+      "Which AI category is most suitable for creating posters?",
+    options: [
+      "Design AI",
+      "Password manager",
+      "Calculator"
+    ],
+    answer: 0
+  },
+
+  {
+    title: "ChatGPT for Beginners",
+    description:
+      "ChatGPT is a conversational AI assistant. You can ask questions, request explanations, draft content and improve results through follow-up instructions.",
+    steps: [
+      "Open the official ChatGPT website.",
+      "Enter a question or instruction.",
+      "Read the response carefully.",
+      "Ask follow-up questions.",
+      "Request improvements when necessary."
+    ],
+    prompt:
+      "Act as a friendly English teacher. Teach me five useful daily English phrases with meanings and examples.",
+    task:
+      "Use ChatGPT to create a simple daily study plan.",
+    question:
+      "How can you improve an AI response?",
+    options: [
+      "Never ask another question",
+      "Provide follow-up instructions",
+      "Delete all context"
+    ],
+    answer: 1
+  },
+
+  {
+    title: "Microsoft Copilot and Google Gemini",
+    description:
+      "Microsoft Copilot and Google Gemini are AI assistants that can help with learning, planning, brainstorming and drafting. Available features depend on the product and account.",
+    steps: [
+      "Visit an official AI assistant website.",
+      "Describe your task clearly.",
+      "Explain your preferred output format.",
+      "Review the generated answer.",
+      "Compare and verify important information."
+    ],
+    prompt:
+      "Create a beginner-friendly seven-day plan to improve my communication skills. Include daily practice tasks.",
+    task:
+      "Try the same prompt in two different AI assistants.",
+    question:
+      "Why should you review AI responses?",
+    options: [
+      "AI can make mistakes",
+      "Every answer is always perfect",
+      "Reviewing is unnecessary"
+    ],
+    answer: 0
+  },
+
+  {
+    title: "Prompt Engineering",
+    description:
+      "Prompt engineering means writing clear instructions to guide AI toward useful results. A good prompt can include a goal, context, desired format and limitations.",
+    steps: [
+      "Goal: Explain exactly what you need.",
+      "Context: Describe your audience or situation.",
+      "Format: Specify a list, article, table or script.",
+      "Constraints: Mention length, tone or requirements.",
+      "Review the output and improve the prompt."
+    ],
+    prompt:
+      "Act as a digital marketing teacher. Explain SEO to a beginner in 200 simple English words. Include three examples and a checklist.",
+    task:
+      "Improve this prompt: Write about business.",
+    question:
+      "Which prompt gives clearer instructions?",
+    options: [
+      "Write something",
+      "Write five friendly Instagram captions for a bakery",
+      "Give ideas"
+    ],
+    answer: 1
+  },
+
+  {
+    title: "AI for Writing and Education",
+    description:
+      "AI can help you brainstorm ideas, prepare outlines, explain difficult topics, summarize notes and improve your writing.",
+    steps: [
+      "Choose a topic.",
+      "Explain your target audience.",
+      "Request an outline.",
+      "Ask AI for a draft or explanation.",
+      "Review accuracy and edit the final content."
+    ],
+    prompt:
+      "Explain photosynthesis in simple English with three real-life examples and a short summary.",
+    task:
+      "Create an outline for an article about effective study habits.",
+    question:
+      "What should you do with AI-generated writing?",
+    options: [
+      "Publish without checking",
+      "Review and edit it",
+      "Assume all facts are correct"
+    ],
+    answer: 1
+  },
+
+  {
+    title: "AI Graphic Design",
+    description:
+      "AI-assisted design tools can help create social media posts, thumbnails, posters, presentations and visual concepts.",
+    steps: [
+      "Decide what you want to design.",
+      "Choose the intended size and platform.",
+      "Describe the subject, colors and style.",
+      "Generate a draft or choose a template.",
+      "Edit the design and check text accuracy."
+    ],
+    prompt:
+      "Create a modern YouTube thumbnail concept about learning Python. Use blue and purple colors, strong contrast and a clear title.",
+    task:
+      "Create a promotional poster concept for a fictional coffee shop.",
+    question:
+      "What should you check before publishing a design?",
+    options: [
+      "Text and visual accuracy",
+      "Nothing",
+      "Only the file name"
+    ],
+    answer: 0
+  },
+
+  {
+    title: "AI Video and Audio Creation",
+    description:
+      "AI tools can assist with video scripts, storyboards, captions, voiceovers and creative media. Always respect consent and content rights.",
+    steps: [
+      "Select your video topic.",
+      "Define the target audience.",
+      "Write an engaging opening hook.",
+      "Generate a scene-by-scene script.",
+      "Prepare a storyboard.",
+      "Review the final content and permissions."
+    ],
+    prompt:
+      "Write a 45-second educational YouTube Shorts script about internet safety. Include an engaging hook and four scenes.",
+    task:
+      "Create a storyboard for a 30-second bookstore advertisement.",
+    question:
+      "What matters when using AI-generated voices?",
+    options: [
+      "Consent and permissions",
+      "Impersonating anyone",
+      "Ignoring content rights"
+    ],
+    answer: 0
+  },
+
+  {
+    title: "AI for Coding and Web Development",
+    description:
+      "AI coding assistants can explain programming concepts, suggest code, help identify errors and support web development. Generated code must be tested.",
+    steps: [
+      "Describe the website or feature.",
+      "Specify the programming languages.",
+      "Explain your design requirements.",
+      "Ask for understandable code.",
+      "Run the code in your editor.",
+      "Test the result and fix errors."
+    ],
+    prompt:
+      "Create a complete responsive to-do list using HTML, CSS and JavaScript. Explain the code in beginner-friendly English.",
+    task:
+      "Build a simple personal portfolio webpage using AI assistance.",
+    question:
+      "What should you do after AI generates code?",
+    options: [
+      "Assume it works",
+      "Test and review the code",
+      "Ignore all errors"
+    ],
+    answer: 1
+  },
+
+  {
+    title: "AI for Marketing and Business",
+    description:
+      "AI can help brainstorm marketing campaigns, create product descriptions, draft customer messages and plan social media content.",
+    steps: [
+      "Describe your business.",
+      "Identify your target customers.",
+      "Explain your marketing goal.",
+      "Request content ideas.",
+      "Review all factual claims.",
+      "Test the ideas and evaluate results."
+    ],
+    prompt:
+      "Create a seven-day Instagram content plan for a small local fish shop. Include captions, post ideas and calls to action.",
+    task:
+      "Write three product descriptions for a fictional online store.",
+    question:
+      "What should you do before publishing marketing claims?",
+    options: [
+      "Verify them",
+      "Invent customer reviews",
+      "Ignore accuracy"
+    ],
+    answer: 0
+  },
+
+  {
+    title: "AI Automation and Responsible Use",
+    description:
+      "AI automation can help organize repetitive tasks. Start with low-risk activities, use appropriate permissions and review important outputs.",
+    steps: [
+      "Identify a repetitive task.",
+      "Describe the expected input.",
+      "Define the required output.",
+      "Test with harmless sample information.",
+      "Review results before using them.",
+      "Protect private and sensitive information."
+    ],
+    prompt:
+      "Design a simple workflow that converts weekly study notes into a summary and action checklist. Include a human review step.",
+    task:
+      "Plan a safe workflow for organizing non-sensitive study notes.",
+    question:
+      "Which information should you avoid casually sharing with AI tools?",
+    options: [
+      "A fictional topic",
+      "Passwords and private records",
+      "A public article title"
+    ],
+    answer: 1
+  },
+
+  {
+    title: "Final Projects and Career Practice",
+    description:
+      "Combine your AI skills to create practical portfolio projects. Your own research, testing, creativity and editing are essential.",
+    steps: [
+      "Project 1: Create a seven-day study planner.",
+      "Project 2: Prepare a social media campaign.",
+      "Project 3: Build a responsive portfolio website.",
+      "Project 4: Create a video script and storyboard.",
+      "Document your prompts and improvements.",
+      "Organize your best work into a portfolio."
+    ],
+    prompt:
+      "Act as my project coach. Help me create a beginner portfolio with one graphic design, one article, one website and one video script. Provide a step-by-step checklist.",
+    task:
+      "Complete one project and document your original improvements.",
+    question:
+      "What makes an AI-assisted portfolio stronger?",
+    options: [
+      "Unreviewed generated work",
+      "Tested projects with your own improvements",
+      "Copied confidential content"
+    ],
+    answer: 1
+  }
+];
+
+const navigation = document.getElementById("lessonNavigation");
+const content = document.getElementById("lessonContent");
+
+let currentLesson = 0;
+let completedLessons = [];
+
+try {
+  const saved = JSON.parse(
+    localStorage.getItem("aiMasterProgress") || "[]"
+  );
+
+  if (Array.isArray(saved)) {
+    completedLessons = saved.filter(
+      n => Number.isInteger(n) && n >= 0 && n < lessons.length
+    );
+    completedLessons = [...new Set(completedLessons)];
+  }
+} catch (error) {
+  completedLessons = [];
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(
+      "aiMasterProgress",
+      JSON.stringify(completedLessons)
+    );
+  } catch (error) {
+    console.log("Progress could not be saved.");
+  }
+}
+
+function updateProgress() {
+  const total = lessons.length;
+  const done = completedLessons.length;
+  const percentage = (done / total) * 100;
+
+  document.getElementById("progressFill").style.width =
+    percentage + "%";
+
+  document.getElementById("progressText").textContent =
+    `${done} of ${total} lessons completed`;
+
+  document.getElementById("progressBar")
+    .setAttribute("aria-valuenow", done);
+}
+
+function renderNavigation() {
+  navigation.innerHTML = "";
+
+  lessons.forEach((lesson, index) => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "lesson-nav";
+
+    if (index === currentLesson) {
+      button.classList.add("active");
+      button.setAttribute("aria-current", "step");
+    }
+
+    const completed = completedLessons.includes(index);
+
+    button.textContent =
+      `${completed ? "✓ " : ""}${String(index + 1).padStart(2, "0")}. ${lesson.title}`;
+
+    button.addEventListener("click", () => {
+      openLesson(index);
+    });
+
+    navigation.appendChild(button);
+  });
+}
+
+function createElement(tag, text, className = "") {
+  const element = document.createElement(tag);
+  element.textContent = text;
+
+  if (className) element.className = className;
+
+  return element;
+}
+
+function createBox(title) {
+  const box = document.createElement("section");
+  box.className = "content-box";
+
+  box.appendChild(createElement("h3", title));
+
+  content.appendChild(box);
+  return box;
+}
+
+function renderLesson() {
+  content.innerHTML = "";
+
+  const lesson = lessons[currentLesson];
+
+  content.appendChild(
+    createElement(
+      "span",
+      `LESSON ${currentLesson + 1} OF ${lessons.length}`,
+      "lesson-number"
+    )
+  );
+
+  content.appendChild(createElement("h2", lesson.title));
+  content.appendChild(createElement("p", lesson.description));
+
+  // Step-by-step explanation
+  const stepsBox = createBox("📖 Step-by-Step Explanation");
+  const list = document.createElement("ol");
+
+  lesson.steps.forEach(step => {
+    list.appendChild(createElement("li", step));
+  });
+
+  stepsBox.appendChild(list);
+
+  // Prompt example
+  const promptBox = createBox("✨ Example AI Prompt");
+
+  const promptText = createElement(
+    "div",
+    lesson.prompt,
+    "prompt"
+  );
+
+  promptBox.appendChild(promptText);
+
+  const copyButton = createElement(
+    "button",
+    "📋 Copy Prompt",
+    "btn btn-secondary"
+  );
+
+  copyButton.type = "button";
+
+  copyButton.addEventListener("click", async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(lesson.prompt);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = lesson.prompt;
+        textarea.style.position = "absolute";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        const copied = document.execCommand("copy");
+        textarea.remove();
+
+        if (!copied) throw new Error("Copy failed");
+      }
+
+      copyButton.textContent = "✓ Copied!";
+    } catch (error) {
+      copyButton.textContent = "Select the prompt above to copy";
+    }
+  });
+
+  promptBox.appendChild(copyButton);
+
+  // Practice task
+  const practiceBox = createBox("🎯 Your Practice Task");
+  practiceBox.appendChild(createElement("p", lesson.task));
+
+  // Quiz
+  const quizBox = createBox("🧠 Quick Knowledge Check");
+
+  quizBox.appendChild(createElement("p", lesson.question));
+
+  const quizName = `quiz-${currentLesson}`;
+
+  lesson.options.forEach((option, index) => {
+    const label = document.createElement("label");
+    label.className = "quiz-option";
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = quizName;
+    radio.value = index;
+
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(" " + option));
+
+    quizBox.appendChild(label);
+  });
+
+  const checkButton = createElement(
+    "button",
+    "Check Answer",
+    "btn btn-secondary"
+  );
+
+  checkButton.type = "button";
+
+  const feedback = createElement("p", "", "feedback");
+  feedback.setAttribute("aria-live", "polite");
+
+  checkButton.addEventListener("click", () => {
+    const selected = quizBox.querySelector("input:checked");
+
+    if (!selected) {
+      feedback.textContent = "Please choose an answer first.";
+      return;
+    }
+
+    if (Number(selected.value) === lesson.answer) {
+      feedback.textContent = "✅ Correct! Great job.";
+    } else {
+      feedback.textContent =
+        "❌ Not quite. Review the lesson and try again.";
+    }
+  });
+
+  quizBox.appendChild(checkButton);
+  quizBox.appendChild(feedback);
+
+  // Navigation actions
+  const actions = document.createElement("div");
+  actions.className = "lesson-actions";
+
+  const completeButton = createElement(
+    "button",
+    completedLessons.includes(currentLesson)
+      ? "✓ Lesson Completed"
+      : "✓ Mark Lesson Complete",
+    "btn"
+  );
+
+  completeButton.type = "button";
+
+  completeButton.addEventListener("click", () => {
+    if (!completedLessons.includes(currentLesson)) {
+      completedLessons.push(currentLesson);
+      saveProgress();
+    }
+
+    updateProgress();
+    renderNavigation();
+    completeButton.textContent = "✓ Lesson Completed";
+  });
+
+  actions.appendChild(completeButton);
+
+  if (currentLesson > 0) {
+    const previousButton = createElement(
+      "button",
+      "← Previous",
+      "btn btn-secondary"
+    );
+
+    previousButton.type = "button";
+
+    previousButton.addEventListener("click", () => {
+      openLesson(currentLesson - 1);
+    });
+
+    actions.appendChild(previousButton);
+  }
+
+  if (currentLesson < lessons.length - 1) {
+    const nextButton = createElement(
+      "button",
+      "Next Lesson →",
+      "btn btn-secondary"
+    );
+
+    nextButton.type = "button";
+
+    nextButton.addEventListener("click", () => {
+      openLesson(currentLesson + 1);
+    });
+
+    actions.appendChild(nextButton);
+  }
+
+  content.appendChild(actions);
+}
+
+function openLesson(index) {
+  if (index < 0 || index >= lessons.length) return;
+
+  currentLesson = index;
+
+  renderNavigation();
+  renderLesson();
+  updateProgress();
+
+  if (window.innerWidth <= 750) {
+    document.getElementById("lessonContent")
+      .scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+  }
+}
+
+// Initialize the course
+openLesson(0);
+</script>
+
+</body>
+</html>

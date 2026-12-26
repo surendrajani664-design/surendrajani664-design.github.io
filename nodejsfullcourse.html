@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8742971701886365"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b2d">
+<meta name="description" content="Complete Node.js course from beginner to advanced with practical lessons, code examples and projects.">
+<title>Node.js Masterclass | MyWebsite</title>
+
+<style>
+/* =========================================
+   01. DESIGN SYSTEM
+========================================= */
+:root {
+  --bg: #f6f9fc;
+  --surface: #ffffff;
+  --soft: #eef8f2;
+  --text: #17243b;
+  --muted: #63738b;
+  --border: #e2eaf0;
+  --green: #16a34a;
+  --green-dark: #15803d;
+  --purple: #7c3aed;
+  --cyan: #0891b2;
+  --shadow: 0 16px 45px rgba(15, 35, 55, .07);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+body.dark {
+  --bg: #0d1626;
+  --surface: #17243a;
+  --soft: #142b2a;
+  --text: #f1f5f9;
+  --muted: #b2c2d4;
+  --border: #334155;
+  --shadow: 0 16px 45px rgba(0,0,0,.2);
+}
+
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 3px;
+}
+
+.container { width: min(1200px, 90%); margin: auto; }
+.section { padding: 90px 0; }
+
+.section-head {
+  max-width: 760px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 8px 17px;
+  border-radius: 40px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+.section-head h2 {
+  font-size: clamp(30px, 4vw, 45px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+}
+
+.section-head p { color: var(--muted); }
+
+/* =========================================
+   02. NAVIGATION
+========================================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(13, 27, 43, .97);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.nav-inner {
+  width: min(1200px, 90%);
+  min-height: 76px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.logo {
+  color: white;
+  font-size: 24px;
+  font-weight: 850;
+  white-space: nowrap;
+  letter-spacing: -.8px;
+}
+
+.logo span { color: #86efac; }
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  color: #d4e2ed;
+  font-size: 13px;
+  font-weight: 650;
+  transition: color .25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active { color: #86efac; }
+
+.nav-actions { display: flex; gap: 10px; }
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 12px;
+  background: rgba(255,255,255,.08);
+  color: white;
+  font-size: 20px;
+}
+
+.menu-btn { display: none; }
+
+/* =========================================
+   03. BUTTONS
+========================================= */
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 25px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 750;
+  transition: .3s;
+}
+
+.btn-primary {
+  background: linear-gradient(120deg, #22c55e, #059669);
+  color: #062715;
+  box-shadow: 0 12px 28px rgba(34,197,94,.22);
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 17px 35px rgba(34,197,94,.3);
+}
+
+.btn-outline {
+  color: white;
+  border: 1px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.06);
+}
+
+.btn-outline:hover { background: rgba(255,255,255,.16); }
+
+/* =========================================
+   04. HERO
+========================================= */
+.hero {
+  color: white;
+  padding: 100px 0 110px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(34,197,94,.25), transparent 35%),
+    radial-gradient(circle at 10% 90%, rgba(6,182,212,.18), transparent 38%),
+    linear-gradient(125deg, #0c1929, #143d39, #17315b);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.hero-tag {
+  display: inline-block;
+  border-radius: 40px;
+  padding: 9px 17px;
+  background: rgba(134,239,172,.12);
+  border: 1px solid rgba(134,239,172,.25);
+  color: #bbf7d0;
+  font-size: 12px;
+  font-weight: 750;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 5vw, 66px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  margin-bottom: 25px;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #86efac, #67e8f9, #c4b5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: #d1e4e5;
+  font-size: 17px;
+  max-width: 570px;
+  margin-bottom: 32px;
+}
+
+.hero-actions { display: flex; gap: 13px; flex-wrap: wrap; }
+
+.hero-points {
+  display: flex;
+  gap: 17px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  color: #bbf7d0;
+  font-size: 13px;
+}
+
+/* Code editor illustration */
+.editor {
+  border-radius: 22px;
+  overflow: hidden;
+  background: #101827;
+  border: 1px solid #34465a;
+  box-shadow: 0 30px 70px rgba(0,0,0,.3);
+  animation: float 6s ease-in-out infinite;
+}
+
+.editor-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px;
+  background: #1c293b;
+  border-bottom: 1px solid #34465a;
+}
+
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot.red { background: #fb7185; }
+.dot.yellow { background: #fbbf24; }
+.dot.green { background: #34d399; }
+
+.editor-name {
+  margin-left: auto;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.editor-code {
+  padding: 28px 24px;
+  overflow-x: auto;
+  color: #e2e8f0;
+  font: 14px/1.9 Consolas, monospace;
+  white-space: pre;
+}
+
+.code-green { color: #86efac; }
+.code-purple { color: #c4b5fd; }
+.code-yellow { color: #fde68a; }
+.code-blue { color: #67e8f9; }
+.code-muted { color: #94a3b8; }
+
+/* =========================================
+   05. COURSE OVERVIEW
+========================================= */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.overview-card {
+  padding: 30px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: .3s;
+}
+
+.overview-card:hover { transform: translateY(-7px); }
+.overview-card span { font-size: 36px; }
+.overview-card h3 { font-size: 18px; margin: 12px 0 5px; }
+.overview-card p { color: var(--muted); font-size: 13px; }
+
+/* =========================================
+   06. ROADMAP
+========================================= */
+.roadmap-section { background: var(--soft); }
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.roadmap-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.roadmap-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: var(--accent);
+}
+
+.roadmap-card .number {
+  display: inline-grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 13px;
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 850;
+  margin-bottom: 19px;
+}
+
+.roadmap-card h3 { font-size: 21px; margin-bottom: 12px; }
+.roadmap-card p { color: var(--muted); font-size: 14px; }
+
+/* =========================================
+   07. CURRICULUM
+========================================= */
+.curriculum-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+}
+
+.course-sidebar {
+  position: sticky;
+  top: 95px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 26px;
+  box-shadow: var(--shadow);
+}
+
+.course-sidebar h3 { margin-bottom: 13px; }
+
+.progress-track {
+  height: 10px;
+  border-radius: 30px;
+  overflow: hidden;
+  background: var(--border);
+  margin: 13px 0 9px;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #22c55e, #06b6d4);
+  transition: width .3s;
+}
+
+.progress-label { color: var(--muted); font-size: 13px; }
+
+.course-search {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  margin: 22px 0;
+}
+
+.module-nav { list-style: none; }
+.module-nav li { margin-bottom: 7px; }
+
+.module-nav a {
+  display: block;
+  padding: 11px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.module-nav a:hover {
+  color: var(--green);
+  background: var(--soft);
+}
+
+.modules { display: grid; gap: 22px; }
+
+.module {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.module-header {
+  padding: 26px 29px;
+  background: var(--soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.module-header small {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.module-header h3 { font-size: 22px; margin: 7px 0; }
+.module-header p { color: var(--muted); font-size: 14px; }
+
+.lesson {
+  padding: 18px 26px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lesson:last-child { border-bottom: none; }
+
+.lesson-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lesson-check {
+  width: 19px;
+  height: 19px;
+  accent-color: #16a34a;
+  flex-shrink: 0;
+}
+
+.lesson-name {
+  font-size: 14px;
+  font-weight: 650;
+  flex: 1;
+}
+
+.lesson-name.done {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.lesson-tag {
+  font-size: 11px;
+  color: var(--green);
+  background: var(--soft);
+  border-radius: 30px;
+  padding: 5px 10px;
+}
+
+.lesson[hidden], .module[hidden], #emptySearch[hidden] {
+  display: none !important;
+}
+
+#emptySearch {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+}
+
+/* =========================================
+   08. CODE EXAMPLES
+========================================= */
+.examples-section { background: var(--soft); }
+
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.example-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.example-info { padding: 24px; }
+.example-info h3 { font-size: 20px; margin-bottom: 8px; }
+.example-info p { color: var(--muted); font-size: 14px; }
+
+.code-box {
+  position: relative;
+  background: #111827;
+  color: #e2e8f0;
+  padding: 22px;
+  overflow-x: auto;
+}
+
+.code-box pre {
+  font: 13px/1.8 Consolas, monospace;
+  white-space: pre;
+}
+
+.copy-btn {
+  display: block;
+  margin: 12px 0 0 auto;
+  padding: 8px 14px;
+  background: #334155;
+  border: 1px solid #475569;
+  color: white;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.copy-btn:hover { background: #475569; }
+
+/* =========================================
+   09. PROJECTS
+========================================= */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+  transition: .3s;
+}
+
+.project-card:hover { transform: translateY(-7px); }
+.project-icon { font-size: 43px; margin-bottom: 18px; }
+.project-card h3 { font-size: 21px; margin-bottom: 12px; }
+.project-card p { color: var(--muted); font-size: 14px; }
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.project-tags span {
+  padding: 5px 11px;
+  border-radius: 30px;
+  background: var(--soft);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================================
+   10. FAQ
+========================================= */
+.faq-section { background: var(--soft); }
+.faq-list { max-width: 850px; margin: auto; }
+
+.faq-list details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  margin-bottom: 14px;
+  padding: 22px 25px;
+}
+
+.faq-list summary {
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.faq-list p {
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* =========================================
+   11. CTA AND FOOTER
+========================================= */
+.cta {
+  padding: 95px 20px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(125deg, #14532d, #047857, #0e7490);
+}
+
+.cta h2 { font-size: clamp(30px,4vw,46px); margin-bottom: 18px; }
+.cta p { color: #d1fae5; margin-bottom: 27px; }
+
+.footer {
+  padding: 65px 0 25px;
+  background: #0b1524;
+  color: white;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 50px;
+  margin-bottom: 45px;
+}
+
+.footer p { color: #aebed0; font-size: 14px; margin-top: 15px; }
+.footer h3 { margin-bottom: 16px; }
+.footer ul { list-style: none; }
+.footer li { margin-bottom: 10px; }
+.footer li a { color: #b7c7d8; font-size: 14px; }
+.footer li a:hover { color: #86efac; }
+
+.footer-bottom {
+  padding-top: 22px;
+  border-top: 1px solid #334155;
+  text-align: center;
+  color: #aebed0;
+  font-size: 13px;
+}
+
+/* =========================================
+   12. ANIMATIONS AND RESPONSIVE
+========================================= */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s, transform .7s;
+}
+
+.js-ready .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1050px) {
+  .nav-links { gap: 13px; }
+  .overview-grid { grid-template-columns: repeat(2,1fr); }
+  .roadmap-grid, .projects-grid { grid-template-columns: repeat(2,1fr); }
+  .curriculum-layout { grid-template-columns: 240px minmax(0,1fr); }
+}
+
+@media (max-width: 800px) {
+  .menu-btn { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #0d1b2b;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 15px 5% 25px;
+  }
+
+  .nav-links.open { display: flex; }
+  .nav-links a { display: block; padding: 12px; }
+
+  .hero { padding: 75px 0; }
+  .hero-grid { grid-template-columns: 1fr; gap: 45px; }
+  .editor { max-width: 600px; width: 100%; margin: auto; }
+
+  .section { padding: 70px 0; }
+  .curriculum-layout { grid-template-columns: 1fr; }
+  .course-sidebar { position: static; }
+  .examples-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 500px) {
+  .hero h1 { font-size: 39px; letter-spacing: -1px; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; }
+  .overview-grid, .roadmap-grid, .projects-grid { grid-template-columns: 1fr; }
+  .editor-code { font-size: 12px; padding: 20px 15px; }
+  .module-header { padding: 22px; }
+  .lesson { padding: 16px; }
+  .lesson-tag { display: none; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-brand { grid-column: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+  .js-ready .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <nav class="nav-inner" aria-label="Main navigation">
+    <a href="home.html" class="logo">My<span>Website.</span></a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="aboutus.html">About</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="ourmission.html">Our Mission</a></li>
+      <li><a href="#curriculum" class="active">Curriculum</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button"
+        aria-label="Enable dark mode" aria-pressed="false">☾</button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button"
+        aria-label="Open navigation menu" aria-controls="navLinks"
+        aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-tag">💚 COMPLETE BACKEND DEVELOPMENT COURSE</span>
+
+      <h1>
+        Master <span class="gradient-text">Node.js</span><br>
+        From Zero to Advanced
+      </h1>
+
+      <p>
+        Learn JavaScript backend development, build web servers,
+        create REST APIs, connect databases, implement authentication
+        and develop real-world projects.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#curriculum" class="btn btn-primary">Start Learning →</a>
+        <a href="#projects" class="btn btn-outline">Explore Projects</a>
+      </div>
+
+      <div class="hero-points">
+        <span>✓ Beginner Friendly</span>
+        <span>✓ Practical Examples</span>
+        <span>✓ Project-Based Learning</span>
+      </div>
+    </div>
+
+    <div class="editor" aria-label="Node.js code illustration">
+      <div class="editor-top">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="editor-name">server.js</span>
+      </div>
+      <pre class="editor-code"><span class="code-purple">const</span> http = <span class="code-blue">require</span>(<span class="code-yellow">'node:http'</span>);
+
+<span class="code-purple">const</span> server = http.createServer(
+  (req, res) => {
+    res.writeHead(200, {
+      <span class="code-yellow">'Content-Type'</span>: <span class="code-yellow">'text/plain'</span>
+    });
+
+    res.end(<span class="code-yellow">'Hello, Node.js!'</span>);
+  }
+);
+
+server.listen(3000, () => {
+  console.log(<span class="code-yellow">'Server running!'</span>);
+});</pre>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="section" id="overview">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">COURSE OVERVIEW</span>
+      <h2>Everything You Need to Learn Node.js</h2>
+      <p>A structured learning experience covering fundamentals, backend development and practical projects.</p>
+    </div>
+
+    <div class="overview-grid">
+      <article class="overview-card reveal">
+        <span>📚</span><h3>12 Modules</h3><p>Structured curriculum</p>
+      </article>
+      <article class="overview-card reveal">
+        <span>💻</span><h3>Hands-On</h3><p>Practical code examples</p>
+      </article>
+      <article class="overview-card reveal">
+        <span>🚀</span><h3>6 Projects</h3><p>Portfolio project ideas</p>
+      </article>
+      <article class="overview-card reveal">
+        <span>🎯</span><h3>Beginner to Advanced</h3><p>Progressive learning path</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section roadmap-section" id="roadmap">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">LEARNING ROADMAP</span>
+      <h2>Your Backend Developer Journey</h2>
+      <p>Follow these stages to develop your Node.js knowledge step by step.</p>
+    </div>
+
+    <div class="roadmap-grid">
+      <article class="roadmap-card reveal" style="--accent:#16a34a;--tint:#dcfce7">
+        <div class="number">01</div>
+        <h3>Foundation</h3>
+        <p>JavaScript revision, Node.js installation, runtime basics, npm and core modules.</p>
+      </article>
+
+      <article class="roadmap-card reveal" style="--accent:#0891b2;--tint:#cffafe">
+        <div class="number">02</div>
+        <h3>Backend Development</h3>
+        <p>HTTP servers, Express.js, routing, middleware, REST APIs and databases.</p>
+      </article>
+
+      <article class="roadmap-card reveal" style="--accent:#7c3aed;--tint:#ede9fe">
+        <div class="number">03</div>
+        <h3>Advanced Development</h3>
+        <p>Authentication, security, testing, deployment, performance and real-world projects.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="section" id="curriculum">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">COMPLETE CURRICULUM</span>
+      <h2>Node.js Full Course Syllabus</h2>
+      <p>Mark lessons as completed and track your learning progress directly in your browser.</p>
+    </div>
+
+    <div class="curriculum-layout">
+
+      <aside class="course-sidebar">
+        <h3>📊 Your Progress</h3>
+        <div class="progress-track" role="progressbar" id="progressBar"
+          aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-label" id="progressText">0% completed</p>
+
+        <input type="search" class="course-search" id="lessonSearch"
+          placeholder="Search lessons..." aria-label="Search course lessons">
+
+        <h3>Course Modules</h3>
+        <ul class="module-nav" id="moduleNav"></ul>
+      </aside>
+
+      <div>
+        <div class="modules" id="modules"></div>
+        <p id="emptySearch" hidden>No matching lessons found.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CODE EXAMPLES -->
+<section class="section examples-section" id="examples">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">PRACTICAL CODING</span>
+      <h2>Learn Node.js with Real Code</h2>
+      <p>Explore useful examples and copy them into your own Node.js projects.</p>
+    </div>
+
+    <div class="examples-grid">
+
+      <article class="example-card reveal">
+        <div class="example-info">
+          <h3>01. Hello World</h3>
+          <p>Your first Node.js program.</p>
+        </div>
+        <div class="code-box">
+<pre><code>console.log("Hello, Node.js!");</code></pre>
+          <button class="copy-btn" type="button">Copy Code</button>
+        </div>
+      </article>
+
+      <article class="example-card reveal">
+        <div class="example-info">
+          <h3>02. Read a File</h3>
+          <p>Use the built-in file system module.</p>
+        </div>
+        <div class="code-box">
+<pre><code>const fs = require("node:fs");
+
+fs.readFile("data.txt", "utf8", (err, data) => {
+  if (err) {
+    console.error(err);
+    return;
+  }
+
+  console.log(data);
+});</code></pre>
+          <button class="copy-btn" type="button">Copy Code</button>
+        </div>
+      </article>
+
+      <article class="example-card reveal">
+        <div class="example-info">
+          <h3>03. Create an HTTP Server</h3>
+          <p>Build a server using Node.js core modules.</p>
+        </div>
+        <div class="code-box">
+<pre><code>const http = require("node:http");
+
+const server = http.createServer((req, res) => {
+  res.writeHead(200, {
+    "Content-Type": "text/plain"
+  });
+
+  res.end("Welcome to Node.js!");
+});
+
+server.listen(3000);</code></pre>
+          <button class="copy-btn" type="button">Copy Code</button>
+        </div>
+      </article>
+
+      <article class="example-card reveal">
+        <div class="example-info">
+          <h3>04. Express REST API</h3>
+          <p>Create a simple API endpoint with Express.js.</p>
+        </div>
+        <div class="code-box">
+<pre><code>// Install first: npm install express
+
+const express = require("express");
+const app = express();
+
+app.get("/api/hello", (req, res) => {
+  res.json({ message: "Hello from API!" });
+});
+
+app.listen(3000, () => {
+  console.log("API running on port 3000");
+});</code></pre>
+          <button class="copy-btn" type="button">Copy Code</button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">BUILD REAL PROJECTS</span>
+      <h2>Node.js Practice Projects</h2>
+      <p>Apply your skills by building practical backend applications.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <article class="project-card reveal">
+        <div class="project-icon">📝</div>
+        <h3>Notes API</h3>
+        <p>Create, read, update and delete notes using REST API endpoints.</p>
+        <div class="project-tags"><span>Express</span><span>CRUD</span></div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-icon">✅</div>
+        <h3>Task Manager</h3>
+        <p>Build a backend to manage tasks, statuses and deadlines.</p>
+        <div class="project-tags"><span>Node.js</span><span>Database</span></div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-icon">🎓</div>
+        <h3>Student Management</h3>
+        <p>Manage student records, classes and enrollment details.</p>
+        <div class="project-tags"><span>MySQL</span><span>REST API</span></div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-icon">🔐</div>
+        <h3>Authentication System</h3>
+        <p>Practice registration, login and protected API routes.</p>
+        <div class="project-tags"><span>Security</span><span>Auth</span></div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-icon">🛒</div>
+        <h3>E-Commerce Backend</h3>
+        <p>Build APIs for products, shopping carts and orders.</p>
+        <div class="project-tags"><span>Express</span><span>Database</span></div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-icon">💬</div>
+        <h3>Real-Time Chat</h3>
+        <p>Explore real-time communication with WebSockets.</p>
+        <div class="project-tags"><span>WebSocket</span><span>Events</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+      <h2>Node.js Course FAQs</h2>
+    </div>
+
+    <div class="faq-list">
+      <details>
+        <summary>What is Node.js?</summary>
+        <p>Node.js is a JavaScript runtime that lets you execute JavaScript outside the browser, including on servers.</p>
+      </details>
+      <details>
+        <summary>Do I need JavaScript knowledge first?</summary>
+        <p>Basic JavaScript knowledge is recommended, especially variables, functions, objects, arrays, promises and async/await.</p>
+      </details>
+      <details>
+        <summary>Is Node.js useful for backend development?</summary>
+        <p>Yes. You can use Node.js to create web servers, APIs and backend services.</p>
+      </details>
+      <details>
+        <summary>Can I connect Node.js with MySQL?</summary>
+        <p>Yes. Node.js applications can connect to MySQL using suitable database drivers.</p>
+      </details>
+      <details>
+        <summary>Does this webpage run Node.js code?</summary>
+        <p>No. This is a learning webpage. To execute the examples, install Node.js and run the code in your local development environment.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <h2>Ready to Become a Backend Developer?</h2>
+    <p>Start with the fundamentals, practice consistently and build real projects.</p>
+    <a href="#curriculum" class="btn btn-primary">Start Your Node.js Journey →</a>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="home.html" class="logo">My<span>Website.</span></a>
+        <p>Learn practical digital and technical skills through structured lessons and projects.</p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="service.html">Services</a></li>
+          <li><a href="ourmission.html">Our Mission</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Course Links</h3>
+        <ul>
+          <li><a href="#curriculum">Curriculum</a></li>
+          <li><a href="#examples">Code Examples</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#faq">FAQs</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="year">2026</span> MyWebsite. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* =========================================
+   COURSE DATA
+========================================= */
+
+const courseModules = [
+  {
+    title: "Node.js Introduction",
+    description: "Understand Node.js and prepare your development environment.",
+    lessons: [
+      "What is Node.js?",
+      "Node.js vs Browser JavaScript",
+      "How Node.js Works",
+      "Install Node.js and npm",
+      "Node.js REPL",
+      "Run Your First JavaScript File"
+    ]
+  },
+  {
+    title: "JavaScript Essentials",
+    description: "Revise the JavaScript concepts needed for backend development.",
+    lessons: [
+      "Variables and Data Types",
+      "Functions and Arrow Functions",
+      "Arrays and Objects",
+      "Destructuring and Spread",
+      "Callbacks",
+      "Promises",
+      "Async and Await",
+      "Error Handling"
+    ]
+  },
+  {
+    title: "Node.js Fundamentals",
+    description: "Learn modules, npm and essential Node.js features.",
+    lessons: [
+      "CommonJS Modules",
+      "ES Modules",
+      "npm and package.json",
+      "Installing Packages",
+      "Environment Variables",
+      "Process and Command Line Arguments",
+      "EventEmitter",
+      "Node.js Core Modules"
+    ]
+  },
+  {
+    title: "File System and Asynchronous Programming",
+    description: "Work with files, streams and asynchronous operations.",
+    lessons: [
+      "Read Files",
+      "Write and Append Files",
+      "File System Promises",
+      "Paths and Directories",
+      "Buffers",
+      "Streams",
+      "Pipes",
+      "Event Loop Basics"
+    ]
+  },
+  {
+    title: "HTTP and Web Servers",
+    description: "Understand HTTP and build servers without a framework.",
+    lessons: [
+      "HTTP Fundamentals",
+      "Create an HTTP Server",
+      "Request and Response Objects",
+      "HTTP Methods",
+      "Status Codes",
+      "Headers and Content Types",
+      "Basic Routing",
+      "Handling JSON Requests"
+    ]
+  },
+  {
+    title: "Express.js Framework",
+    description: "Build backend applications using Express.",
+    lessons: [
+      "Introduction to Express",
+      "Create an Express App",
+      "Routing",
+      "Route Parameters",
+      "Query Parameters",
+      "Middleware",
+      "Error Handling Middleware",
+      "Express Router",
+      "Static Files"
+    ]
+  },
+  {
+    title: "REST API Development",
+    description: "Design and build structured REST APIs.",
+    lessons: [
+      "What is a REST API?",
+      "GET Requests",
+      "POST Requests",
+      "PUT and PATCH Requests",
+      "DELETE Requests",
+      "Request Validation",
+      "API Error Responses",
+      "Pagination and Filtering",
+      "API Testing with Postman"
+    ]
+  },
+  {
+    title: "Database Integration",
+    description: "Store and retrieve application data.",
+    lessons: [
+      "Database Fundamentals",
+      "SQL vs NoSQL",
+      "Connect Node.js with MySQL",
+      "CRUD with MySQL",
+      "Parameterized Queries",
+      "Database Connection Pools",
+      "Introduction to MongoDB",
+      "Database Relationships",
+      "Transactions"
+    ]
+  },
+  {
+    title: "Authentication and Security",
+    description: "Understand secure backend development.",
+    lessons: [
+      "Authentication vs Authorization",
+      "Password Hashing",
+      "Registration and Login",
+      "Sessions and Cookies",
+      "JWT Fundamentals",
+      "Protected Routes",
+      "Input Validation",
+      "CORS",
+      "Rate Limiting",
+      "Environment Secrets"
+    ]
+  },
+  {
+    title: "Testing and Debugging",
+    description: "Improve reliability and maintainability.",
+    lessons: [
+      "Debugging Node.js",
+      "Using the Node.js Inspector",
+      "Unit Testing",
+      "Integration Testing",
+      "API Testing",
+      "Mocking",
+      "Logging",
+      "Error Monitoring"
+    ]
+  },
+  {
+    title: "Advanced Node.js",
+    description: "Explore advanced backend concepts.",
+    lessons: [
+      "Event Loop in Depth",
+      "Worker Threads",
+      "Child Processes",
+      "WebSockets",
+      "Caching",
+      "Performance Optimization",
+      "Application Architecture",
+      "TypeScript with Node.js"
+    ]
+  },
+  {
+    title: "Deployment and Real Projects",
+    description: "Prepare applications for real-world use.",
+    lessons: [
+      "Production Environment Variables",
+      "Deployment Fundamentals",
+      "Process Management",
+      "Docker Basics",
+      "CI/CD Introduction",
+      "Health Checks",
+      "Build a Student Management API",
+      "Build an E-Commerce API",
+      "Final Backend Project"
+    ]
+  }
+];
+
+/* =========================================
+   RENDER CURRICULUM
+========================================= */
+
+const modulesContainer = document.getElementById("modules");
+const moduleNav = document.getElementById("moduleNav");
+const lessonSearch = document.getElementById("lessonSearch");
+const progressFill = document.getElementById("progressFill");
+const progressText = document.getElementById("progressText");
+const progressBar = document.getElementById("progressBar");
+const emptySearch = document.getElementById("emptySearch");
+
+const storageKey = "mywebsite-nodejs-course-progress-v1";
+
+let completed = {};
+
+try {
+  completed = JSON.parse(localStorage.getItem(storageKey)) || {};
+  if (typeof completed !== "object" || Array.isArray(completed)) {
+    completed = {};
+  }
+} catch {
+  completed = {};
+}
+
+const totalLessons = courseModules.reduce(
+  (sum, module) => sum + module.lessons.length, 0
+);
+
+function createCurriculum() {
+  courseModules.forEach((module, moduleIndex) => {
+    const moduleId = `module-${moduleIndex + 1}`;
+
+    const navItem = document.createElement("li");
+    const navLink = document.createElement("a");
+    navLink.href = `#${moduleId}`;
+    navLink.textContent = `${moduleIndex + 1}. ${module.title}`;
+    navItem.appendChild(navLink);
+    moduleNav.appendChild(navItem);
+
+    const article = document.createElement("article");
+    article.className = "module";
+    article.id = moduleId;
+
+    const header = document.createElement("div");
+    header.className = "module-header";
+
+    const number = document.createElement("small");
+    number.textContent = `MODULE ${String(moduleIndex + 1).padStart(2, "0")}`;
+
+    const title = document.createElement("h3");
+    title.textContent = module.title;
+
+    const description = document.createElement("p");
+    description.textContent = module.description;
+
+    header.append(number, title, description);
+    article.appendChild(header);
+
+    module.lessons.forEach((lessonName, lessonIndex) => {
+      const lessonId = `${moduleIndex}-${lessonIndex}`;
+
+      const lesson = document.createElement("div");
+      lesson.className = "lesson";
+      lesson.dataset.search = `${module.title} ${lessonName}`.toLowerCase();
+
+      const row = document.createElement("label");
+      row.className = "lesson-row";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.className = "lesson-check";
+      checkbox.checked = Boolean(completed[lessonId]);
+
+      const name = document.createElement("span");
+      name.className = "lesson-name";
+      name.textContent = lessonName;
+      name.classList.toggle("done", checkbox.checked);
+
+      const tag = document.createElement("span");
+      tag.className = "lesson-tag";
+      tag.textContent = "Lesson";
+
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) {
+          completed[lessonId] = true;
+        } else {
+          delete completed[lessonId];
+        }
+
+        name.classList.toggle("done", checkbox.checked);
+
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(completed));
+        } catch {
+          // The progress display still works if storage is unavailable.
+        }
+
+        updateProgress();
+      });
+
+      row.append(checkbox, name, tag);
+      lesson.appendChild(row);
+      article.appendChild(lesson);
+    });
+
+    modulesContainer.appendChild(article);
+  });
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const completedCount = Object.keys(completed).filter(key => completed[key]).length;
+  const percentage = Math.min(
+    100,
+    Math.round((completedCount / totalLessons) * 100)
+  );
+
+  progressFill.style.width = `${percentage}%`;
+  progressText.textContent =
+    `${percentage}% completed (${completedCount}/${totalLessons} lessons)`;
+  progressBar.setAttribute("aria-valuenow", String(percentage));
+}
+
+createCurriculum();
+
+/* =========================================
+   SEARCH LESSONS
+========================================= */
+
+lessonSearch.addEventListener("input", () => {
+  const query = lessonSearch.value.trim().toLowerCase();
+  let visibleModules = 0;
+
+  document.querySelectorAll(".module").forEach(module => {
+    let visibleLessons = 0;
+
+    module.querySelectorAll(".lesson").forEach(lesson => {
+      const matches = lesson.dataset.search.includes(query);
+      lesson.hidden = !matches;
+      if (matches) visibleLessons++;
+    });
+
+    module.hidden = visibleLessons === 0;
+
+    if (!module.hidden) visibleModules++;
+  });
+
+  emptySearch.hidden = visibleModules > 0;
+});
+
+/* =========================================
+   MOBILE MENU
+========================================= */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+function closeMenu() {
+  navLinks.classList.remove("open");
+  menuBtn.textContent = "☰";
+  menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.setAttribute("aria-label", "Open navigation menu");
+}
+
+menuBtn.addEventListener("click", () => {
+  const open = navLinks.classList.toggle("open");
+  menuBtn.textContent = open ? "✕" : "☰";
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label",
+    open ? "Close navigation menu" : "Open navigation menu");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeMenu();
+});
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 800) closeMenu();
+});
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+const themeBtn = document.getElementById("themeBtn");
+
+themeBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+
+  const dark = document.body.classList.contains("dark");
+  themeBtn.textContent = dark ? "☀" : "☾";
+  themeBtn.setAttribute("aria-pressed", String(dark));
+  themeBtn.setAttribute("aria-label",
+    dark ? "Enable light mode" : "Enable dark mode");
+});
+
+/* =========================================
+   COPY CODE
+========================================= */
+
+document.querySelectorAll(".copy-btn").forEach(button => {
+  button.addEventListener("click", async () => {
+    const code = button.parentElement.querySelector("code").textContent;
+
+    try {
+      await navigator.clipboard.writeText(code);
+      button.textContent = "Copied!";
+    } catch {
+      button.textContent = "Copy unavailable";
+    }
+
+    setTimeout(() => {
+      button.textContent = "Copy Code";
+    }, 1800);
+  });
+});
+
+/* =========================================
+   SCROLL REVEAL
+========================================= */
+
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+if ("IntersectionObserver" in window && !reducedMotion) {
+  const elements = document.querySelectorAll(".reveal");
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: .08 });
+
+  document.documentElement.classList.add("js-ready");
+  elements.forEach(element => observer.observe(element));
+}
+
+/* =========================================
+   COPYRIGHT
+========================================= */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
