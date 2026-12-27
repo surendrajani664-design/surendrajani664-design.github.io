@@ -119,6 +119,27 @@ button:disabled{opacity:.55;cursor:not-allowed}
             <button type="submit">Publish Update</button>
           </form>
         </section>
+        <section class="card" id="communityBox">
+  <h2>🌍 KUI Community Chat</h2>
+  <p>Connect and chat with all KUI members.</p>
+
+  <div id="communityMessages" class="messages"
+       aria-live="polite"></div>
+
+  <form id="communityForm">
+    <input
+      id="communityInput"
+      type="text"
+      placeholder="Message everyone..."
+      maxlength="1000"
+      required
+    >
+
+    <button type="submit" id="communitySend">
+      🚀 Send to Everyone
+    </button>
+  </form>
+</section>
 
         <section class="card">
           <h2>💬 Live Chat</h2>
@@ -142,6 +163,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
     </div>
   </section>
 </main>
+
 
 <script type="module">
 import {initializeApp} from
@@ -420,6 +442,117 @@ $("messageForm").addEventListener("submit", async (e) => {
     status("Message failed: " + error.message);
   } finally {
     if (sendButton) sendButton.disabled = false;
+  }
+});
+
+// KUI Community Chat
+
+let unsubscribeCommunity = null;
+
+function startCommunityChat() {
+  if (unsubscribeCommunity) {
+    unsubscribeCommunity();
+  }
+
+  const messagesRef = collection(db, "communityMessages");
+
+  const messagesQuery = query(
+    messagesRef,
+    orderBy("createdAt", "asc")
+  );
+
+  unsubscribeCommunity = onSnapshot(
+    messagesQuery,
+    (snapshot) => {
+      const box = document.getElementById("communityMessages");
+      box.replaceChildren();
+
+      if (snapshot.empty) {
+        const empty = document.createElement("p");
+        empty.textContent = "No messages yet. Say hello!";
+        box.appendChild(empty);
+      }
+
+      snapshot.forEach((messageDoc) => {
+        const message = messageDoc.data();
+
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+
+        if (message.sender === auth.currentUser?.uid) {
+          bubble.classList.add("mine");
+        }
+
+        const name = document.createElement("strong");
+        name.textContent = message.name || "KUI Member";
+
+        const text = document.createElement("p");
+        text.textContent = message.text;
+
+        bubble.appendChild(name);
+        bubble.appendChild(text);
+        box.appendChild(bubble);
+      });
+
+      box.scrollTop = box.scrollHeight;
+    },
+    (error) => {
+      console.error("Community chat error:", error);
+      status("Community Chat: " + error.message);
+    }
+  );
+}
+
+document.getElementById("communityForm")
+  .addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const currentUser = auth.currentUser;
+    if (!currentUser) {
+      status("Please login first.");
+      return;
+    }
+
+    const input = document.getElementById("communityInput");
+    const button = document.getElementById("communitySend");
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    button.disabled = true;
+
+    try {
+      await addDoc(collection(db, "communityMessages"), {
+        text: text,
+        sender: currentUser.uid,
+        name: currentUser.displayName ||
+          currentUser.email?.split("@")[0] ||
+          "KUI Member",
+        createdAt: serverTimestamp()
+      });
+
+      input.value = "";
+      status("Community message sent!");
+    } catch (error) {
+      console.error(error);
+      status("Message failed: " + error.message);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+// Listen only while the user is logged in
+onAuthStateChanged(auth, (currentUser) => {
+  if (unsubscribeCommunity) {
+    unsubscribeCommunity();
+    unsubscribeCommunity = null;
+  }
+
+  if (currentUser) {
+    startCommunityChat();
+  } else {
+    document.getElementById("communityMessages")
+      .replaceChildren();
   }
 });
 </script>
