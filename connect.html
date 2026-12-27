@@ -157,12 +157,19 @@ import {
 "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
-  getFirestore,collection,doc,addDoc,
-  setDoc,deleteDoc,onSnapshot,
-  serverTimestamp,query,orderBy
+  getFirestore,
+  collection,
+  doc,
+  getDoc,
+  addDoc,
+  setDoc,
+  deleteDoc,
+  onSnapshot,
+  serverTimestamp,
+  query,
+  orderBy
 } from
 "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
 /* REPLACE WITH YOUR FIREBASE CONFIG */
 const firebaseConfig={
   apiKey:"AIzaSyDIVUorLYA_fR5pqXnEcplQJudDvvxStFg",
@@ -367,37 +374,53 @@ function selectChat(uid){
   },showError);
 }
 
-$("messageForm").addEventListener("submit",async e=>{
+$("messageForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  if(!user||!selectedChat){
-    status("Select a conversation first.");
+  if (!user || !selectedChat) {
+    status("Please select a conversation.");
     return;
   }
 
-  const text=$("messageInput").value.trim();
-  if(!text)return;
+  const input = $("messageInput");
+  const text = input.value.trim();
 
-  try{
-    if(!isAdmin){
-      await setDoc(doc(db,"chats",user.uid),{
-        email:user.email,
-        owner:user.uid
-      });
+  if (!text) return;
+
+  const sendButton = e.target.querySelector('button[type="submit"]');
+  if (sendButton) sendButton.disabled = true;
+
+  try {
+    if (!isAdmin) {
+      const chatRef = doc(db, "chats", user.uid);
+      const chatSnapshot = await getDoc(chatRef);
+
+      if (!chatSnapshot.exists()) {
+        await setDoc(chatRef, {
+          email: user.email,
+          owner: user.uid
+        });
+      }
     }
 
     await addDoc(
-      collection(db,"chats",selectedChat,"messages"),
+      collection(db, "chats", selectedChat, "messages"),
       {
-        text,
-        sender:user.uid,
-        createdAt:serverTimestamp()
+        text: text,
+        sender: user.uid,
+        createdAt: serverTimestamp()
       }
     );
 
-    $("messageInput").value="";
-    status("Message sent.");
-  }catch(error){showError(error)}
+    input.value = "";
+    status("Message sent successfully!");
+
+  } catch (error) {
+    console.error(error);
+    status("Message failed: " + error.message);
+  } finally {
+    if (sendButton) sendButton.disabled = false;
+  }
 });
 </script>
 </body>
