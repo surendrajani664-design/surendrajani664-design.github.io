@@ -317,6 +317,22 @@ a:focus-visible {
     animation: float 6s ease-in-out infinite;
 }
 
+.chat-btn {
+  display: inline-block;
+  padding: 12px 22px;
+  background: linear-gradient(135deg, #6c63ff, #2196f3);
+  color: white;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.chat-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(108,99,255,0.35);
+}
+
 .dashboard {
     background: rgba(255,255,255,0.08);
     border: 1px solid rgba(255,255,255,0.16);
@@ -951,6 +967,9 @@ a:focus-visible {
         <a href="home.html" class="logo">
             My<span>Website.</span>
         </a>
+        <a href="connect.html" class="chat-btn">
+  💬 Live Chat
+</a>
 
         <ul class="nav-links" id="navLinks">
             <li><a href="home.html" class="active" aria-current="page">Home</a></li>

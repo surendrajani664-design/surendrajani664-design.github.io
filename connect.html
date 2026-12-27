@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KUI Connect | Admin & Chat</title>
+<style>
+:root{
+  --bg:#090f20;--card:#17213a;--line:#33415e;
+  --text:#f8faff;--muted:#a8b7d5;--blue:#7065f5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif
+}
+header{
+  padding:20px 5%;display:flex;justify-content:space-between;
+  align-items:center;gap:15px;flex-wrap:wrap;
+  background:#111a30;border-bottom:1px solid var(--line)
+}
+header strong{font-size:24px;color:#a99dff}
+a{color:#b9c8ff}
+main{max-width:1150px;margin:auto;padding:30px 18px}
+h1{font-size:32px;margin-bottom:8px}
+p{color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{
+  background:var(--card);padding:24px;border-radius:18px;
+  border:1px solid var(--line);margin-bottom:20px
+}
+input,textarea,select{
+  width:100%;padding:13px;margin:8px 0;
+  background:#0c1428;color:white;border:1px solid var(--line);
+  border-radius:10px;font:inherit
+}
+textarea{min-height:95px;resize:vertical}
+button{
+  background:var(--blue);color:white;border:0;
+  padding:12px 18px;border-radius:10px;
+  cursor:pointer;font-weight:bold;margin:5px 5px 5px 0
+}
+button.secondary{background:#354463}
+button.danger{background:#a52d4c}
+button:disabled{opacity:.55;cursor:not-allowed}
+.hidden{display:none!important}
+.item{
+  padding:15px;background:#0d1730;
+  border:1px solid var(--line);border-radius:12px;
+  margin:12px 0;overflow-wrap:anywhere
+}
+.item h3{margin:0 0 8px}
+.messages{
+  height:320px;overflow:auto;background:#0b1428;
+  padding:14px;border-radius:12px;margin:12px 0
+}
+.bubble{
+  padding:11px 14px;border-radius:12px;
+  background:#283b63;margin:9px 0;overflow-wrap:anywhere
+}
+.bubble.mine{background:#443f9c}
+.bubble small{display:block;color:#c4c9e6;margin-top:6px}
+.status{color:#c7d5ff;min-height:20px}
+@media(max-width:700px){
+  .grid{grid-template-columns:1fr}
+  h1{font-size:26px}
+  .card{padding:17px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <strong>⚡ KUI Connect</strong>
+  <div>
+    <a href="index.html">← Home</a>
+    <button id="logout" class="secondary hidden">Logout</button>
+  </div>
+</header>
+
+<main>
+  <h1>Community & Updates</h1>
+  <p>Manage announcements and communicate directly.</p>
+  <p id="status" class="status" role="status"></p>
+
+  <section id="authBox" class="card">
+    <h2>🔐 Login / Register</h2>
+    <form id="authForm">
+      <input id="email" type="email"
+        placeholder="Email address" required>
+      <input id="password" type="password"
+        placeholder="Password" minlength="6" required>
+      <button type="submit">Login</button>
+      <button type="button" id="register" class="secondary">
+        Create Account
+      </button>
+    </form>
+  </section>
+
+  <section id="appBox" class="hidden">
+    <div class="grid">
+      <div>
+        <section class="card">
+          <h2>📢 Announcements</h2>
+          <div id="announcementList"></div>
+        </section>
+      </div>
+
+      <div>
+        <section id="adminBox" class="card hidden">
+          <h2>👑 Admin Dashboard</h2>
+          <form id="announcementForm">
+            <input id="announcementTitle"
+              placeholder="Announcement title"
+              maxlength="120" required>
+            <textarea id="announcementBody"
+              placeholder="Write update..."
+              maxlength="3000" required></textarea>
+            <button type="submit">Publish Update</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>💬 Live Chat</h2>
+
+          <div id="adminChats" class="hidden">
+            <h3>Visitor Conversations</h3>
+            <div id="chatList"></div>
+          </div>
+
+          <p id="chatTarget">Chat with KUI Admin</p>
+          <div id="messages" class="messages"></div>
+
+          <form id="messageForm">
+            <input id="messageInput"
+              placeholder="Write your message..."
+              maxlength="1000" required>
+            <button type="submit">Send Message</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import {initializeApp} from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut
+} from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+  getFirestore,collection,doc,addDoc,
+  setDoc,deleteDoc,onSnapshot,
+  serverTimestamp,query,orderBy
+} from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+/* REPLACE WITH YOUR FIREBASE CONFIG */
+const firebaseConfig={
+  apiKey:"AIzaSyDIVUorLYA_fR5pqXnEcplQJudDvvxStFg",
+  authDomain:"kui-chat-e0fcf.firebaseapp.com",
+  projectId:"kui-chat-e0fcf",
+  appId:"1:483542129291:web:ffffa3583bc3e6814a928e"
+};
+
+/* REPLACE WITH YOUR ADMIN AUTH UID */
+const ADMIN_UID="snOjGv7ZKnYt2g0liQMbqJUWpUf2";
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const $=id=>document.getElementById(id);
+const status=text=>$("status").textContent=text;
+
+let user=null;
+let isAdmin=false;
+let selectedChat=null;
+let unsubAnnouncements=null;
+let unsubChats=null;
+let unsubMessages=null;
+
+function clearListeners(){
+  [unsubAnnouncements,unsubChats,unsubMessages]
+    .forEach(fn=>{if(fn)fn()});
+  unsubAnnouncements=unsubChats=unsubMessages=null;
+}
+
+function make(tag,text){
+  const el=document.createElement(tag);
+  if(text!==undefined)el.textContent=text;
+  return el;
+}
+
+function showError(error){
+  console.error(error);
+  status(error.message||"Something went wrong.");
+}
+
+$("authForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  try{
+    await signInWithEmailAndPassword(
+      auth,$("email").value,$("password").value
+    );
+    status("Logged in successfully.");
+  }catch(error){showError(error)}
+});
+
+$("register").addEventListener("click",async()=>{
+  try{
+    await createUserWithEmailAndPassword(
+      auth,$("email").value,$("password").value
+    );
+    status("Account created.");
+  }catch(error){showError(error)}
+});
+
+$("logout").addEventListener("click",async()=>{
+  try{await signOut(auth)}
+  catch(error){showError(error)}
+});
+
+onAuthStateChanged(auth,current=>{
+  clearListeners();
+  user=current;
+  isAdmin=!!current&&current.uid===ADMIN_UID;
+  selectedChat=null;
+
+  $("authBox").classList.toggle("hidden",!!current);
+  $("appBox").classList.toggle("hidden",!current);
+  $("logout").classList.toggle("hidden",!current);
+  $("adminBox").classList.toggle("hidden",!isAdmin);
+  $("adminChats").classList.toggle("hidden",!isAdmin);
+
+  $("messages").replaceChildren();
+  $("chatList").replaceChildren();
+
+  if(!current){
+    status("Login to view updates and chat.");
+    return;
+  }
+
+  status("Signed in: "+current.email);
+  listenAnnouncements();
+
+  if(isAdmin){
+    $("chatTarget").textContent="Select a visitor";
+    listenChatList();
+  }else{
+    selectChat(current.uid);
+  }
+});
+
+function listenAnnouncements(){
+  const q=query(
+    collection(db,"announcements"),
+    orderBy("createdAt","desc")
+  );
+
+  unsubAnnouncements=onSnapshot(q,snapshot=>{
+    const list=$("announcementList");
+    list.replaceChildren();
+
+    if(snapshot.empty){
+      list.append(make("p","No updates yet."));
+    }
+
+    snapshot.forEach(result=>{
+      const data=result.data();
+      const item=make("div");
+      item.className="item";
+
+      item.append(make("h3",data.title));
+      item.append(make("p",data.body));
+
+      if(isAdmin){
+        const remove=make("button","Delete");
+        remove.className="danger";
+        remove.addEventListener("click",async()=>{
+          if(!confirm("Delete this update?"))return;
+          try{
+            await deleteDoc(
+              doc(db,"announcements",result.id)
+            );
+          }catch(error){showError(error)}
+        });
+        item.append(remove);
+      }
+      list.append(item);
+    });
+  },showError);
+}
+
+$("announcementForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!isAdmin)return;
+
+  try{
+    await addDoc(collection(db,"announcements"),{
+      title:$("announcementTitle").value.trim(),
+      body:$("announcementBody").value.trim(),
+      createdAt:serverTimestamp()
+    });
+    e.target.reset();
+    status("Announcement published.");
+  }catch(error){showError(error)}
+});
+
+function listenChatList(){
+  unsubChats=onSnapshot(collection(db,"chats"),snapshot=>{
+    const list=$("chatList");
+    list.replaceChildren();
+
+    snapshot.forEach(result=>{
+      const data=result.data();
+      const btn=make("button",data.email||result.id);
+      btn.className="secondary";
+      btn.addEventListener("click",()=>{
+        selectChat(result.id);
+      });
+      list.append(btn);
+    });
+  },showError);
+}
+
+function selectChat(uid){
+  selectedChat=uid;
+
+  if(unsubMessages)unsubMessages();
+
+  $("chatTarget").textContent=isAdmin?
+    "Conversation: "+uid:"Chat with KUI Admin";
+
+  const q=query(
+    collection(db,"chats",uid,"messages"),
+    orderBy("createdAt","asc")
+  );
+
+  unsubMessages=onSnapshot(q,snapshot=>{
+    const box=$("messages");
+    box.replaceChildren();
+
+    snapshot.forEach(result=>{
+      const data=result.data();
+      const bubble=make("div",data.text);
+      bubble.className="bubble"+
+        (data.sender===user.uid?" mine":"");
+
+      bubble.append(make(
+        "small",
+        data.sender===user.uid?"You":"Reply"
+      ));
+
+      box.append(bubble);
+    });
+
+    box.scrollTop=box.scrollHeight;
+  },showError);
+}
+
+$("messageForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  if(!user||!selectedChat){
+    status("Select a conversation first.");
+    return;
+  }
+
+  const text=$("messageInput").value.trim();
+  if(!text)return;
+
+  try{
+    if(!isAdmin){
+      await setDoc(doc(db,"chats",user.uid),{
+        email:user.email,
+        owner:user.uid
+      });
+    }
+
+    await addDoc(
+      collection(db,"chats",selectedChat,"messages"),
+      {
+        text,
+        sender:user.uid,
+        createdAt:serverTimestamp()
+      }
+    );
+
+    $("messageInput").value="";
+    status("Message sent.");
+  }catch(error){showError(error)}
+});
+</script>
+</body>
+</html>
