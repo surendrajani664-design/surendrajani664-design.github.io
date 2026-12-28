@@ -968,7 +968,493 @@ a:focus-visible {
 </style>
 </head>
 
-<body>
+<body><!-- =====================================
+     GLOBAL COURSE SEARCH
+===================================== -->
+
+<style>
+/* Floating Search Button */
+.course-search-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #6246ea, #9b5de5);
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(98,70,234,.35);
+    z-index: 9998;
+    transition: transform .2s;
+}
+
+.course-search-btn:hover {
+    transform: scale(1.08);
+}
+
+/* Search Window */
+.course-search-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,15,35,.65);
+    backdrop-filter: blur(7px);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 10vh 15px 20px;
+    z-index: 9999;
+}
+
+.course-search-modal.open {
+    display: flex;
+}
+
+.course-search-box {
+    width: 100%;
+    max-width: 650px;
+    max-height: 80vh;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Search Header */
+.course-search-header {
+    padding: 20px;
+    border-bottom: 1px solid #e8eaf2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.course-search-header input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: none;
+    outline: none;
+    font-size: 17px;
+    color: #20243a;
+}
+
+.course-search-close {
+    background: #f1f2f8;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Search Results */
+.course-search-results {
+    padding: 12px;
+    overflow-y: auto;
+}
+
+.course-search-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px;
+    text-decoration: none;
+    color: #20243a;
+    border-radius: 12px;
+    transition: .2s;
+}
+
+.course-search-item:hover,
+.course-search-item:focus {
+    background: #f1edff;
+}
+
+.course-search-icon {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: #eeeaff;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.course-search-item h4 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.course-search-item p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.course-search-empty {
+    padding: 25px;
+    text-align: center;
+    color: #64748b;
+}
+
+.course-search-hint {
+    padding: 12px 20px;
+    border-top: 1px solid #e8eaf2;
+    font-size: 12px;
+    color: #64748b;
+    text-align: center;
+}
+
+/* Mobile */
+@media(max-width:600px) {
+    .course-search-btn {
+        width: 54px;
+        height: 54px;
+        bottom: 18px;
+        right: 18px;
+    }
+
+    .course-search-modal {
+        padding: 15px;
+        align-items: center;
+    }
+
+    .course-search-box {
+        max-height: 85dvh;
+        border-radius: 16px;
+    }
+
+    .course-search-header {
+        padding: 12px;
+    }
+
+    .course-search-header input {
+        font-size: 15px;
+    }
+
+    .course-search-item {
+        padding: 12px;
+    }
+}
+</style>
+
+<!-- Floating Search Button -->
+<button
+    class="course-search-btn"
+    id="openCourseSearch"
+    type="button"
+    aria-label="Search all courses"
+>
+    🔍
+</button>
+
+<!-- Search Modal -->
+<div
+    class="course-search-modal"
+    id="courseSearchModal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Search all courses"
+>
+    <div class="course-search-box">
+
+        <div class="course-search-header">
+            <span>🔍</span>
+
+            <input
+                type="search"
+                id="globalCourseSearch"
+                placeholder="Search any course..."
+                aria-label="Search courses"
+                autocomplete="off"
+            >
+
+            <button
+                class="course-search-close"
+                id="closeCourseSearch"
+                type="button"
+                aria-label="Close search"
+            >
+                ✕
+            </button>
+        </div>
+
+        <div
+            class="course-search-results"
+            id="courseSearchResults"
+            aria-live="polite"
+        ></div>
+
+        <div class="course-search-hint">
+            Search courses by name or topic • Press ESC to close
+        </div>
+
+    </div>
+</div>
+
+<script>
+/* =====================================
+   ALL WEBSITE COURSES
+===================================== */
+
+const allCourses = [
+    {
+        title: "HTML & CSS Full Course",
+        category: "Web Development",
+        icon: "🌐",
+        url: "HTML & CSS.html",
+        keywords: "html css website frontend web design"
+    },
+    {
+        title: "JavaScript Full Course",
+        category: "Programming",
+        icon: "💻",
+        url: "javascript.html",
+        keywords: "javascript js coding web development"
+    },
+    {
+        title: "React JS Full Course",
+        category: "Web Development",
+        icon: "⚛️",
+        url: "reactjs.html",
+        keywords: "react reactjs frontend components"
+    },
+    {
+        title: "Node.js Full Course",
+        category: "Backend Development",
+        icon: "🟢",
+        url: "nodejsfullcourse.html",
+        keywords: "nodejs node backend server javascript"
+    },
+    {
+        title: "MySQL Full Course",
+        category: "Database",
+        icon: "🗄️",
+        url: "mysqlpage.html",
+        keywords: "mysql sql database"
+    },
+    {
+        title: "Python Full Course",
+        category: "Programming",
+        icon: "🐍",
+        url: "python.html",
+        keywords: "python coding programming automation"
+    },
+    {
+        title: "AI Tools Full Course",
+        category: "Artificial Intelligence",
+        icon: "🤖",
+        url: "AI-TOOLS-COURSE.html",
+        keywords: "ai artificial intelligence tools"
+    },
+    {
+        title: "Cybersecurity Full Course",
+        category: "Technology",
+        icon: "🔐",
+        url: "cybersecurity.html",
+        keywords: "cybersecurity security online safety"
+    },
+    {
+        title: "Digital Branding Full Course",
+        category: "Marketing",
+        icon: "📢",
+        url: "digitalbrand.html",
+        keywords: "digital marketing online advertising"
+    },
+    {
+        title: "Social Media Marketing",
+        category: "Marketing",
+        icon: "📱",
+        url: "social-media-marketing.html",
+        keywords: "social media instagram facebook marketing"
+    },
+    {
+        title: "SEO Full Course",
+        category: "Marketing",
+        icon: "📈",
+        url: "seo.html",
+        keywords: "seo search engine optimization google"
+    },
+    {
+        title: "Digital Branding",
+        category: "Business",
+        icon: "🎨",
+        url: "digital-branding.html",
+        keywords: "branding brand identity business"
+    },
+    {
+        title: "Public Speaking",
+        category: "Soft Skills",
+        icon: "🎤",
+        url: "public-speaking.html",
+        keywords: "public speaking confidence speech presentation"
+    },
+    {
+        title: "Communication Skills",
+        category: "Soft Skills",
+        icon: "💬",
+        url: "communication.html",
+        keywords: "communication speaking listening conversation"
+    },
+    {
+        title: "Professional Networking",
+        category: "Career Skills",
+        icon: "🤝",
+        url: "networking.html",
+        keywords: "networking career business linkedin"
+    },
+    {
+        title: "Interview Skills",
+        category: "Career Skills",
+        icon: "💼",
+        url: "interview-skills.html",
+        keywords: "interview hr job questions answers"
+    },
+    {
+        title: "Professional Writing",
+        category: "Career Skills",
+        icon: "✍️",
+        url: "professional-writing.html",
+        keywords: "writing email resume cv cover letter report"
+    }
+];
+
+/* =====================================
+   SEARCH ELEMENTS
+===================================== */
+
+const searchModal = document.getElementById("courseSearchModal");
+const searchInput = document.getElementById("globalCourseSearch");
+const searchResults = document.getElementById("courseSearchResults");
+const openSearchBtn = document.getElementById("openCourseSearch");
+const closeSearchBtn = document.getElementById("closeCourseSearch");
+
+let previousFocus = null;
+
+/* =====================================
+   RENDER SEARCH RESULTS
+===================================== */
+
+function renderCourseResults() {
+    const query = searchInput.value.toLowerCase().trim();
+
+    const filteredCourses = allCourses.filter(course => {
+        const text = (
+            course.title + " " +
+            course.category + " " +
+            course.keywords
+        ).toLowerCase();
+
+        return text.includes(query);
+    });
+
+    searchResults.replaceChildren();
+
+    if (filteredCourses.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "course-search-empty";
+        empty.textContent = "No courses found. Try another keyword.";
+        searchResults.appendChild(empty);
+        return;
+    }
+
+    filteredCourses.forEach(course => {
+        const link = document.createElement("a");
+        link.className = "course-search-item";
+        link.href = course.url;
+
+        const icon = document.createElement("span");
+        icon.className = "course-search-icon";
+        icon.textContent = course.icon;
+
+        const info = document.createElement("div");
+
+        const title = document.createElement("h4");
+        title.textContent = course.title;
+
+        const category = document.createElement("p");
+        category.textContent = course.category;
+
+        info.append(title, category);
+        link.append(icon, info);
+
+        searchResults.appendChild(link);
+    });
+}
+
+/* =====================================
+   OPEN SEARCH
+===================================== */
+
+function openCourseSearch() {
+    previousFocus = document.activeElement;
+    searchModal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    searchInput.value = "";
+    renderCourseResults();
+    searchInput.focus();
+}
+
+/* =====================================
+   CLOSE SEARCH
+===================================== */
+
+function closeCourseSearch() {
+    searchModal.classList.remove("open");
+    document.body.style.overflow = "";
+    if (previousFocus && previousFocus.focus) {
+        previousFocus.focus();
+    }
+}
+
+openSearchBtn.addEventListener("click", openCourseSearch);
+closeSearchBtn.addEventListener("click", closeCourseSearch);
+
+searchInput.addEventListener("input", renderCourseResults);
+
+/* Close when clicking outside the search box */
+searchModal.addEventListener("click", event => {
+    if (event.target === searchModal) {
+        closeCourseSearch();
+    }
+});
+
+/* Keyboard support */
+document.addEventListener("keydown", event => {
+    if (!searchModal.classList.contains("open")) return;
+
+    if (event.key === "Escape") {
+        closeCourseSearch();
+    }
+
+    if (event.key === "Tab") {
+        const focusable = Array.from(
+            searchModal.querySelectorAll(
+                'input, button, a[href]'
+            )
+        ).filter(el => el.getClientRects().length > 0);
+
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    }
+});
+</script>
 
 <!-- =====================================
      NAVIGATION
