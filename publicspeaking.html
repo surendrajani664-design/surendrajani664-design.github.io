@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn public speaking from beginner to advanced with 12 easy lessons, real-life examples, and practical exercises.">
+
+<title>Public Speaking Masterclass | SpeakMaster Academy</title>
+
+<style>
+/* ========== GLOBAL ========== */
+
+:root {
+    --primary: #6845df;
+    --primary-dark: #4c2dbb;
+    --secondary: #a16cf4;
+    --background: #f5f7ff;
+    --text: #20243a;
+    --muted: #68738b;
+    --white: #ffffff;
+    --border: #e4e8f4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #ffb703;
+    outline-offset: 3px;
+}
+
+/* ========== HEADER ========== */
+
+header {
+    background: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+header a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* ========== HERO ========== */
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        #302080,
+        #6845df 60%,
+        #d65baf
+    );
+    color: white;
+    padding: 75px 7%;
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 7px 15px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 55px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero p {
+    max-width: 700px;
+    font-size: 17px;
+    color: #f1eaff;
+}
+
+.hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.hero-stats span {
+    background: rgba(255,255,255,0.16);
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+/* ========== COURSE LAYOUT ========== */
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 35px 5%;
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
+    gap: 25px;
+}
+
+/* ========== SIDEBAR ========== */
+
+.sidebar {
+    background: white;
+    padding: 23px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+    position: sticky;
+    top: 20px;
+    min-width: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.sidebar-header h3 {
+    font-size: 18px;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: var(--primary);
+    color: white;
+    border-radius: 9px;
+    padding: 10px 13px;
+    font-weight: bold;
+    min-height: 44px;
+}
+
+.progress-bar {
+    height: 10px;
+    background: #e9e7f6;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 10px 0 20px;
+}
+
+.lesson-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.lesson-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    text-align: left;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.5;
+    transition: background 0.2s;
+}
+
+.lesson-btn:hover,
+.lesson-btn.active {
+    background: #eeeaff;
+    color: var(--primary);
+}
+
+.lesson-number {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #eeeaff;
+    color: var(--primary);
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.lesson-btn.completed .lesson-number {
+    background: #d7f8e7;
+    color: #07864b;
+}
+
+/* ========== LESSON CONTENT ========== */
+
+.content {
+    min-width: 0;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+    scroll-margin-top: 15px;
+}
+
+.lesson-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.content h2 {
+    font-size: clamp(25px, 4vw, 36px);
+    line-height: 1.3;
+    margin: 12px 0 20px;
+}
+
+.introduction {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 21px;
+    margin: 25px 0 15px;
+}
+
+.learning-point {
+    display: flex;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+.point-number {
+    color: var(--primary);
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.example-box,
+.practice-box,
+.tip-box {
+    padding: 23px;
+    border-radius: 14px;
+    margin-top: 25px;
+    overflow-wrap: anywhere;
+}
+
+.example-box {
+    background: #eff3ff;
+    border-left: 5px solid #6478ed;
+}
+
+.practice-box {
+    background: #fff7e5;
+    border-left: 5px solid #ffb703;
+}
+
+.tip-box {
+    background: #eafaf1;
+    border-left: 5px solid #19a66a;
+}
+
+.example-box h3,
+.practice-box h3,
+.tip-box h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+/* ========== NAVIGATION ========== */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.action-btn {
+    padding: 13px 20px;
+    min-height: 48px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    border: 1px solid var(--primary);
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+}
+
+.secondary-btn {
+    background: white;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.secondary-btn:hover {
+    background: #eeeaff;
+}
+
+.action-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.completion-message {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #07864b;
+    font-weight: bold;
+}
+
+/* ========== FOOTER ========== */
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ========== TABLET ========== */
+
+@media (max-width: 1024px) {
+    .container {
+        grid-template-columns: 250px minmax(0, 1fr);
+        padding: 25px 3%;
+        gap: 18px;
+    }
+
+    .sidebar {
+        padding: 18px;
+    }
+
+    .content {
+        padding: 25px;
+    }
+
+    .hero {
+        padding: 60px 5%;
+    }
+}
+
+/* ========== MOBILE ========== */
+
+@media (max-width: 768px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .hero {
+        padding: 45px 5%;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero-stats {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .hero-stats span {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        padding: 18px 4%;
+        gap: 18px;
+    }
+
+    .sidebar,
+    .content {
+        width: 100%;
+        position: static;
+        padding: 20px;
+    }
+
+    .sidebar-header h3 {
+        font-size: 16px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .lesson-list {
+        display: none;
+    }
+
+    .lesson-list.open {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .lesson-btn {
+        font-size: 14px;
+        min-height: 48px;
+    }
+
+    .content h2 {
+        font-size: 26px;
+    }
+
+    .introduction {
+        font-size: 15px;
+    }
+
+    .section-title {
+        font-size: 19px;
+    }
+
+    .learning-point {
+        font-size: 14px;
+    }
+
+    .example-box,
+    .practice-box,
+    .tip-box {
+        padding: 18px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .action-btn {
+        width: 100%;
+    }
+}
+
+/* ========== SMALL PHONES ========== */
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 38px 18px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .badge {
+        font-size: 11px;
+        padding: 7px 10px;
+    }
+
+    .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-stats span {
+        font-size: 11px;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    .sidebar,
+    .content {
+        border-radius: 13px;
+        padding: 17px;
+    }
+
+    .content h2 {
+        font-size: 23px;
+    }
+
+    .lesson-label {
+        font-size: 11px;
+    }
+
+    .introduction {
+        font-size: 14px;
+    }
+
+    .learning-point {
+        gap: 10px;
+        font-size: 13px;
+    }
+
+    .example-box,
+    .practice-box,
+    .tip-box {
+        padding: 15px;
+        font-size: 13px;
+    }
+
+    footer {
+        font-size: 12px;
+    }
+}
+
+/* ========== EXTRA SMALL PHONES ========== */
+
+@media (max-width: 360px) {
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    header a {
+        font-size: 12px;
+    }
+
+    .hero-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar,
+    .content {
+        padding: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎤 SpeakMaster</div>
+    <a href="#course">Explore Course ↓</a>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="badge">
+            FREE COMPLETE PUBLIC SPEAKING COURSE
+        </span>
+
+        <h1>Master Public Speaking<br>With Confidence</h1>
+
+        <p>
+            Learn how to speak clearly, confidently, and naturally.
+            This beginner-friendly course explains every topic in
+            simple English with practical examples and exercises.
+        </p>
+
+        <div class="hero-stats">
+            <span>📚 12 Detailed Lessons</span>
+            <span>🎯 Practical Exercises</span>
+            <span>🌱 Beginner to Advanced</span>
+            <span>🏆 Progress Tracking</span>
+        </div>
+    </div>
+</section>
+
+<div class="container" id="course">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <h3>📚 Course Curriculum</h3>
+
+            <button
+                type="button"
+                id="menuToggle"
+                class="menu-toggle"
+                aria-expanded="false"
+                aria-controls="lessonList"
+            >
+                ☰ Lessons
+            </button>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <p class="progress-text" id="progressText">
+            0 of 12 lessons completed
+        </p>
+
+        <nav
+            class="lesson-list"
+            id="lessonList"
+            aria-label="Course lessons"
+        ></nav>
+
+    </aside>
+
+    <main class="content" id="lessonContent">
+
+        <div class="lesson-label" id="lessonLabel"></div>
+
+        <h2 id="lessonTitle"></h2>
+
+        <p class="introduction" id="lessonIntro"></p>
+
+        <h3 class="section-title">📖 What You Will Learn</h3>
+
+        <div id="learningPoints"></div>
+
+        <div class="example-box">
+            <h3>💡 Real-Life Example</h3>
+            <p id="lessonExample"></p>
+        </div>
+
+        <div class="practice-box">
+            <h3>🎯 Practice Exercise</h3>
+            <p id="lessonPractice"></p>
+        </div>
+
+        <div class="tip-box">
+            <h3>⭐ Important Tip</h3>
+            <p id="lessonTip"></p>
+        </div>
+
+        <div class="actions">
+            <button class="action-btn secondary-btn" id="prevBtn">
+                ← Previous Lesson
+            </button>
+
+            <button class="action-btn primary-btn" id="completeBtn">
+                ✓ Mark Complete
+            </button>
+
+            <button class="action-btn secondary-btn" id="nextBtn">
+                Next Lesson →
+            </button>
+        </div>
+
+        <p
+            class="completion-message"
+            id="completionMessage"
+            aria-live="polite"
+        ></p>
+
+    </main>
+</div>
+
+<footer>
+    © 2026 SpeakMaster Academy |
+    Learn • Practice • Improve • Succeed
+</footer>
+
+<script>
+/* ========== COURSE CONTENT ========== */
+
+const lessons = [
+    {
+        title: "Introduction to Public Speaking",
+        intro: "Public speaking means sharing your thoughts, ideas, or information with a group of people. It can happen in classrooms, meetings, interviews, events, or online presentations. Anyone can learn this skill with practice.",
+        points: [
+            "Public speaking is the process of communicating a message to an audience.",
+            "It helps you explain ideas, build confidence, and communicate with others.",
+            "Public speaking is useful in schools, colleges, jobs, business meetings, interviews, and social events.",
+            "Anyone who is willing to learn and practice can improve their speaking skills.",
+            "The three main parts of public speaking are the speaker, the message, and the audience.",
+            "A good speech should be simple, clear, organized, and useful to listeners."
+        ],
+        example: "Imagine your teacher asks you to introduce yourself in front of your class. You say: 'Good morning everyone. My name is Rahul. I enjoy learning technology and meeting new people. Today, I am happy to introduce myself.'",
+        practice: "Stand in front of a mirror and introduce yourself for one minute. Include your name, hobbies, interests, and future goals.",
+        tip: "Do not try to speak perfectly. Focus on sharing your message clearly."
+    },
+    {
+        title: "How to Build Speaking Confidence",
+        intro: "Confidence means believing that you can communicate your ideas. You do not need to be naturally confident. Confidence improves when you prepare, practice, and learn from experience.",
+        points: [
+            "Start with small conversations before speaking to large groups.",
+            "Prepare your topic so you know what you want to say.",
+            "Practice speaking aloud instead of only reading silently.",
+            "Record your voice and listen to identify areas for improvement.",
+            "Replace negative thoughts with helpful thoughts.",
+            "Focus on your message instead of worrying about every mistake.",
+            "Recognize small improvements after each practice session."
+        ],
+        example: "A student feels nervous about presenting a project. Instead of avoiding the presentation, the student practices for five minutes every day. With repeated practice, the student becomes more comfortable explaining the project.",
+        practice: "Choose your favorite hobby. Speak about it for one minute. Record yourself, listen, and identify one thing you did well and one thing to improve.",
+        tip: "Confidence grows through action. Start small and practice regularly."
+    },
+    {
+        title: "How to Overcome Stage Fear",
+        intro: "Stage fear is the nervous feeling some people experience before speaking in front of others. You may notice a faster heartbeat, shaky hands, or difficulty remembering words. These feelings do not mean you are a bad speaker.",
+        points: [
+            "Understand that nervousness before speaking is common.",
+            "Prepare the opening sentences of your speech carefully.",
+            "Take slow and comfortable breaths before beginning.",
+            "Stand comfortably and relax your shoulders.",
+            "Avoid rushing through your speech.",
+            "If you forget something, pause and continue with your next idea.",
+            "Practice in front of a friend or family member before speaking to larger groups."
+        ],
+        example: "You are about to speak at a school event. You feel nervous. Instead of speaking immediately, you take a comfortable breath, look at the audience, smile naturally, and begin with your prepared opening.",
+        practice: "Prepare a 30-second introduction. Practice it three times while standing. Pause briefly before your first sentence.",
+        tip: "Your goal is not to remove every nervous feeling. Your goal is to speak even when you feel a little nervous."
+    },
+    {
+        title: "Voice Control and Clear Pronunciation",
+        intro: "Your voice helps people understand your message. Voice control includes speaking speed, volume, tone, pronunciation, and pauses. Clear communication is more important than copying someone else's accent.",
+        points: [
+            "Volume: Speak loudly enough for your audience to hear comfortably.",
+            "Speed: Avoid speaking too quickly or too slowly.",
+            "Pronunciation: Say important words clearly.",
+            "Tone: Change your voice naturally to express meaning.",
+            "Pauses: Stop briefly after important points.",
+            "Emphasis: Give extra attention to important words.",
+            "Breathing: Use comfortable breathing to support your speech."
+        ],
+        example: "Say this sentence aloud: 'Education can change our future.' First, speak quickly without pauses. Then speak slowly and clearly, emphasizing the words 'education' and 'future'.",
+        practice: "Read a paragraph from a book aloud for two minutes. Record your voice and check whether your words are clear and your speaking speed is comfortable.",
+        tip: "Speak clearly and naturally. You do not need a foreign accent to become an effective public speaker."
+    },
+    {
+        title: "Body Language and Eye Contact",
+        intro: "Body language is the way you communicate using posture, facial expressions, hand movements, and eye contact. Your body language should support your spoken message.",
+        points: [
+            "Maintain an upright but relaxed posture.",
+            "Keep your shoulders comfortable instead of stiff.",
+            "Use natural hand gestures to explain important ideas.",
+            "Look at different parts of the audience.",
+            "Use facial expressions that match your message.",
+            "Avoid distracting movements such as constant pacing.",
+            "Do not force gestures. Let your movements feel natural."
+        ],
+        example: "During a presentation about three benefits of exercise, you can use your fingers to count the benefits. You can also look at different audience members while explaining each point.",
+        practice: "Stand in front of a mirror and explain your daily routine for one minute. Observe your posture, gestures, and facial expressions.",
+        tip: "Natural body language is more effective than memorizing complicated movements."
+    },
+    {
+        title: "How to Write a Powerful Speech",
+        intro: "A good speech needs a clear structure. Most beginner speeches can be organized into three simple sections: introduction, body, and conclusion.",
+        points: [
+            "Step 1: Choose a topic you understand.",
+            "Step 2: Decide what you want your audience to learn.",
+            "Step 3: Write an opening that introduces your topic.",
+            "Step 4: Organize your main ideas into two or three points.",
+            "Step 5: Support each point with an example.",
+            "Step 6: Write a conclusion that summarizes your message.",
+            "Step 7: Read the speech aloud and simplify difficult sentences."
+        ],
+        example: "Topic: The Importance of Reading. Introduction: 'Reading helps us discover new ideas.' Main points: Reading improves knowledge, imagination, and communication. Conclusion: 'Start by reading for ten minutes every day.'",
+        practice: "Write a one-minute speech on 'The Importance of Education'. Include an introduction, two main points, and a conclusion.",
+        tip: "A simple speech that people understand is better than a complicated speech filled with difficult words."
+    },
+    {
+        title: "Storytelling for Public Speaking",
+        intro: "Storytelling means using a story to communicate an idea. Stories make speeches more interesting because listeners can imagine the people, situations, and experiences being described.",
+        points: [
+            "Start by introducing a person or situation.",
+            "Explain the challenge or problem.",
+            "Describe what happened next.",
+            "Share the result or lesson learned.",
+            "Connect the story to your speech topic.",
+            "Keep the story relevant and easy to follow."
+        ],
+        example: "Instead of saying 'Practice improves confidence,' tell a story: 'When I first spoke in class, I was afraid. I started practicing one minute every day. After several weeks, I felt more comfortable sharing my ideas.'",
+        practice: "Tell a one-minute story about a challenge you overcame. Include the beginning, problem, action, and lesson.",
+        tip: "Choose stories that support your message rather than adding unrelated details."
+    },
+    {
+        title: "How to Engage Your Audience",
+        intro: "Audience engagement means helping listeners stay interested and connected to your speech. A speaker should think about what the audience knows, needs, and wants to understand.",
+        points: [
+            "Begin with an interesting and relevant question.",
+            "Use simple examples from everyday life.",
+            "Explain unfamiliar words clearly.",
+            "Make your message useful to the audience.",
+            "Use stories and comparisons to explain ideas.",
+            "Watch for signs that listeners are confused.",
+            "Summarize important points before moving forward."
+        ],
+        example: "If your speech is about time management, you might begin by asking: 'Have you ever finished a busy day and wondered where all your time went?'",
+        practice: "Prepare a one-minute speech about healthy habits. Begin with a question, explain two useful ideas, and finish with a clear message.",
+        tip: "Think about your audience before choosing your examples and speaking style."
+    },
+    {
+        title: "Professional Presentation Skills",
+        intro: "A presentation is a structured talk that may include slides, images, charts, or demonstrations. Good presentations combine clear explanations with useful visual information.",
+        points: [
+            "Understand the main purpose of your presentation.",
+            "Organize your content into a logical sequence.",
+            "Use one main idea per slide whenever possible.",
+            "Choose readable text and simple visuals.",
+            "Explain your slides instead of reading every word.",
+            "Practice moving between slides smoothly.",
+            "Check your presentation materials before speaking."
+        ],
+        example: "Imagine presenting a project about environmental protection. Your first slide introduces the problem, the second explains possible solutions, and the third summarizes what people can do.",
+        practice: "Create a simple three-slide presentation about your favorite skill. Include an introduction, two important ideas, and a conclusion.",
+        tip: "Slides should support your speech, not replace your explanation."
+    },
+    {
+        title: "Interview and Professional Communication",
+        intro: "Professional communication is useful in job interviews, meetings, discussions, and workplace presentations. The goal is to communicate respectfully, clearly, and confidently.",
+        points: [
+            "Listen carefully before answering questions.",
+            "Speak politely and use simple professional language.",
+            "Answer questions directly.",
+            "Support important answers with real examples.",
+            "Avoid interrupting other speakers.",
+            "If you do not know an answer, be honest.",
+            "Practice introducing your skills and experience clearly."
+        ],
+        example: "Interview question: 'Tell me about yourself.' Example answer: 'My name is Rahul. I am interested in technology and web development. I enjoy learning new skills and creating useful projects.'",
+        practice: "Record yourself answering three interview questions: 'Tell me about yourself', 'What are your strengths?', and 'Why do you want this opportunity?'",
+        tip: "Professional communication does not require complicated vocabulary. Clear and respectful answers are more useful."
+    },
+    {
+        title: "Advanced Speaking and Handling Questions",
+        intro: "Advanced public speaking involves adapting your message, thinking clearly, and responding to audience questions. You can improve these abilities through preparation and realistic practice.",
+        points: [
+            "Prepare answers to questions your audience may ask.",
+            "Listen to the complete question before responding.",
+            "Ask for clarification when a question is unclear.",
+            "Take a short pause to organize your thoughts.",
+            "Answer the main question before adding extra details.",
+            "Use examples to support your answers.",
+            "Be honest when you do not know something.",
+            "Adjust your explanation when your audience needs more clarity."
+        ],
+        example: "An audience member asks: 'Why is teamwork important?' You might answer: 'Teamwork helps people combine different skills. For example, one person may be good at planning while another is good at solving technical problems.'",
+        practice: "Ask a friend to prepare three questions about your favorite topic. Answer each question clearly in less than one minute.",
+        tip: "You do not need to know everything. A thoughtful and honest answer is better than an incorrect guess."
+    },
+    {
+        title: "Final Speech and Personal Growth Plan",
+        intro: "Congratulations on reaching the final lesson! Now it is time to combine everything you have learned into one complete speech. This exercise helps you evaluate your skills and plan your next improvements.",
+        points: [
+            "Choose a topic that you understand and enjoy.",
+            "Identify the main message you want to communicate.",
+            "Prepare an interesting introduction.",
+            "Organize three important points.",
+            "Include a useful example or short story.",
+            "Practice your voice, pauses, and body language.",
+            "Prepare a clear and memorable conclusion.",
+            "Deliver your speech and request feedback.",
+            "Write down two speaking skills you want to improve next."
+        ],
+        example: "Final speech topic: 'How Learning New Skills Can Change Your Life'. Begin with a personal experience, explain three benefits of learning, and finish by encouraging your audience to start learning something new.",
+        practice: "Prepare and deliver a three-to-five-minute speech. Record it if possible. Evaluate your introduction, structure, clarity, voice, body language, and conclusion.",
+        tip: "Completing this course is a beginning, not an ending. Continue practicing with different topics and audiences."
+    }
+];
+
+/* ========== STATE ========== */
+
+let currentLesson = 0;
+let completedLessons = [];
+
+const storageKey = "speakmaster-course-progress-v1";
+
+try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+
+    if (Array.isArray(saved)) {
+        completedLessons = [...new Set(
+            saved.filter(n =>
+                Number.isInteger(n) &&
+                n >= 0 &&
+                n < lessons.length
+            )
+        )];
+    }
+} catch (error) {
+    completedLessons = [];
+}
+
+/* ========== ELEMENTS ========== */
+
+const lessonList = document.getElementById("lessonList");
+const lessonLabel = document.getElementById("lessonLabel");
+const lessonTitle = document.getElementById("lessonTitle");
+const lessonIntro = document.getElementById("lessonIntro");
+const learningPoints = document.getElementById("learningPoints");
+
+const lessonExample = document.getElementById("lessonExample");
+const lessonPractice = document.getElementById("lessonPractice");
+const lessonTip = document.getElementById("lessonTip");
+
+const progressFill = document.getElementById("progressFill");
+const progressText = document.getElementById("progressText");
+
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const completeBtn = document.getElementById("completeBtn");
+
+const completionMessage = document.getElementById("completionMessage");
+const menuToggle = document.getElementById("menuToggle");
+const lessonContent = document.getElementById("lessonContent");
+
+/* ========== SAVE PROGRESS ========== */
+
+function saveProgress() {
+    try {
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify(completedLessons)
+        );
+    } catch (error) {
+        console.warn("Progress could not be saved.", error);
+    }
+}
+
+/* ========== UPDATE PROGRESS ========== */
+
+function updateProgress() {
+    const completed = completedLessons.length;
+    const total = lessons.length;
+    const percentage = Math.round((completed / total) * 100);
+
+    progressFill.style.width = percentage + "%";
+
+    progressText.textContent =
+        `${completed} of ${total} lessons completed (${percentage}%)`;
+
+    completionMessage.textContent = completed === total
+        ? "🎉 Congratulations! You have completed all 12 lessons. Keep practicing!"
+        : "Complete the practice exercise before marking this lesson as finished.";
+}
+
+/* ========== DISPLAY SIDEBAR ========== */
+
+function displaySidebar() {
+    lessonList.innerHTML = "";
+
+    lessons.forEach((lesson, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "lesson-btn";
+
+        if (index === currentLesson) {
+            button.classList.add("active");
+            button.setAttribute("aria-current", "step");
+        }
+
+        const isCompleted = completedLessons.includes(index);
+
+        if (isCompleted) {
+            button.classList.add("completed");
+        }
+
+        const number = document.createElement("span");
+        number.className = "lesson-number";
+        number.textContent = isCompleted ? "✓" : index + 1;
+
+        const title = document.createElement("span");
+        title.textContent = lesson.title;
+
+        button.appendChild(number);
+        button.appendChild(title);
+
+        button.addEventListener("click", () => {
+            currentLesson = index;
+            displayLesson();
+            closeMobileMenu();
+
+            if (window.innerWidth <= 768) {
+                lessonContent.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+        });
+
+        lessonList.appendChild(button);
+    });
+}
+
+/* ========== DISPLAY LESSON ========== */
+
+function displayLesson() {
+    const lesson = lessons[currentLesson];
+
+    lessonLabel.textContent =
+        `LESSON ${currentLesson + 1} OF ${lessons.length}`;
+
+    lessonTitle.textContent = lesson.title;
+    lessonIntro.textContent = lesson.intro;
+    lessonExample.textContent = lesson.example;
+    lessonPractice.textContent = lesson.practice;
+    lessonTip.textContent = lesson.tip;
+
+    learningPoints.replaceChildren();
+
+    lesson.points.forEach((point, index) => {
+        const item = document.createElement("div");
+        item.className = "learning-point";
+
+        const number = document.createElement("span");
+        number.className = "point-number";
+        number.textContent = String(index + 1).padStart(2, "0");
+
+        const text = document.createElement("span");
+        text.textContent = point;
+
+        item.appendChild(number);
+        item.appendChild(text);
+
+        learningPoints.appendChild(item);
+    });
+
+    prevBtn.disabled = currentLesson === 0;
+    nextBtn.disabled = currentLesson === lessons.length - 1;
+
+    completeBtn.textContent = completedLessons.includes(currentLesson)
+        ? "✓ Completed (Undo)"
+        : "✓ Mark Complete";
+
+    updateProgress();
+    displaySidebar();
+}
+
+/* ========== MOBILE MENU ========== */
+
+function closeMobileMenu() {
+    lessonList.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰ Lessons";
+}
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = lessonList.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.textContent = isOpen ? "✕ Close" : "☰ Lessons";
+});
+
+/* ========== COMPLETE LESSON ========== */
+
+completeBtn.addEventListener("click", () => {
+    const index = completedLessons.indexOf(currentLesson);
+
+    if (index === -1) {
+        completedLessons.push(currentLesson);
+    } else {
+        completedLessons.splice(index, 1);
+    }
+
+    saveProgress();
+    displayLesson();
+});
+
+/* ========== NEXT LESSON ========== */
+
+nextBtn.addEventListener("click", () => {
+    if (currentLesson < lessons.length - 1) {
+        currentLesson++;
+        displayLesson();
+
+        lessonContent.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+});
+
+/* ========== PREVIOUS LESSON ========== */
+
+prevBtn.addEventListener("click", () => {
+    if (currentLesson > 0) {
+        currentLesson--;
+        displayLesson();
+
+        lessonContent.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+});
+
+/* ========== INITIALIZE ========== */
+
+displayLesson();
+</script>
+
+</body>
+</html>

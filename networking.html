@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn professional networking with 15 beginner-friendly lessons, examples and practical exercises.">
+<title>Networking Masterclass | Complete Course</title>
+
+<style>
+:root{
+    --primary:#5b43db;
+    --secondary:#8b5cf6;
+    --dark:#1d2540;
+    --muted:#64748b;
+    --bg:#f5f7ff;
+    --border:#e5e9f5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+    line-height:1.7;
+}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{
+    outline:3px solid #ffbd42;
+    outline-offset:3px;
+}
+header{
+    background:#fff;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+}
+.logo{font-size:22px;font-weight:800;color:var(--primary)}
+header a{
+    text-decoration:none;
+    color:var(--primary);
+    font-weight:bold;
+    font-size:14px;
+}
+.hero{
+    background:linear-gradient(120deg,#163b78,#5b43db 60%,#bd62bd);
+    padding:75px 7%;
+    color:white;
+}
+.hero-inner{max-width:900px}
+.badge{
+    display:inline-block;
+    background:#ffffff25;
+    border:1px solid #ffffff40;
+    border-radius:25px;
+    padding:7px 14px;
+    font-size:12px;
+    font-weight:bold;
+}
+.hero h1{
+    font-size:clamp(30px,5vw,53px);
+    line-height:1.2;
+    margin:18px 0;
+}
+.hero p{max-width:700px;color:#f1ecff;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:11px;margin-top:25px}
+.stats span{
+    padding:11px 15px;
+    border-radius:10px;
+    background:#ffffff20;
+    font-size:13px;
+}
+.container{
+    max-width:1450px;
+    margin:auto;
+    padding:35px 5%;
+    display:grid;
+    grid-template-columns:300px minmax(0,1fr);
+    gap:25px;
+    align-items:start;
+}
+.sidebar,.content{
+    background:white;
+    border-radius:17px;
+    padding:25px;
+    min-width:0;
+    box-shadow:0 8px 30px #00000008;
+}
+.sidebar{position:sticky;top:20px}
+.side-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:16px;
+}
+.side-head h3{font-size:18px}
+.menu-btn{
+    display:none;
+    border:0;
+    background:var(--primary);
+    color:white;
+    border-radius:9px;
+    padding:10px 13px;
+    min-height:44px;
+}
+.progress-bar{
+    background:#e9e7f7;
+    height:10px;
+    border-radius:20px;
+    overflow:hidden;
+}
+.progress-fill{
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    width:0;
+    height:100%;
+    transition:width .3s;
+}
+.progress-text{
+    font-size:13px;
+    color:var(--muted);
+    margin:10px 0 20px;
+}
+.lesson-list{display:flex;flex-direction:column;gap:5px}
+.lesson-btn{
+    width:100%;
+    border:0;
+    background:transparent;
+    color:var(--dark);
+    border-radius:10px;
+    padding:11px 9px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-align:left;
+    font-size:13px;
+    line-height:1.5;
+}
+.lesson-btn:hover,.lesson-btn.active{
+    background:#eeeaff;
+    color:var(--primary);
+}
+.number{
+    width:29px;
+    height:29px;
+    display:grid;
+    place-items:center;
+    background:#eeeaff;
+    color:var(--primary);
+    border-radius:8px;
+    font-weight:bold;
+    flex-shrink:0;
+}
+.lesson-btn.completed .number{
+    background:#d6f7e7;
+    color:#087c4c;
+}
+.content{scroll-margin-top:15px}
+.kicker{
+    color:var(--primary);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+.content h2{
+    font-size:clamp(24px,4vw,35px);
+    line-height:1.3;
+    margin:12px 0 20px;
+}
+.intro{color:var(--muted);margin-bottom:25px}
+.section-title{font-size:21px;margin:20px 0 12px}
+.point{
+    display:flex;
+    gap:12px;
+    padding:13px 0;
+    border-bottom:1px solid var(--border);
+}
+.point b{color:var(--primary)}
+.box{
+    padding:22px;
+    border-radius:13px;
+    margin-top:23px;
+    overflow-wrap:anywhere;
+}
+.box h3{font-size:17px;margin-bottom:8px}
+.example{background:#edf3ff;border-left:5px solid #6379ea}
+.practice{background:#fff7e7;border-left:5px solid #e9a329}
+.tip{background:#eafaf1;border-left:5px solid #19a66a}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.action-btn{
+    padding:12px 17px;
+    border-radius:10px;
+    min-height:48px;
+    font-weight:bold;
+    border:1px solid var(--primary);
+    background:white;
+    color:var(--primary);
+}
+.action-btn.primary{background:var(--primary);color:white}
+.action-btn:disabled{opacity:.4;cursor:not-allowed}
+.status{margin-top:17px;color:#087c4c;font-size:14px}
+footer{
+    text-align:center;
+    padding:30px 15px;
+    color:var(--muted);
+    font-size:13px;
+}
+@media(max-width:850px){
+    .container{
+        grid-template-columns:1fr;
+        padding:18px 4%;
+        gap:18px;
+    }
+    .sidebar{position:static}
+    .menu-btn{display:block}
+    .lesson-list{display:none}
+    .lesson-list.open{display:flex}
+    .content{padding:25px}
+}
+@media(max-width:500px){
+    header{padding:15px 4%}
+    .logo{font-size:18px}
+    header a{font-size:12px}
+    .hero{padding:45px 5%;text-align:center}
+    .hero h1{font-size:29px}
+    .hero p{font-size:14px}
+    .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stats span{font-size:11px;padding:10px}
+    .container{padding:12px}
+    .sidebar,.content{padding:17px;border-radius:13px}
+    .side-head h3{font-size:15px}
+    .content h2{font-size:24px}
+    .intro,.point{font-size:14px}
+    .box{padding:16px;font-size:14px}
+    .actions{flex-direction:column}
+    .action-btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🌐 NetworkPro</div>
+    <a href="#course">Explore Course ↓</a>
+</header>
+
+<section class="hero">
+    <div class="hero-inner">
+        <span class="badge">FREE BEGINNER-FRIENDLY COURSE</span>
+        <h1>Master Professional Networking</h1>
+        <p>
+            Learn how to meet new people, build meaningful connections,
+            communicate professionally, and grow your career or business.
+            Every lesson uses simple English and practical examples.
+        </p>
+        <div class="stats">
+            <span>📚 15 Lessons</span>
+            <span>🌱 Beginner to Advanced</span>
+            <span>🤝 Practical Exercises</span>
+            <span>📊 Progress Tracking</span>
+        </div>
+    </div>
+</section>
+
+<div class="container" id="course">
+    <aside class="sidebar">
+        <div class="side-head">
+            <h3>📚 Course Lessons</h3>
+            <button class="menu-btn" id="menuBtn" type="button"
+                    aria-expanded="false" aria-controls="lessonList">
+                ☰ Lessons
+            </button>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-text" id="progressText"></p>
+        <nav class="lesson-list" id="lessonList"
+             aria-label="Networking lessons"></nav>
+    </aside>
+
+    <main class="content" id="lessonContent">
+        <div class="kicker" id="lessonNumber"></div>
+        <h2 id="lessonTitle"></h2>
+        <p class="intro" id="lessonIntro"></p>
+
+        <h3 class="section-title">📖 What You Will Learn</h3>
+        <div id="lessonPoints"></div>
+
+        <div class="box example">
+            <h3>💡 Real-Life Example</h3>
+            <p id="lessonExample"></p>
+        </div>
+
+        <div class="box practice">
+            <h3>🎯 Practice Exercise</h3>
+            <p id="lessonPractice"></p>
+        </div>
+
+        <div class="box tip">
+            <h3>⭐ Important Tip</h3>
+            <p id="lessonTip"></p>
+        </div>
+
+        <div class="actions">
+            <button class="action-btn" id="prevBtn">← Previous</button>
+            <button class="action-btn primary" id="completeBtn">
+                ✓ Mark Complete
+            </button>
+            <button class="action-btn" id="nextBtn">Next Lesson →</button>
+        </div>
+
+        <p class="status" id="status" aria-live="polite"></p>
+    </main>
+</div>
+
+<footer>NetworkPro Academy • Learn • Connect • Grow</footer>
+
+<script>
+const lessons = [
+{
+ title:"Introduction to Networking",
+ intro:"Professional networking means building and maintaining useful, respectful relationships with people. These relationships may help you learn, share ideas, and discover opportunities.",
+ points:[
+  "Networking is about creating genuine connections, not just collecting contacts.",
+  "Your network may include classmates, teachers, colleagues, mentors, and business owners.",
+  "Good networking involves listening, helping, and staying in touch.",
+  "Networking can happen online or in person.",
+  "Trust develops when you communicate honestly and respectfully."
+ ],
+ example:"A student meets a web developer at a college event. They discuss projects and learning resources. Later, they stay connected and exchange useful ideas.",
+ practice:"Write the names of five people in your existing network and one positive way to stay in touch with each.",
+ tip:"Focus on building relationships before asking for favors."
+},
+{
+ title:"Types of Professional Networking",
+ intro:"Different networking situations offer different ways to connect with people.",
+ points:[
+  "Personal networking includes friends, classmates, and community contacts.",
+  "Career networking includes professionals in your field.",
+  "Business networking connects entrepreneurs, clients, and partners.",
+  "Online networking happens through professional communities and platforms.",
+  "Event networking happens at workshops, conferences, and meetups."
+ ],
+ example:"A student attends a coding workshop, asks a speaker a question, and later connects to discuss learning resources.",
+ practice:"Identify one personal, one career, and one online networking opportunity.",
+ tip:"Choose networking opportunities that match your interests and goals."
+},
+{
+ title:"Building Networking Confidence",
+ intro:"You do not need to be naturally outgoing to network. Simple preparation can help you feel more comfortable.",
+ points:[
+  "Start with short conversations.",
+  "Prepare a friendly introduction.",
+  "Ask questions about shared interests.",
+  "Listen without planning every next sentence.",
+  "Respect the other person's time and boundaries."
+ ],
+ example:"At a workshop, you say: 'Hello, I am learning web development. What interested you in this event?'",
+ practice:"Practice introducing yourself in 30 seconds.",
+ tip:"Networking is a conversation, not a performance."
+},
+{
+ title:"Creating a Personal Introduction",
+ intro:"A personal introduction explains who you are, what interests you, and why you want to connect.",
+ points:[
+  "Begin with your name.",
+  "Mention your current work or studies.",
+  "Share one relevant interest or skill.",
+  "Explain what you hope to learn or discuss.",
+  "Keep your introduction natural and brief."
+ ],
+ example:"'Hi, I am Rahul. I am learning website development and enjoy creating useful web projects. I would love to learn more about your work.'",
+ practice:"Write and practice a 30-second introduction about yourself.",
+ tip:"Adjust your introduction to the person and situation."
+},
+{
+ title:"Starting Conversations",
+ intro:"A friendly conversation often begins with a simple greeting and a relevant question.",
+ points:[
+  "Start with a polite greeting.",
+  "Mention something you have in common.",
+  "Ask open-ended questions.",
+  "Avoid asking for a job or favor immediately.",
+  "Give the other person room to speak."
+ ],
+ example:"'Hello! I enjoyed your presentation about digital marketing. How did you first become interested in that field?'",
+ practice:"Write three conversation starters for a workshop or professional event.",
+ tip:"A thoughtful question can be more useful than a long introduction."
+},
+{
+ title:"Active Listening in Networking",
+ intro:"Listening carefully helps you understand others and build stronger connections.",
+ points:[
+  "Give the speaker your attention.",
+  "Avoid interrupting.",
+  "Ask relevant follow-up questions.",
+  "Remember important details when appropriate.",
+  "Summarize key ideas to confirm understanding."
+ ],
+ example:"Someone describes a project challenge. You ask: 'What was the most difficult part, and how did your team solve it?'",
+ practice:"Have a conversation and ask two follow-up questions based on what you hear.",
+ tip:"Show genuine interest instead of thinking only about what you can gain."
+},
+{
+ title:"Building Trust and Relationships",
+ intro:"Trust grows when people experience honesty, respect, and consistency.",
+ points:[
+  "Be honest about your experience and abilities.",
+  "Keep reasonable commitments.",
+  "Respect privacy and boundaries.",
+  "Offer help when you can.",
+  "Stay in contact without pressuring people."
+ ],
+ example:"You promise to share a useful learning resource after a conversation and send it as agreed.",
+ practice:"Think of one small commitment you can make and keep this week.",
+ tip:"Trust matters more than the number of contacts you have."
+},
+{
+ title:"Online Networking",
+ intro:"Online communities make it possible to connect with people who share your interests.",
+ points:[
+  "Join communities related to your learning or career goals.",
+  "Create a clear and truthful profile.",
+  "Share useful work or ideas.",
+  "Comment respectfully on relevant discussions.",
+  "Avoid sending repeated unwanted messages."
+ ],
+ example:"You share a small website project in a developer community and ask for constructive feedback.",
+ practice:"Write a short professional profile description about your interests and skills.",
+ tip:"Contribute value to a community before expecting opportunities."
+},
+{
+ title:"LinkedIn Networking",
+ intro:"LinkedIn is a professional networking platform where people can present their experience and connect with others.",
+ points:[
+  "Use a clear profile headline.",
+  "Describe your skills and projects honestly.",
+  "Connect with people who share relevant interests.",
+  "Personalize connection messages when appropriate.",
+  "Participate respectfully in professional discussions."
+ ],
+ example:"'Hello, I enjoyed your post about web development. I am learning this field and would be glad to connect.'",
+ practice:"Draft a profile headline and a polite connection message.",
+ tip:"A useful profile explains what you do and what you are interested in learning."
+},
+{
+ title:"Networking at Events",
+ intro:"Workshops and professional events offer opportunities to meet people with shared interests.",
+ points:[
+  "Learn about the event before attending.",
+  "Prepare a short introduction.",
+  "Ask questions related to the event topic.",
+  "Respect when someone needs to end a conversation.",
+  "Follow up with relevant contacts afterward."
+ ],
+ example:"After a seminar, you thank a speaker and ask where beginners can learn more about the topic.",
+ practice:"Prepare two questions you could ask at a professional workshop.",
+ tip:"Aim for a few meaningful conversations rather than meeting everyone."
+},
+{
+ title:"Professional Follow-Up Messages",
+ intro:"A follow-up message helps continue a useful conversation after meeting someone.",
+ points:[
+  "Remind the person where you met.",
+  "Mention something specific you discussed.",
+  "Keep your message short and polite.",
+  "Make any request clear and reasonable.",
+  "Respect the person's decision not to respond."
+ ],
+ example:"'Hello Priya, it was nice meeting you at the design workshop. I appreciated your advice about building a portfolio. Thank you for sharing your experience.'",
+ practice:"Write a short follow-up message after an imaginary networking event.",
+ tip:"Personal and respectful messages are better than generic repeated messages."
+},
+{
+ title:"Career Networking and Mentorship",
+ intro:"Career networking can help you learn about industries, skills, and possible career paths.",
+ points:[
+  "Identify professionals whose experience relates to your goals.",
+  "Ask specific questions about learning and career development.",
+  "Respect mentors' time.",
+  "Apply useful advice thoughtfully.",
+  "Share relevant progress when appropriate."
+ ],
+ example:"A student asks a developer: 'Which beginner projects would help me practice JavaScript?'",
+ practice:"Write three thoughtful questions you could ask someone working in your chosen field.",
+ tip:"Ask for guidance rather than expecting someone to guarantee a job."
+},
+{
+ title:"Business Networking",
+ intro:"Business networking helps entrepreneurs understand customers, exchange ideas, and explore possible collaborations.",
+ points:[
+  "Understand the needs of other businesses.",
+  "Explain your products or services clearly.",
+  "Look for mutually useful opportunities.",
+  "Communicate expectations honestly.",
+  "Maintain professional relationships after a project."
+ ],
+ example:"A website designer meets a local shop owner, learns about the shop's needs, and discusses whether a simple website would be useful.",
+ practice:"Prepare a 45-second explanation of a business idea and the problem it solves.",
+ tip:"Strong business relationships should create value for both sides."
+},
+{
+ title:"Networking Mistakes to Avoid",
+ intro:"Some networking habits can make conversations uncomfortable or damage trust.",
+ points:[
+  "Avoid talking only about yourself.",
+  "Do not exaggerate achievements.",
+  "Avoid requesting favors too early.",
+  "Do not pressure people to share contact information.",
+  "Avoid sending repeated messages without a response.",
+  "Respect different opinions and professional boundaries."
+ ],
+ example:"Instead of repeatedly asking someone for a job referral, you thank them for their advice and continue developing your skills.",
+ practice:"Rewrite an overly demanding networking message into a polite, respectful one.",
+ tip:"Networking should feel like a respectful exchange, not a demand."
+},
+{
+ title:"Final Networking Action Plan",
+ intro:"Now combine your learning into a practical networking plan that fits your interests and goals.",
+ points:[
+  "Write down one networking goal.",
+  "Identify people or communities relevant to that goal.",
+  "Prepare your personal introduction.",
+  "Start one respectful conversation.",
+  "Practice active listening.",
+  "Send a thoughtful follow-up when appropriate.",
+  "Reflect on what you learned.",
+  "Continue building relationships consistently."
+ ],
+ example:"A student interested in graphic design joins a design community, shares a project, asks for feedback, and stays in touch with helpful members.",
+ practice:"Create a simple 7-day networking plan with one small action each day. At the end, write down what you learned.",
+ tip:"Build a network through genuine interest, trust, and consistent communication."
+}
+];
+
+let currentLesson = 0;
+const storageKey = "networkpro-course-progress-v1";
+let completedLessons = [];
+
+try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(saved)) {
+        completedLessons = [...new Set(saved.filter(n =>
+            Number.isInteger(n) && n >= 0 && n < lessons.length
+        ))];
+    }
+} catch(error) {
+    completedLessons = [];
+}
+
+const $ = id => document.getElementById(id);
+const lessonList = $("lessonList");
+const menuBtn = $("menuBtn");
+
+function saveProgress(){
+    try {
+        localStorage.setItem(storageKey,JSON.stringify(completedLessons));
+    } catch(error) {
+        console.warn("Progress could not be saved.",error);
+    }
+}
+
+function closeMenu(){
+    lessonList.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded","false");
+    menuBtn.textContent = "☰ Lessons";
+}
+
+function render(){
+    const lesson = lessons[currentLesson];
+
+    $("lessonNumber").textContent =
+        `LESSON ${currentLesson+1} OF ${lessons.length}`;
+    $("lessonTitle").textContent = lesson.title;
+    $("lessonIntro").textContent = lesson.intro;
+    $("lessonExample").textContent = lesson.example;
+    $("lessonPractice").textContent = lesson.practice;
+    $("lessonTip").textContent = lesson.tip;
+
+    const points = $("lessonPoints");
+    points.replaceChildren();
+
+    lesson.points.forEach((text,index)=>{
+        const row = document.createElement("div");
+        row.className = "point";
+        const num = document.createElement("b");
+        num.textContent = String(index+1).padStart(2,"0");
+        const span = document.createElement("span");
+        span.textContent = text;
+        row.append(num,span);
+        points.appendChild(row);
+    });
+
+    const completed = completedLessons.length;
+    const percentage = Math.round(completed/lessons.length*100);
+
+    $("progressFill").style.width = percentage+"%";
+    $("progressText").textContent =
+        `${completed} of ${lessons.length} lessons completed (${percentage}%)`;
+
+    $("prevBtn").disabled = currentLesson===0;
+    $("nextBtn").disabled = currentLesson===lessons.length-1;
+    $("completeBtn").textContent =
+        completedLessons.includes(currentLesson)
+        ? "✓ Completed (Undo)" : "✓ Mark Complete";
+
+    $("status").textContent = completed===lessons.length
+        ? "🎉 Congratulations! You completed all 15 lessons!"
+        : "Try the practice exercise before marking this lesson complete.";
+
+    lessonList.replaceChildren();
+    lessons.forEach((item,index)=>{
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lesson-btn";
+        if(index===currentLesson){
+            btn.classList.add("active");
+            btn.setAttribute("aria-current","step");
+        }
+        const isDone = completedLessons.includes(index);
+        if(isDone) btn.classList.add("completed");
+
+        const number = document.createElement("span");
+        number.className = "number";
+        number.textContent = isDone ? "✓" : index+1;
+
+        const title = document.createElement("span");
+        title.textContent = item.title;
+        btn.append(number,title);
+
+        btn.addEventListener("click",()=>{
+            currentLesson=index;
+            render();
+            closeMenu();
+            if(window.innerWidth<=850){
+                $("lessonContent").scrollIntoView({
+                    behavior:"smooth",block:"start"
+                });
+            }
+        });
+        lessonList.appendChild(btn);
+    });
+}
+
+menuBtn.addEventListener("click",()=>{
+    const open=lessonList.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded",String(open));
+    menuBtn.textContent=open ? "✕ Close" : "☰ Lessons";
+});
+
+$("completeBtn").addEventListener("click",()=>{
+    const i=completedLessons.indexOf(currentLesson);
+    if(i===-1) completedLessons.push(currentLesson);
+    else completedLessons.splice(i,1);
+    saveProgress();
+    render();
+});
+
+$("prevBtn").addEventListener("click",()=>{
+    if(currentLesson>0){
+        currentLesson--;
+        render();
+        $("lessonContent").scrollIntoView({behavior:"smooth"});
+    }
+});
+
+$("nextBtn").addEventListener("click",()=>{
+    if(currentLesson<lessons.length-1){
+        currentLesson++;
+        render();
+        $("lessonContent").scrollIntoView({behavior:"smooth"});
+    }
+});
+
+render();
+</script>
+</body>
+</html>

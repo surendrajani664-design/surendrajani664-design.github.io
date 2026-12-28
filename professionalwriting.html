@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn professional writing with 15 easy lessons, examples and practice exercises.">
+
+<title>Professional Writing Masterclass | Complete Course</title>
+
+<style>
+:root{
+    --primary:#6246ea;
+    --secondary:#9b5de5;
+    --dark:#20243a;
+    --muted:#64748b;
+    --bg:#f5f7ff;
+    --border:#e5e9f5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+    line-height:1.7;
+}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{
+    outline:3px solid #ffbd42;
+    outline-offset:3px;
+}
+header{
+    background:#fff;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+}
+.logo{font-size:22px;font-weight:800;color:var(--primary)}
+header a{
+    text-decoration:none;
+    color:var(--primary);
+    font-weight:bold;
+    font-size:14px;
+}
+.hero{
+    background:linear-gradient(120deg,#173a75,#6246ea 60%,#c05fba);
+    padding:75px 7%;
+    color:white;
+}
+.hero-inner{max-width:900px}
+.badge{
+    display:inline-block;
+    background:#ffffff25;
+    border:1px solid #ffffff40;
+    border-radius:25px;
+    padding:7px 14px;
+    font-size:12px;
+    font-weight:bold;
+}
+.hero h1{
+    font-size:clamp(30px,5vw,53px);
+    line-height:1.2;
+    margin:18px 0;
+}
+.hero p{max-width:700px;color:#f1ecff;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:11px;margin-top:25px}
+.stats span{
+    padding:11px 15px;
+    border-radius:10px;
+    background:#ffffff20;
+    font-size:13px;
+}
+.container{
+    max-width:1450px;
+    margin:auto;
+    padding:35px 5%;
+    display:grid;
+    grid-template-columns:300px minmax(0,1fr);
+    gap:25px;
+    align-items:start;
+}
+.sidebar,.content{
+    background:white;
+    border-radius:17px;
+    padding:25px;
+    min-width:0;
+    box-shadow:0 8px 30px #00000008;
+}
+.sidebar{position:sticky;top:20px}
+.side-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:16px;
+}
+.side-head h3{font-size:18px}
+.menu-btn{
+    display:none;
+    border:0;
+    background:var(--primary);
+    color:white;
+    border-radius:9px;
+    padding:10px 13px;
+    min-height:44px;
+}
+.progress-bar{
+    background:#e9e7f7;
+    height:10px;
+    border-radius:20px;
+    overflow:hidden;
+}
+.progress-fill{
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    width:0;
+    height:100%;
+    transition:width .3s;
+}
+.progress-text{
+    font-size:13px;
+    color:var(--muted);
+    margin:10px 0 20px;
+}
+.lesson-list{display:flex;flex-direction:column;gap:5px}
+.lesson-btn{
+    width:100%;
+    border:0;
+    background:transparent;
+    color:var(--dark);
+    border-radius:10px;
+    padding:11px 9px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-align:left;
+    font-size:13px;
+    line-height:1.5;
+}
+.lesson-btn:hover,.lesson-btn.active{
+    background:#eeeaff;
+    color:var(--primary);
+}
+.number{
+    width:29px;
+    height:29px;
+    display:grid;
+    place-items:center;
+    background:#eeeaff;
+    color:var(--primary);
+    border-radius:8px;
+    font-weight:bold;
+    flex-shrink:0;
+}
+.lesson-btn.completed .number{
+    background:#d6f7e7;
+    color:#087c4c;
+}
+.content{scroll-margin-top:15px}
+.kicker{
+    color:var(--primary);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+.content h2{
+    font-size:clamp(24px,4vw,35px);
+    line-height:1.3;
+    margin:12px 0 20px;
+}
+.intro{color:var(--muted);margin-bottom:25px}
+.section-title{font-size:21px;margin:20px 0 12px}
+.point{
+    display:flex;
+    gap:12px;
+    padding:13px 0;
+    border-bottom:1px solid var(--border);
+}
+.point b{color:var(--primary)}
+.box{
+    padding:22px;
+    border-radius:13px;
+    margin-top:23px;
+    overflow-wrap:anywhere;
+}
+.box h3{font-size:17px;margin-bottom:8px}
+.example{background:#edf3ff;border-left:5px solid #6379ea}
+.practice{background:#fff7e7;border-left:5px solid #e9a329}
+.tip{background:#eafaf1;border-left:5px solid #19a66a}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.action-btn{
+    padding:12px 17px;
+    border-radius:10px;
+    min-height:48px;
+    font-weight:bold;
+    border:1px solid var(--primary);
+    background:white;
+    color:var(--primary);
+}
+.action-btn.primary{background:var(--primary);color:white}
+.action-btn:disabled{opacity:.4;cursor:not-allowed}
+.status{margin-top:17px;color:#087c4c;font-size:14px}
+footer{
+    text-align:center;
+    padding:30px 15px;
+    color:var(--muted);
+    font-size:13px;
+}
+@media(max-width:850px){
+    .container{
+        grid-template-columns:1fr;
+        padding:18px 4%;
+        gap:18px;
+    }
+    .sidebar{position:static}
+    .menu-btn{display:block}
+    .lesson-list{display:none}
+    .lesson-list.open{display:flex}
+    .content{padding:25px}
+}
+@media(max-width:500px){
+    header{padding:15px 4%}
+    .logo{font-size:18px}
+    header a{font-size:12px}
+    .hero{padding:45px 5%;text-align:center}
+    .hero h1{font-size:29px}
+    .hero p{font-size:14px}
+    .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stats span{font-size:11px;padding:10px}
+    .container{padding:12px}
+    .sidebar,.content{padding:17px;border-radius:13px}
+    .side-head h3{font-size:15px}
+    .content h2{font-size:24px}
+    .intro,.point{font-size:14px}
+    .box{padding:16px;font-size:14px}
+    .actions{flex-direction:column}
+    .action-btn{width:100%}
+}
+</style>
+</head>
+
+<body>
+<header>
+    <div class="logo">✍️ WritePro</div>
+    <a href="#course">Explore Course ↓</a>
+</header>
+
+<section class="hero">
+    <div class="hero-inner">
+        <span class="badge">FREE BEGINNER-FRIENDLY COURSE</span>
+        <h1>Master Professional Writing</h1>
+        <p>
+            Learn how to write clear emails, professional letters,
+            resumes, reports, proposals, and workplace messages.
+            Every lesson uses simple English and practical examples.
+        </p>
+        <div class="stats">
+            <span>📚 15 Lessons</span>
+            <span>🌱 Beginner to Advanced</span>
+            <span>🎯 Practical Exercises</span>
+            <span>📊 Progress Tracking</span>
+        </div>
+    </div>
+</section>
+
+<div class="container" id="course">
+    <aside class="sidebar">
+        <div class="side-head">
+            <h3>📚 Course Lessons</h3>
+            <button class="menu-btn" id="menuBtn" type="button"
+                    aria-expanded="false" aria-controls="lessonList">
+                ☰ Lessons
+            </button>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-text" id="progressText"></p>
+        <nav class="lesson-list" id="lessonList"
+             aria-label="Professional writing lessons"></nav>
+    </aside>
+
+    <main class="content" id="lessonContent">
+        <div class="kicker" id="lessonNumber"></div>
+        <h2 id="lessonTitle"></h2>
+        <p class="intro" id="lessonIntro"></p>
+
+        <h3 class="section-title">📖 What You Will Learn</h3>
+        <div id="lessonPoints"></div>
+
+        <div class="box example">
+            <h3>💡 Real-Life Example</h3>
+            <p id="lessonExample"></p>
+        </div>
+
+        <div class="box practice">
+            <h3>🎯 Practice Exercise</h3>
+            <p id="lessonPractice"></p>
+        </div>
+
+        <div class="box tip">
+            <h3>⭐ Important Tip</h3>
+            <p id="lessonTip"></p>
+        </div>
+
+        <div class="actions">
+            <button class="action-btn" id="prevBtn">← Previous</button>
+            <button class="action-btn primary" id="completeBtn">
+                ✓ Mark Complete
+            </button>
+            <button class="action-btn" id="nextBtn">Next Lesson →</button>
+        </div>
+
+        <p class="status" id="status" aria-live="polite"></p>
+    </main>
+</div>
+
+<footer>WritePro Academy • Learn • Write • Improve</footer>
+
+<script>
+const lessons = [
+{
+ title:"Introduction to Professional Writing",
+ intro:"Professional writing means communicating information clearly, respectfully, and effectively in work, education, and business situations.",
+ points:[
+  "Professional writing has a clear purpose.",
+  "The message should match the reader's needs.",
+  "Use simple, accurate, and respectful language.",
+  "Organize information in a logical order.",
+  "Review your writing before sending or publishing it."
+ ],
+ example:"Instead of writing 'Send the thing quickly,' write 'Could you please send the project report by Friday afternoon?'",
+ practice:"Write a short message asking a teacher or colleague for a document.",
+ tip:"Clear writing is more useful than complicated vocabulary."
+},
+{
+ title:"Basic English Writing Skills",
+ intro:"Strong professional writing begins with clear sentences, correct punctuation, and simple grammar.",
+ points:[
+  "A sentence should express a complete idea.",
+  "Use capital letters at the beginning of sentences.",
+  "Use punctuation to make meaning clear.",
+  "Keep verb tenses consistent.",
+  "Avoid unnecessary words and confusing sentences."
+ ],
+ example:"Unclear: 'Yesterday I go office and complete work.' Clear: 'Yesterday, I went to the office and completed my work.'",
+ practice:"Write five sentences about your daily work or studies. Check grammar and punctuation.",
+ tip:"Write simply first. Improve grammar and style during editing."
+},
+{
+ title:"Writing Clear and Effective Sentences",
+ intro:"Clear sentences help readers understand your message without confusion.",
+ points:[
+  "Put the main idea near the beginning.",
+  "Use familiar words.",
+  "Prefer shorter sentences when possible.",
+  "Avoid repeating the same information.",
+  "Use specific details instead of vague language."
+ ],
+ example:"Wordy: 'At this particular point in time, we are in the process of reviewing the document.' Clear: 'We are reviewing the document now.'",
+ practice:"Rewrite three long sentences into shorter, clearer sentences.",
+ tip:"Remove words that do not add useful meaning."
+},
+{
+ title:"Professional Tone and Language",
+ intro:"Tone is the attitude your writing communicates. Professional tone should be respectful and appropriate for the situation.",
+ points:[
+  "Choose polite words.",
+  "Avoid insults and aggressive language.",
+  "Be direct without sounding rude.",
+  "Adjust formality to your reader.",
+  "Use constructive language when discussing problems."
+ ],
+ example:"Instead of 'You made a mistake again,' write 'I noticed an error in the report. Could we review this section together?'",
+ practice:"Rewrite three rude or overly casual messages in a professional tone.",
+ tip:"Professional writing can be friendly without being informal or unclear."
+},
+{
+ title:"Professional Email Writing",
+ intro:"Professional emails are used to share information, request help, and communicate with colleagues, clients, and teachers.",
+ points:[
+  "Write a clear subject line.",
+  "Start with an appropriate greeting.",
+  "Explain your purpose early.",
+  "Use short paragraphs.",
+  "Include a clear next step or request.",
+  "End with a polite closing."
+ ],
+ example:"Subject: Meeting Request. Hello Priya, Could we meet on Tuesday to discuss the project? Please let me know your availability. Thank you, Rahul.",
+ practice:"Write an email requesting a meeting with your teacher or manager.",
+ tip:"Read your email once before sending to check names, dates, attachments, and tone."
+},
+{
+ title:"Formal Letter Writing",
+ intro:"Formal letters are used for official requests, applications, complaints, and business communication.",
+ points:[
+  "Include relevant contact information when needed.",
+  "Write the date and recipient details.",
+  "Use a suitable greeting.",
+  "State the reason for writing.",
+  "Explain necessary details clearly.",
+  "End with a respectful closing."
+ ],
+ example:"Dear Sir or Madam, I am writing to request information about the training program. Please share the application requirements and deadlines. Yours faithfully, Rahul.",
+ practice:"Write a formal letter requesting information about a course.",
+ tip:"Use a consistent and readable letter format."
+},
+{
+ title:"Resume and CV Writing",
+ intro:"A resume or CV summarizes your education, experience, skills, and achievements for a particular opportunity.",
+ points:[
+  "Include accurate contact details.",
+  "Write a short professional summary when useful.",
+  "List relevant skills.",
+  "Describe education and work experience.",
+  "Include projects and achievements.",
+  "Use clear headings and consistent formatting."
+ ],
+ example:"Project: Personal Portfolio Website. Built a responsive website using HTML, CSS, and JavaScript to showcase learning projects.",
+ practice:"Create a one-page resume draft using your real education, skills, and projects.",
+ tip:"Never invent qualifications or work experience."
+},
+{
+ title:"Cover Letter Writing",
+ intro:"A cover letter explains why you are interested in a role and how your experience matches its requirements.",
+ points:[
+  "Mention the position you are applying for.",
+  "Explain your interest in the role.",
+  "Highlight relevant skills and experience.",
+  "Use one or two specific examples.",
+  "Finish with a polite closing."
+ ],
+ example:"I am applying for the Junior Web Developer position. I have practiced HTML, CSS, and JavaScript through personal projects and am interested in contributing to your team.",
+ practice:"Write a short cover letter for an entry-level job you are interested in.",
+ tip:"Customize your cover letter for each role instead of sending the same generic message."
+},
+{
+ title:"Business Report Writing",
+ intro:"A business report presents information, findings, or recommendations in an organized format.",
+ points:[
+  "Identify the report's purpose.",
+  "Use a clear title.",
+  "Include an introduction.",
+  "Present relevant facts and findings.",
+  "Use headings to organize sections.",
+  "End with conclusions or recommendations."
+ ],
+ example:"A sales report includes a title, reporting period, sales summary, key observations, and suggested next steps.",
+ practice:"Write a one-page report about a school project or small business activity.",
+ tip:"Separate facts from opinions and clearly identify the source of important information."
+},
+{
+ title:"Business Proposal Writing",
+ intro:"A proposal explains a problem, suggests a solution, and describes how the solution could be delivered.",
+ points:[
+  "Describe the problem or need.",
+  "Explain your proposed solution.",
+  "Identify expected benefits.",
+  "Describe important steps.",
+  "Include realistic costs and timelines when known.",
+  "End with a clear next step."
+ ],
+ example:"A website designer proposes a simple online catalog for a local shop, explaining the main features and project requirements.",
+ practice:"Write a short proposal for improving a small business or school activity.",
+ tip:"Avoid promising results you cannot reasonably support."
+},
+{
+ title:"Workplace Messages and Memos",
+ intro:"Workplace messages and memos help teams share updates, instructions, and important information.",
+ points:[
+  "Start with the main purpose.",
+  "Include relevant dates and responsibilities.",
+  "Keep the message concise.",
+  "Use bullet points for multiple tasks.",
+  "Explain what action is needed."
+ ],
+ example:"Team Update: The homepage design is complete. Please review it by Thursday and share any changes needed.",
+ practice:"Write a short project status update for your team.",
+ tip:"Readers should quickly understand what happened and what they need to do next."
+},
+{
+ title:"Meeting Notes and Minutes",
+ intro:"Meeting notes record important discussions, decisions, and action items.",
+ points:[
+  "Record the meeting date and purpose.",
+  "Summarize important discussion points.",
+  "List decisions clearly.",
+  "Identify action items and responsible people.",
+  "Include deadlines when agreed.",
+  "Share notes with the relevant participants."
+ ],
+ example:"Decision: Update the homepage. Action: Rahul will prepare the design draft by Friday.",
+ practice:"Write meeting notes for an imaginary project planning meeting.",
+ tip:"Focus on decisions and next steps rather than recording every spoken word."
+},
+{
+ title:"Editing and Proofreading",
+ intro:"Editing improves the meaning and structure of writing. Proofreading checks errors such as spelling, grammar, and punctuation.",
+ points:[
+  "Read the complete document.",
+  "Check whether the purpose is clear.",
+  "Remove repeated information.",
+  "Improve confusing sentences.",
+  "Check spelling and punctuation.",
+  "Verify names, dates, and important facts."
+ ],
+ example:"Original: 'Please kindly send me the report as soon as possible urgently.' Improved: 'Please send me the report by 3 PM today, if possible.'",
+ practice:"Edit a paragraph you wrote earlier in this course.",
+ tip:"Take a short break before reviewing important writing when possible."
+},
+{
+ title:"Advanced Professional Writing",
+ intro:"Advanced writing involves explaining complex ideas clearly and adapting your style for different audiences.",
+ points:[
+  "Understand the reader's knowledge level.",
+  "Organize complex information into sections.",
+  "Use examples to explain difficult ideas.",
+  "Support important claims with reliable evidence.",
+  "Keep terminology consistent.",
+  "Make recommendations clear and practical."
+ ],
+ example:"Instead of only writing 'Improve customer engagement,' explain the specific action, such as responding to customer questions more clearly.",
+ practice:"Write a short recommendation explaining how to improve communication in a team.",
+ tip:"Good advanced writing makes complex information easier to understand."
+},
+{
+ title:"Final Professional Writing Project",
+ intro:"Combine your learning by creating a small professional writing portfolio.",
+ points:[
+  "Write one professional email.",
+  "Prepare a formal letter.",
+  "Create a resume draft.",
+  "Write a short cover letter.",
+  "Prepare a simple business report.",
+  "Edit and proofread each document.",
+  "Organize your work into a portfolio."
+ ],
+ example:"A student creates a folder containing a resume, cover letter, meeting request email, and short project report.",
+ practice:"Complete four writing samples and review them for clarity, structure, tone, and accuracy.",
+ tip:"Keep practicing with real writing tasks and improve your documents over time."
+}
+];
+
+let currentLesson = 0;
+const storageKey = "writepro-course-progress-v1";
+let completedLessons = [];
+
+try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(saved)) {
+        completedLessons = [...new Set(saved.filter(n =>
+            Number.isInteger(n) && n >= 0 && n < lessons.length
+        ))];
+    }
+} catch(error) {
+    completedLessons = [];
+}
+
+const $ = id => document.getElementById(id);
+const lessonList = $("lessonList");
+const menuBtn = $("menuBtn");
+
+function saveProgress(){
+    try {
+        localStorage.setItem(storageKey,JSON.stringify(completedLessons));
+    } catch(error) {
+        console.warn("Progress could not be saved.",error);
+    }
+}
+
+function closeMenu(){
+    lessonList.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded","false");
+    menuBtn.textContent = "☰ Lessons";
+}
+
+function render(){
+    const lesson = lessons[currentLesson];
+
+    $("lessonNumber").textContent =
+        `LESSON ${currentLesson+1} OF ${lessons.length}`;
+    $("lessonTitle").textContent = lesson.title;
+    $("lessonIntro").textContent = lesson.intro;
+    $("lessonExample").textContent = lesson.example;
+    $("lessonPractice").textContent = lesson.practice;
+    $("lessonTip").textContent = lesson.tip;
+
+    const points = $("lessonPoints");
+    points.replaceChildren();
+
+    lesson.points.forEach((text,index)=>{
+        const row = document.createElement("div");
+        row.className = "point";
+        const num = document.createElement("b");
+        num.textContent = String(index+1).padStart(2,"0");
+        const span = document.createElement("span");
+        span.textContent = text;
+        row.append(num,span);
+        points.appendChild(row);
+    });
+
+    const completed = completedLessons.length;
+    const percentage = Math.round(completed/lessons.length*100);
+
+    $("progressFill").style.width = percentage+"%";
+    $("progressText").textContent =
+        `${completed} of ${lessons.length} lessons completed (${percentage}%)`;
+
+    $("prevBtn").disabled = currentLesson===0;
+    $("nextBtn").disabled = currentLesson===lessons.length-1;
+    $("completeBtn").textContent =
+        completedLessons.includes(currentLesson)
+        ? "✓ Completed (Undo)" : "✓ Mark Complete";
+
+    $("status").textContent = completed===lessons.length
+        ? "🎉 Congratulations! You completed all 15 lessons!"
+        : "Try the practice exercise before marking this lesson complete.";
+
+    lessonList.replaceChildren();
+    lessons.forEach((item,index)=>{
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lesson-btn";
+        if(index===currentLesson){
+            btn.classList.add("active");
+            btn.setAttribute("aria-current","step");
+        }
+        const isDone = completedLessons.includes(index);
+        if(isDone) btn.classList.add("completed");
+
+        const number = document.createElement("span");
+        number.className = "number";
+        number.textContent = isDone ? "✓" : index+1;
+
+        const title = document.createElement("span");
+        title.textContent = item.title;
+        btn.append(number,title);
+
+        btn.addEventListener("click",()=>{
+            currentLesson=index;
+            render();
+            closeMenu();
+            if(window.innerWidth<=850){
+                $("lessonContent").scrollIntoView({
+                    behavior:"smooth",block:"start"
+                });
+            }
+        });
+        lessonList.appendChild(btn);
+    });
+}
+
+menuBtn.addEventListener("click",()=>{
+    const open=lessonList.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded",String(open));
+    menuBtn.textContent=open ? "✕ Close" : "☰ Lessons";
+});
+
+$("completeBtn").addEventListener("click",()=>{
+    const i=completedLessons.indexOf(currentLesson);
+    if(i===-1) completedLessons.push(currentLesson);
+    else completedLessons.splice(i,1);
+    saveProgress();
+    render();
+});
+
+$("prevBtn").addEventListener("click",()=>{
+    if(currentLesson>0){
+        currentLesson--;
+        render();
+        $("lessonContent").scrollIntoView({behavior:"smooth"});
+    }
+});
+
+$("nextBtn").addEventListener("click",()=>{
+    if(currentLesson<lessons.length-1){
+        currentLesson++;
+        render();
+        $("lessonContent").scrollIntoView({behavior:"smooth"});
+    }
+});
+
+render();
+</script>
+</body>
+</html>

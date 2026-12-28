@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn interview skills step by step with easy English lessons, sample answers, and practical exercises.">
+<title>Interview Skills Masterclass | Complete Course</title>
+
+<style>
+:root{
+    --primary:#6246ea;
+    --secondary:#9b5de5;
+    --dark:#20243a;
+    --muted:#64748b;
+    --bg:#f5f7ff;
+    --border:#e5e9f5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+    line-height:1.7;
+}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{
+    outline:3px solid #ffbd42;
+    outline-offset:3px;
+}
+
+/* HEADER */
+header{
+    background:#fff;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+}
+.logo{font-size:22px;font-weight:800;color:var(--primary)}
+header a{
+    text-decoration:none;
+    color:var(--primary);
+    font-weight:bold;
+    font-size:14px;
+}
+
+/* HERO */
+.hero{
+    background:linear-gradient(120deg,#173a75,#6246ea 60%,#c05fba);
+    padding:75px 7%;
+    color:white;
+}
+.hero-inner{max-width:900px}
+.badge{
+    display:inline-block;
+    background:#ffffff25;
+    border:1px solid #ffffff40;
+    border-radius:25px;
+    padding:7px 14px;
+    font-size:12px;
+    font-weight:bold;
+}
+.hero h1{
+    font-size:clamp(30px,5vw,53px);
+    line-height:1.2;
+    margin:18px 0;
+}
+.hero p{max-width:700px;color:#f1ecff;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:11px;margin-top:25px}
+.stats span{
+    padding:11px 15px;
+    border-radius:10px;
+    background:#ffffff20;
+    font-size:13px;
+}
+
+/* LAYOUT */
+.container{
+    max-width:1450px;
+    margin:auto;
+    padding:35px 5%;
+    display:grid;
+    grid-template-columns:300px minmax(0,1fr);
+    gap:25px;
+    align-items:start;
+}
+.sidebar,.content{
+    background:white;
+    border-radius:17px;
+    padding:25px;
+    min-width:0;
+    box-shadow:0 8px 30px #00000008;
+}
+.sidebar{position:sticky;top:20px}
+.side-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:16px;
+}
+.side-head h3{font-size:18px}
+.menu-btn{
+    display:none;
+    border:0;
+    background:var(--primary);
+    color:white;
+    border-radius:9px;
+    padding:10px 13px;
+    min-height:44px;
+}
+.progress-bar{
+    background:#e9e7f7;
+    height:10px;
+    border-radius:20px;
+    overflow:hidden;
+}
+.progress-fill{
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    width:0;
+    height:100%;
+    transition:width .3s;
+}
+.progress-text{
+    font-size:13px;
+    color:var(--muted);
+    margin:10px 0 20px;
+}
+.lesson-list{display:flex;flex-direction:column;gap:5px}
+.lesson-btn{
+    width:100%;
+    border:0;
+    background:transparent;
+    color:var(--dark);
+    border-radius:10px;
+    padding:11px 9px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-align:left;
+    font-size:13px;
+    line-height:1.5;
+}
+.lesson-btn:hover,.lesson-btn.active{
+    background:#eeeaff;
+    color:var(--primary);
+}
+.number{
+    width:29px;
+    height:29px;
+    display:grid;
+    place-items:center;
+    background:#eeeaff;
+    color:var(--primary);
+    border-radius:8px;
+    font-weight:bold;
+    flex-shrink:0;
+}
+.lesson-btn.completed .number{
+    background:#d6f7e7;
+    color:#087c4c;
+}
+
+/* LESSON CONTENT */
+.content{scroll-margin-top:15px}
+.kicker{
+    color:var(--primary);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+.content h2{
+    font-size:clamp(24px,4vw,35px);
+    line-height:1.3;
+    margin:12px 0 20px;
+}
+.intro{color:var(--muted);margin-bottom:25px}
+.section-title{font-size:21px;margin:20px 0 12px}
+.point{
+    display:flex;
+    gap:12px;
+    padding:13px 0;
+    border-bottom:1px solid var(--border);
+}
+.point b{color:var(--primary)}
+.box{
+    padding:22px;
+    border-radius:13px;
+    margin-top:23px;
+    overflow-wrap:anywhere;
+}
+.box h3{font-size:17px;margin-bottom:8px}
+.example{background:#edf3ff;border-left:5px solid #6379ea}
+.practice{background:#fff7e7;border-left:5px solid #e9a329}
+.tip{background:#eafaf1;border-left:5px solid #19a66a}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.action-btn{
+    padding:12px 17px;
+    border-radius:10px;
+    min-height:48px;
+    font-weight:bold;
+    border:1px solid var(--primary);
+    background:white;
+    color:var(--primary);
+}
+.action-btn.primary{background:var(--primary);color:white}
+.action-btn:disabled{opacity:.4;cursor:not-allowed}
+.status{margin-top:17px;color:#087c4c;font-size:14px}
+footer{
+    text-align:center;
+    padding:30px 15px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+    .container{
+        grid-template-columns:1fr;
+        padding:18px 4%;
+        gap:18px;
+    }
+    .sidebar{position:static}
+    .menu-btn{display:block}
+    .lesson-list{display:none}
+    .lesson-list.open{display:flex}
+    .content{padding:25px}
+}
+@media(max-width:500px){
+    header{padding:15px 4%}
+    .logo{font-size:18px}
+    header a{font-size:12px}
+    .hero{padding:45px 5%;text-align:center}
+    .hero h1{font-size:29px}
+    .hero p{font-size:14px}
+    .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stats span{font-size:11px;padding:10px}
+    .container{padding:12px}
+    .sidebar,.content{padding:17px;border-radius:13px}
+    .side-head h3{font-size:15px}
+    .content h2{font-size:24px}
+    .intro,.point{font-size:14px}
+    .box{padding:16px;font-size:14px}
+    .actions{flex-direction:column}
+    .action-btn{width:100%}
+}
+</style>
+</head>
+
+<body>
+<header>
+    <div class="logo">💼 InterviewPro</div>
+    <a href="#course">Explore Course ↓</a>
+</header>
+
+<section class="hero">
+    <div class="hero-inner">
+        <span class="badge">FREE BEGINNER-FRIENDLY COURSE</span>
+        <h1>Master Interview Skills</h1>
+        <p>
+            Learn how to prepare for interviews, answer common questions,
+            communicate confidently, and present your skills professionally.
+            Every lesson uses simple English and practical examples.
+        </p>
+        <div class="stats">
+            <span>📚 15 Lessons</span>
+            <span>🌱 Beginner to Advanced</span>
+            <span>🎯 Practical Exercises</span>
+            <span>📊 Progress Tracking</span>
+        </div>
+    </div>
+</section>
+
+<div class="container" id="course">
+    <aside class="sidebar">
+        <div class="side-head">
+            <h3>📚 Course Lessons</h3>
+            <button class="menu-btn" id="menuBtn" type="button"
+                    aria-expanded="false" aria-controls="lessonList">
+                ☰ Lessons
+            </button>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-text" id="progressText"></p>
+        <nav class="lesson-list" id="lessonList"
+             aria-label="Interview skills lessons"></nav>
+    </aside>
+
+    <main class="content" id="lessonContent">
+        <div class="kicker" id="lessonNumber"></div>
+        <h2 id="lessonTitle"></h2>
+        <p class="intro" id="lessonIntro"></p>
+
+        <h3 class="section-title">📖 What You Will Learn</h3>
+        <div id="lessonPoints"></div>
+
+        <div class="box example">
+            <h3>💡 Real-Life Example / Sample Answer</h3>
+            <p id="lessonExample"></p>
+        </div>
+
+        <div class="box practice">
+            <h3>🎯 Practice Exercise</h3>
+            <p id="lessonPractice"></p>
+        </div>
+
+        <div class="box tip">
+            <h3>⭐ Important Tip</h3>
+            <p id="lessonTip"></p>
+        </div>
+
+        <div class="actions">
+            <button class="action-btn" id="prevBtn">← Previous</button>
+            <button class="action-btn primary" id="completeBtn">
+                ✓ Mark Complete
+            </button>
+            <button class="action-btn" id="nextBtn">Next Lesson →</button>
+        </div>
+
+        <p class="status" id="status" aria-live="polite"></p>
+    </main>
+</div>
+
+<footer>InterviewPro Academy • Learn • Prepare • Succeed</footer>
+
+<script>
+const lessons = [
+{
+ title:"Introduction to Interview Skills",
+ intro:"An interview is a conversation where an employer learns about your skills, experience, and suitability for a role. You also learn whether the role and organization are right for you.",
+ points:[
+  "An interview is a two-way professional conversation.",
+  "Interviewers may ask about your skills, experience, goals, and work habits.",
+  "Preparation helps you explain your abilities clearly.",
+  "Good listening is as important as speaking.",
+  "You should answer honestly and ask relevant questions."
+ ],
+ example:"An interviewer asks, 'Why are you interested in this job?' You explain how your interests and skills relate to the role.",
+ practice:"Write three reasons why you want to improve your interview skills.",
+ tip:"Think of an interview as a professional discussion, not just a test."
+},
+{
+ title:"Types of Job Interviews",
+ intro:"Different employers use different interview formats. Knowing the format helps you prepare.",
+ points:[
+  "HR interviews focus on experience, motivation, and work habits.",
+  "Technical interviews may test job-related knowledge or problem-solving.",
+  "Behavioral interviews ask about past experiences.",
+  "Panel interviews involve more than one interviewer.",
+  "Phone and video interviews happen remotely."
+ ],
+ example:"A software developer may complete an HR discussion, a coding exercise, and a technical interview.",
+ practice:"Choose a job role and list the interview types you might prepare for.",
+ tip:"Ask about the interview format when the information is not provided."
+},
+{
+ title:"Researching the Company and Role",
+ intro:"Before an interview, learn what the organization does and what the job requires.",
+ points:[
+  "Read the job description carefully.",
+  "Identify the main skills and responsibilities.",
+  "Learn about the company's products or services.",
+  "Review information from official company sources.",
+  "Prepare examples showing relevant skills."
+ ],
+ example:"If a job requires customer service, prepare an example of when you helped someone solve a problem.",
+ practice:"Choose a sample job description and highlight five important requirements.",
+ tip:"Connect your answers to the actual job instead of giving only general statements."
+},
+{
+ title:"Creating a Strong Self-Introduction",
+ intro:"A self-introduction gives the interviewer a clear overview of who you are and what you can offer.",
+ points:[
+  "Begin with your name and current role or studies.",
+  "Mention relevant skills.",
+  "Share one useful project or experience.",
+  "Explain your professional interest.",
+  "Keep the introduction focused and natural."
+ ],
+ example:"'My name is Rahul. I am learning web development and have built several practice websites using HTML, CSS, and JavaScript. I enjoy solving problems and improving my technical skills.'",
+ practice:"Write and record a 60-second answer to 'Tell me about yourself.'",
+ tip:"Use your real experience. Do not memorize a false or exaggerated introduction."
+},
+{
+ title:"Building Interview Confidence",
+ intro:"Interview confidence develops through preparation, practice, and learning from experience.",
+ points:[
+  "Prepare examples before the interview.",
+  "Practice answering questions aloud.",
+  "Take comfortable breaths when nervous.",
+  "Pause briefly before difficult answers.",
+  "Focus on communicating clearly rather than sounding perfect."
+ ],
+ example:"A student practices answering common questions with a friend and becomes more comfortable explaining their projects.",
+ practice:"Record three interview answers and identify one strength and one improvement.",
+ tip:"You can communicate effectively even if you feel a little nervous."
+},
+{
+ title:"Professional Body Language",
+ intro:"Body language includes posture, gestures, facial expressions, and other non-verbal signals.",
+ points:[
+  "Sit or stand comfortably.",
+  "Use natural gestures.",
+  "Give the interviewer your attention.",
+  "Avoid distracting movements when possible.",
+  "Remember that eye contact preferences vary across people and cultures."
+ ],
+ example:"During an interview, you listen carefully, maintain a relaxed posture, and respond without constantly checking your phone.",
+ practice:"Record a mock interview and observe your posture and gestures.",
+ tip:"Focus on respectful, comfortable communication rather than forcing specific movements."
+},
+{
+ title:"Common HR Interview Questions",
+ intro:"HR questions help interviewers understand your motivation, strengths, goals, and working style.",
+ points:[
+  "Tell me about yourself: Give a relevant professional introduction.",
+  "Why should we hire you? Explain your relevant skills and potential contribution.",
+  "What are your strengths? Give a real example.",
+  "What is your weakness? Discuss an improvement you are working on.",
+  "Why do you want this job? Connect your interests to the role."
+ ],
+ example:"Question: 'What is your strength?' Answer: 'I enjoy organizing tasks. During a group project, I created a checklist that helped our team track progress.'",
+ practice:"Write honest answers to five common HR interview questions.",
+ tip:"Support your answers with examples rather than only describing yourself with adjectives."
+},
+{
+ title:"Answering Behavioral Questions with STAR",
+ intro:"The STAR method helps organize examples from your past experiences.",
+ points:[
+  "S means Situation: Explain the context.",
+  "T means Task: Describe your responsibility.",
+  "A means Action: Explain what you did.",
+  "R means Result: Share what happened or what you learned.",
+  "Keep the example relevant to the question."
+ ],
+ example:"Question: 'Tell me about teamwork.' Situation: Our class had a group project. Task: We needed to finish a presentation. Action: I organized the tasks and checked progress. Result: We completed the presentation by the deadline.",
+ practice:"Write one STAR answer about teamwork, problem-solving, or handling a challenge.",
+ tip:"If the result was not perfect, explain what you learned honestly."
+},
+{
+ title:"Technical Interview Preparation",
+ intro:"Technical interviews evaluate knowledge and skills related to a particular job.",
+ points:[
+  "Review the technical requirements in the job description.",
+  "Practice explaining basic concepts clearly.",
+  "Work through relevant problems or tasks.",
+  "Explain your reasoning when appropriate.",
+  "Be honest when you do not know an answer."
+ ],
+ example:"For a web development role, an interviewer may ask: 'What is the difference between HTML and CSS?' You explain that HTML structures webpage content while CSS controls its presentation.",
+ practice:"Choose five technical questions related to your preferred job and practice answering them.",
+ tip:"Understanding a concept is more useful than memorizing an answer without knowing its meaning."
+},
+{
+ title:"Online and Video Interview Skills",
+ intro:"Remote interviews require clear communication and basic preparation of your environment and equipment.",
+ points:[
+  "Check your internet connection and device.",
+  "Test your microphone and camera.",
+  "Choose a reasonably quiet location.",
+  "Keep necessary documents accessible.",
+  "Join using the instructions provided by the interviewer."
+ ],
+ example:"Before a video interview, you test your microphone, close unnecessary applications, and keep your resume nearby.",
+ practice:"Conduct a five-minute mock video interview with a friend.",
+ tip:"Prepare a backup contact method in case you experience technical problems."
+},
+{
+ title:"Communication and Listening in Interviews",
+ intro:"Strong interview communication means listening carefully and answering questions in a clear, relevant way.",
+ points:[
+  "Listen to the entire question.",
+  "Ask for clarification when needed.",
+  "Answer the main question first.",
+  "Use simple professional language.",
+  "Avoid unnecessarily long explanations."
+ ],
+ example:"If an interviewer asks about your project, first explain its purpose, then describe your contribution and what you learned.",
+ practice:"Practice answering five questions in one minute each.",
+ tip:"Clear answers are more useful than complicated vocabulary."
+},
+{
+ title:"Discussing Strengths, Weaknesses, and Gaps",
+ intro:"Interviewers may ask about your strengths, areas for improvement, or gaps in education or employment.",
+ points:[
+  "Describe strengths with specific examples.",
+  "Discuss a genuine improvement area.",
+  "Explain what you are doing to improve.",
+  "Describe gaps honestly and briefly.",
+  "Focus on relevant skills and learning."
+ ],
+ example:"'I used to find presentations difficult. I started practicing short talks and asking for feedback, which helped me communicate more clearly.'",
+ practice:"Write one strength, one improvement area, and one example of progress.",
+ tip:"You do not need to share unnecessary private details to explain your experience."
+},
+{
+ title:"Salary Discussion and Professional Questions",
+ intro:"Some interviews include discussions about salary, availability, responsibilities, and employment expectations.",
+ points:[
+  "Understand the responsibilities of the role.",
+  "Research relevant compensation information when available.",
+  "Consider your skills and experience.",
+  "Ask respectful questions about the role.",
+  "Avoid agreeing to conditions you do not understand."
+ ],
+ example:"'Could you share the salary range budgeted for this position and explain the main responsibilities?'",
+ practice:"Prepare three professional questions to ask an interviewer.",
+ tip:"A job interview is also your opportunity to decide whether a position suits your needs."
+},
+{
+ title:"Common Interview Mistakes",
+ intro:"Recognizing common mistakes can help you prepare more effectively.",
+ points:[
+  "Avoid arriving without understanding the role.",
+  "Do not exaggerate qualifications.",
+  "Avoid interrupting the interviewer.",
+  "Do not criticize previous colleagues unnecessarily.",
+  "Avoid giving unrelated answers.",
+  "Do not forget to ask relevant questions."
+ ],
+ example:"Instead of saying 'My previous team was terrible,' explain a challenge professionally and focus on what you learned.",
+ practice:"Review a mock interview and identify three ways to improve.",
+ tip:"Honesty, preparation, and respectful communication are more valuable than pretending to know everything."
+},
+{
+ title:"Final Mock Interview and Action Plan",
+ intro:"Now combine everything you learned in a complete practice interview.",
+ points:[
+  "Review the job description.",
+  "Prepare your self-introduction.",
+  "Practice common HR questions.",
+  "Prepare two STAR examples.",
+  "Review relevant technical concepts.",
+  "Practice listening and asking questions.",
+  "Request feedback after your mock interview.",
+  "Create a plan to improve your weaker areas."
+ ],
+ example:"A student completes a mock interview with a friend, receives feedback about long answers, and practices giving shorter explanations.",
+ practice:"Complete a 15-minute mock interview. Evaluate your preparation, clarity, examples, listening, and confidence. Write three improvement goals.",
+ tip:"Interview skills improve through preparation, feedback, and repeated practice."
+}
+];
+
+/* STATE */
+let currentLesson = 0;
+const storageKey = "interviewpro-course-progress-v1";
+let completedLessons = [];
+
+try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(saved)) {
+        completedLessons = [...new Set(saved.filter(n =>
+            Number.isInteger(n) && n >= 0 && n < lessons.length
+        ))];
+    }
+} catch(error) {
+    completedLessons = [];
+}
+
+const $ = id => document.getElementById(id);
+const lessonList = $("lessonList");
+const menuBtn = $("menuBtn");
+
+function saveProgress(){
+    try {
+        localStorage.setItem(storageKey,JSON.stringify(completedLessons));
+    } catch(error) {
+        console.warn("Progress could not be saved.",error);
+    }
+}
+
+function closeMenu(){
+    lessonList.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded","false");
+    menuBtn.textContent = "☰ Lessons";
+}
+
+function render(){
+    const lesson = lessons[currentLesson];
+
+    $("lessonNumber").textContent =
+        `LESSON ${currentLesson+1} OF ${lessons.length}`;
+    $("lessonTitle").textContent = lesson.title;
+    $("lessonIntro").textContent = lesson.intro;
+    $("lessonExample").textContent = lesson.example;
+    $("lessonPractice").textContent = lesson.practice;
+    $("lessonTip").textContent = lesson.tip;
+
+    const points = $("lessonPoints");
+    points.replaceChildren();
+
+    lesson.points.forEach((text,index)=>{
+        const row = document.createElement("div");
+        row.className = "point";
+        const num = document.createElement("b");
+        num.textContent = String(index+1).padStart(2,"0");
+        const span = document.createElement("span");
+        span.textContent = text;
+        row.append(num,span);
+        points.appendChild(row);
+    });
+
+    const completed = completedLessons.length;
+    const percentage = Math.round(completed/lessons.length*100);
+
+    $("progressFill").style.width = percentage+"%";
+    $("progressText").textContent =
+        `${completed} of ${lessons.length} lessons completed (${percentage}%)`;
+
+    $("prevBtn").disabled = currentLesson===0;
+    $("nextBtn").disabled = currentLesson===lessons.length-1;
+    $("completeBtn").textContent =
+        completedLessons.includes(currentLesson)
+        ? "✓ Completed (Undo)" : "✓ Mark Complete";
+
+    $("status").textContent = completed===lessons.length
+        ? "🎉 Congratulations! You completed all 15 lessons!"
+        : "Try the practice exercise before marking this lesson complete.";
+
+    lessonList.replaceChildren();
+    lessons.forEach((item,index)=>{
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lesson-btn";
+        if(index===currentLesson){
+            btn.classList.add("active");
+            btn.setAttribute("aria-current","step");
+        }
+        const isDone = completedLessons.includes(index);
+        if(isDone) btn.classList.add("completed");
+
+        const number = document.createElement("span");
+        number.className = "number";
+        number.textContent = isDone ? "✓" : index+1;
+
+        const title = document.createElement("span");
+        title.textContent = item.title;
+        btn.append(number,title);
+
+        btn.addEventListener("click",()=>{
+            currentLesson=index;
+            render();
+            closeMenu();
+            if(window.innerWidth<=850){
+                $("lessonContent").scrollIntoView({
+                    behavior:"smooth",block:"start"
+                });
+            }
+        });
+        lessonList.appendChild(btn);
+    });
+}
+
+menuBtn.addEventListener("click",()=>{
+    const open=lessonList.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded",String(open));
+    menuBtn.textContent=open ? "✕ Close" : "☰ Lessons";
+});
+
+$("completeBtn").addEventListener("click",()=>{
+    const i=completedLessons.indexOf(currentLesson);
+    if(i===-1) completedLessons.push(currentLesson);
+    else completedLessons.splice(i,1);
+    saveProgress();
+    render();
+});
+
+$("prevBtn").addEventListener("click",()=>{
+    if(currentLesson>0){
+        currentLesson--;
+        render();
+        $("lessonContent").scrollIntoView({behavior:"smooth"});
+    }
+});
+
+$("nextBtn").addEventListener("click",()=>{
+    if(currentLesson<lessons.length-1){
+        currentLesson++;
+        render();
+        $("lessonContent").scrollIntoView({behavior:"smooth"});
+    }
+});
+
+render();
+</script>
+</body>
+</html>
