@@ -6,104 +6,1120 @@
      crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Services Page</title>
+<title>Our Services | Learning Platform</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
+:root {
+    --primary: #6366f1;
+    --secondary: #8b5cf6;
+    --dark: #0f172a;
+    --text: #475569;
+    --light: #f8fafc;
+    --border: #e2e8f0;
 }
 
-body{
-    background:#f4f4f4;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-header{
-    background:#333;
-    color:white;
-    text-align:center;
-    padding:30px;
+html {
+    scroll-behavior: smooth;
 }
 
-.services{
-    display:flex;
-    justify-content:center;
-    gap:20px;
-    padding:50px 20px;
-    flex-wrap:wrap;
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    line-height: 1.6;
 }
 
-.card{
-    background:white;
-    width:300px;
-    padding:20px;
-    border-radius:10px;
-    text-align:center;
-    box-shadow:0 2px 8px rgba(0,0,0,0.2);
+/* NAVBAR */
+
+.navbar {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 15px rgba(0,0,0,.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-.card h3{
-    color:#333;
-    margin-bottom:10px;
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary);
 }
 
-.card p{
-    color:#666;
-    margin-bottom:15px;
+.nav-links {
+    display: flex;
+    gap: 25px;
 }
 
-.btn{
-    display:inline-block;
-    padding:10px 20px;
-    background:#4CAF50;
-    color:white;
-    text-decoration:none;
-    border-radius:5px;
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
 }
 
-footer{
-    background:#333;
-    color:white;
-    text-align:center;
-    padding:15px;
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(135deg,#0f172a,#312e81,#4f46e5);
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: rgba(255,255,255,.06);
+    border-radius: 50%;
+    top: -150px;
+    right: -100px;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 30px;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.hero h1 {
+    font-size: clamp(35px,5vw,60px);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #a5b4fc;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    color: #cbd5e1;
+    font-size: 17px;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 30px;
+    background: white;
+    color: #4338ca;
+    padding: 14px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.hero-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+
+/* SECTION */
+
+.section {
+    padding: 85px 7%;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.section-label {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-header h2 {
+    font-size: clamp(28px,4vw,42px);
+    margin: 12px 0;
+}
+
+.section-header p {
+    color: var(--text);
+}
+
+/* SEARCH */
+
+.search-container {
+    max-width: 650px;
+    margin: 0 auto 30px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 17px 22px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+    background: white;
+    box-shadow: 0 5px 25px rgba(0,0,0,.03);
+}
+
+.search-container input:focus {
+    border-color: var(--primary);
+}
+
+/* FILTER */
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 45px;
+}
+
+.filter-btn {
+    border: 1px solid var(--border);
+    background: white;
+    padding: 11px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* SERVICES */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: white;
+    padding: 35px 30px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    transition: .3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px rgba(99,102,241,.12);
+    border-color: #c7d2fe;
+}
+
+.service-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 30px;
+    background: #eef2ff;
+    margin-bottom: 25px;
+}
+
+.service-card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.service-card ul {
+    list-style: none;
+    margin-bottom: 25px;
+}
+
+.service-card ul li {
+    font-size: 14px;
+    color: #475569;
+    padding: 5px 0;
+}
+
+.service-card ul li::before {
+    content: "✓";
+    color: #10b981;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.service-link {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.service-link:hover {
+    text-decoration: underline;
+}
+
+/* WHY CHOOSE US */
+
+.why-section {
+    background: #eef2ff;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 25px;
+}
+
+.feature {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.feature-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.feature h3 {
+    margin-bottom: 10px;
+}
+
+.feature p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* LEARNING PROCESS */
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 25px;
+}
+
+.process-card {
+    text-align: center;
+    padding: 25px;
+}
+
+.step-number {
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg,#6366f1,#8b5cf6);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    font-weight: bold;
+    margin: 0 auto 20px;
+}
+
+.process-card h3 {
+    margin-bottom: 10px;
+}
+
+.process-card p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* CTA */
+
+.cta {
+    background: linear-gradient(135deg,#4338ca,#7c3aed);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.cta h2 {
+    font-size: clamp(28px,4vw,42px);
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #e0e7ff;
+    max-width: 600px;
+    margin: auto;
+}
+
+.cta a {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 35px;
+    background: white;
+    color: #4338ca;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0f172a;
+    color: white;
+    padding: 50px 7% 25px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.footer-brand {
+    max-width: 350px;
+}
+
+.footer-brand h3 {
+    color: #a5b4fc;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.footer-brand p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.copyright {
+    border-top: 1px solid #334155;
+    padding-top: 25px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* ANIMATION */
+
+.service-card {
+    animation: fadeUp .6s ease both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .services-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .features-grid,
+    .process-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:650px) {
+    .navbar {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 70px 20px;
+    }
+
+    .section {
+        padding: 60px 5%;
+    }
+
+    .services-grid,
+    .features-grid,
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        padding: 28px 24px;
+    }
+
+    .filters {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 9px 15px;
+        font-size: 12px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <h1>Our Services</h1>
-    <p>We provide high-quality solutions for your business</p>
-</header>
+<!-- NAVIGATION -->
 
-<section class="services">
+<nav class="navbar">
+    <div class="logo">LearnHub.</div>
 
-    <div class="card">
-        <h3>Web Development</h3>
-        <p>Modern and responsive websites using latest technologies.</p>
-        <a href="#" class="btn">Learn More</a>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-badge">
+        🚀 Learn • Build • Grow • Succeed
     </div>
 
-    <div class="card">
-        <h3>Graphic Design</h3>
-        <p>Creative logos, banners, posters, and branding solutions.</p>
-        <a href="#" class="btn">Learn More</a>
+    <h1>Explore Our <span>Learning Services</span></h1>
+
+    <p>
+        Unlock your potential with practical skills,
+        beginner-friendly learning resources,
+        and career-focused education designed
+        to help you succeed in the digital world.
+    </p>
+
+    <a href="#services" class="hero-btn">
+        Explore Services →
+    </a>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="section" id="services">
+
+    <div class="section-header">
+        <span class="section-label">What We Offer</span>
+
+        <h2>Skills That Build Your Future</h2>
+
+        <p>
+            Explore learning opportunities across technology,
+            creativity, business, and professional development.
+            Choose a skill and start your learning journey.
+        </p>
     </div>
 
-    <div class="card">
-        <h3>Digital Marketing</h3>
-        <p>Grow your business with SEO and social media marketing.</p>
-        <a href="#" class="btn">Learn More</a>
+    <div class="search-container">
+        <input
+            type="search"
+            id="serviceSearch"
+            placeholder="🔍 Search services or skills..."
+            aria-label="Search learning services"
+        >
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">All Services</button>
+        <button class="filter-btn" data-filter="technology">Technology</button>
+        <button class="filter-btn" data-filter="creative">Creative</button>
+        <button class="filter-btn" data-filter="business">Business</button>
+        <button class="filter-btn" data-filter="career">Career Skills</button>
+    </div>
+
+    <div class="services-grid" id="servicesGrid">
+
+        <!-- 1 -->
+
+        <div class="service-card" data-category="technology">
+            <div class="service-icon">💻</div>
+            <h3>Web Development</h3>
+            <p>
+                Learn how to create modern, responsive,
+                and interactive websites from scratch.
+            </p>
+
+            <ul>
+                <li>HTML & CSS</li>
+                <li>JavaScript</li>
+                <li>React & Node.js</li>
+                <li>Responsive Website Design</li>
+            </ul>
+
+            <a href="courses.html" class="service-link">
+                Explore Courses →
+            </a>
+        </div>
+
+        <!-- 2 -->
+
+        <div class="service-card" data-category="technology">
+            <div class="service-icon">🐍</div>
+            <h3>Programming & Coding</h3>
+            <p>
+                Build programming knowledge through
+                simple explanations and practical examples.
+            </p>
+
+            <ul>
+                <li>Python Programming</li>
+                <li>JavaScript Programming</li>
+                <li>MySQL & Databases</li>
+                <li>Problem Solving</li>
+            </ul>
+
+            <a href="courses.html" class="service-link">
+                Start Learning →
+            </a>
+        </div>
+
+        <!-- 3 -->
+
+        <div class="service-card" data-category="creative">
+            <div class="service-icon">🎨</div>
+            <h3>Graphic Design</h3>
+            <p>
+                Develop creative design skills
+                and learn how to create professional
+                digital visuals.
+            </p>
+
+            <ul>
+                <li>Design Fundamentals</li>
+                <li>Color & Typography</li>
+                <li>Social Media Graphics</li>
+                <li>Brand Identity Design</li>
+            </ul>
+
+            <a href="courses.html" class="service-link">
+                Explore Design →
+            </a>
+        </div>
+
+        <!-- 4 -->
+
+        <div class="service-card" data-category="creative">
+            <div class="service-icon">🎬</div>
+            <h3>Video Editing</h3>
+            <p>
+                Learn to edit engaging videos
+                for YouTube, social media,
+                and creative projects.
+            </p>
+
+            <ul>
+                <li>Editing Fundamentals</li>
+                <li>Transitions & Effects</li>
+                <li>Audio Editing</li>
+                <li>Video Storytelling</li>
+            </ul>
+
+            <a href="courses.html" class="service-link">
+                Learn Editing →
+            </a>
+        </div>
+
+        <!-- 5 -->
+
+        <div class="service-card" data-category="business">
+            <div class="service-icon">📈</div>
+            <h3>Digital Marketing</h3>
+            <p>
+                Understand online marketing
+                and learn how businesses
+                reach their audiences.
+            </p>
+
+            <ul>
+                <li>Social Media Marketing</li>
+                <li>Content Marketing</li>
+                <li>Online Branding</li>
+                <li>Marketing Strategies</li>
+            </ul>
+
+            <a href="courses.html" class="service-link">
+                Explore Marketing →
+            </a>
+        </div>
+
+        <!-- 6 -->
+
+        <div class="service-card" data-category="business">
+            <div class="service-icon">🔎</div>
+            <h3>SEO & Website Growth</h3>
+            <p>
+                Learn search engine optimization
+                and discover ways to improve
+                website visibility.
+            </p>
+
+            <ul>
+                <li>SEO Fundamentals</li>
+                <li>Keyword Research</li>
+                <li>On-Page SEO</li>
+                <li>Content Optimization</li>
+            </ul>
+
+            <a href="courses.html" class="service-link">
+                Learn SEO →
+            </a>
+        </div>
+
+        <!-- 7 -->
+
+        <div class="service-card" data-category="technology">
+            <div class="service-icon">🤖</div>
+            <h3>AI Tools & Technology</h3>
+            <p>
+                Explore artificial intelligence
+                tools and discover how they
+                can support learning and productivity.
+            </p>
+
+            <ul>
+                <li>AI Fundamentals</li>
+                <li>Prompt Writing</li>
+                <li>AI Productivity Tools</li>
+                <li>Responsible AI Usage</li>
+            </ul>
+
+            <a href="courses.html" class="service-link">
+                Explore AI →
+            </a>
+        </div>
+
+        <!-- 8 -->
+
+        <div class="service-card" data-category="creative">
+            <div class="service-icon">📹</div>
+            <h3>Content Creation</h3>
+            <p>
+                Learn how to plan, create,
+                and publish engaging content
+                for digital platforms.
+            </p>
+
+            <ul>
+                <li>YouTube Content Creation</li>
+                <li>Content Planning</li>
+                <li>Storytelling</li>
+                <li>Audience Engagement</li>
+            </ul>
+
+            <a href="courses.html" class="service-link">
+                Start Creating →
+            </a>
+        </div>
+
+        <!-- 9 -->
+
+        <div class="service-card" data-category="business">
+            <div class="service-icon">🚀</div>
+            <h3>Entrepreneurship</h3>
+            <p>
+                Develop essential business skills
+                and understand how to turn
+                ideas into practical projects.
+            </p>
+
+            <ul>
+                <li>Business Planning</li>
+                <li>Entrepreneurial Mindset</li>
+                <li>Marketing & Sales</li>
+                <li>Business Growth Basics</li>
+            </ul>
+
+            <a href="courses.html" class="service-link">
+                Learn Business →
+            </a>
+        </div>
+
+        <!-- 10 -->
+
+        <div class="service-card" data-category="career">
+            <div class="service-icon">💼</div>
+            <h3>Freelancing Skills</h3>
+            <p>
+                Understand freelancing,
+                client communication,
+                and independent professional work.
+            </p>
+
+            <ul>
+                <li>Freelancing Fundamentals</li>
+                <li>Portfolio Development</li>
+                <li>Client Handling</li>
+                <li>Project Management</li>
+            </ul>
+
+            <a href="courses.html" class="service-link">
+                Explore Freelancing →
+            </a>
+        </div>
+
+        <!-- 11 -->
+
+        <div class="service-card" data-category="career">
+            <div class="service-icon">🎤</div>
+            <h3>Communication Skills</h3>
+            <p>
+                Improve confidence,
+                professional communication,
+                and public speaking abilities.
+            </p>
+
+            <ul>
+                <li>Public Speaking</li>
+                <li>Effective Communication</li>
+                <li>Professional Writing</li>
+                <li>Networking Skills</li>
+            </ul>
+
+            <a href="courses.html" class="service-link">
+                Improve Your Skills →
+            </a>
+        </div>
+
+        <!-- 12 -->
+
+        <div class="service-card" data-category="career">
+            <div class="service-icon">🎯</div>
+            <h3>Career Development</h3>
+            <p>
+                Build professional skills
+                to prepare for interviews,
+                workplace challenges,
+                and career opportunities.
+            </p>
+
+            <ul>
+                <li>Interview Preparation</li>
+                <li>Resume Building</li>
+                <li>Professional Skills</li>
+                <li>Career Planning</li>
+            </ul>
+
+            <a href="courses.html" class="service-link">
+                Build Your Career →
+            </a>
+        </div>
+
+    </div>
+
+    <p id="noResults" style="display:none;text-align:center;padding:30px;color:#64748b;">
+        No services found. Try another search.
+    </p>
+
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section class="section why-section">
+
+    <div class="section-header">
+        <span class="section-label">Why Learn With Us</span>
+        <h2>Learning Made Simple</h2>
+        <p>
+            Our learning approach focuses on clarity,
+            practical knowledge, and skill development.
+        </p>
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature">
+            <div class="feature-icon">📚</div>
+            <h3>Easy Lessons</h3>
+            <p>
+                Beginner-friendly explanations
+                that make complex topics easier
+                to understand.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🛠️</div>
+            <h3>Practical Learning</h3>
+            <p>
+                Learn concepts through examples,
+                exercises, and real-world projects.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📱</div>
+            <h3>Learn Anywhere</h3>
+            <p>
+                Explore learning resources
+                using your mobile,
+                tablet, or computer.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🌱</div>
+            <h3>Skill Development</h3>
+            <p>
+                Focus on building useful
+                knowledge for personal
+                and professional growth.
+            </p>
+        </div>
+
     </div>
 
 </section>
 
+<!-- PROCESS -->
+
+<section class="section">
+
+    <div class="section-header">
+        <span class="section-label">Your Learning Journey</span>
+        <h2>How to Get Started</h2>
+        <p>
+            Follow four simple steps to begin
+            developing your skills.
+        </p>
+    </div>
+
+    <div class="process-grid">
+
+        <div class="process-card">
+            <div class="step-number">01</div>
+            <h3>Explore Skills</h3>
+            <p>
+                Browse our learning categories
+                and discover interesting topics.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="step-number">02</div>
+            <h3>Choose a Course</h3>
+            <p>
+                Select a course that matches
+                your goals and interests.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="step-number">03</div>
+            <h3>Learn & Practice</h3>
+            <p>
+                Study the lessons and apply
+                your knowledge through practice.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="step-number">04</div>
+            <h3>Build Your Skills</h3>
+            <p>
+                Continue learning and use
+                your skills in practical projects.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+
+    <h2>Ready to Start Learning?</h2>
+
+    <p>
+        Your next skill could open new opportunities.
+        Explore our courses and take the first step
+        toward your learning goals.
+    </p>
+
+    <a href="courses.html">
+        Explore All Courses →
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
 <footer>
-    <p>© 2026 Your Company. All Rights Reserved.</p>
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <h3>LearnHub.</h3>
+            <p>
+                Empowering learners through
+                accessible education,
+                practical skills,
+                and continuous growth.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="footer-links">
+            <h4>Learning Areas</h4>
+            <a href="#services">Technology</a>
+            <a href="#services">Creative Skills</a>
+            <a href="#services">Business</a>
+            <a href="#services">Career Development</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © <span id="year"></span> LearnHub. All Rights Reserved.
+    </div>
+
 </footer>
+
+<script>
+
+// CURRENT YEAR
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+// SEARCH AND FILTER
+
+const searchInput = document.getElementById("serviceSearch");
+const cards = document.querySelectorAll(".service-card");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const noResults = document.getElementById("noResults");
+
+let activeCategory = "all";
+
+function filterServices() {
+
+    const searchText =
+        searchInput.value.toLowerCase().trim();
+
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+
+        const cardText = card.textContent.toLowerCase();
+        const category = card.dataset.category;
+
+        const matchesSearch =
+            cardText.includes(searchText);
+
+        const matchesCategory =
+            activeCategory === "all" ||
+            category === activeCategory;
+
+        if (matchesSearch && matchesCategory) {
+            card.style.display = "block";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+    noResults.style.display =
+        visibleCount === 0 ? "block" : "none";
+}
+
+// SEARCH EVENT
+
+searchInput.addEventListener("input", filterServices);
+
+// FILTER BUTTON EVENTS
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+        activeCategory = this.dataset.filter;
+
+        filterServices();
+
+    });
+
+});
+
+</script>
 
 </body>
 </html>
