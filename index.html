@@ -17,23 +17,23 @@
 ========================================= */
 
 :root {
-    --primary: #4f46e5;
-    --primary-dark: #3730a3;
-    --secondary: #06b6d4;
-    --accent: #8b5cf6;
+    --primary: #8b5cf6;
+    --primary-dark: #6d28d9;
+    --secondary: #22d3ee;
+    --accent: #f472b6;
 
-    --bg: #f8faff;
-    --surface: #ffffff;
-    --surface-alt: #eef2ff;
+    --bg: #070914;
+    --surface: #111827;
+    --surface-alt: #0d1324;
 
-    --text: #172033;
-    --muted: #64748b;
-    --border: #e2e8f0;
+    --text: #f8fafc;
+    --muted: #9ca3af;
+    --border: #263248;
 
-    --dark: #0b1224;
-    --radius: 20px;
+    --dark: #070914;
+    --radius: 22px;
 
-    --shadow: 0 15px 45px rgba(15, 23, 42, 0.07);
+    --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
 }
 
 * {
@@ -55,14 +55,14 @@ body {
     overflow-x: hidden;
 }
 
-body.dark-mode {
-    --bg: #0b1224;
-    --surface: #151f35;
-    --surface-alt: #1d2942;
-    --text: #f1f5f9;
-    --muted: #a6b4c8;
-    --border: #334155;
-    --shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+body.light-mode {
+    --bg: #f8faff;
+    --surface: #ffffff;
+    --surface-alt: #eef2ff;
+    --text: #172033;
+    --muted: #64748b;
+    --border: #dbe4f0;
+    --shadow: 0 15px 45px rgba(15, 23, 42, 0.07);
 }
 
 a {
@@ -125,9 +125,9 @@ a:focus-visible {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: rgba(11, 18, 36, 0.95);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: rgba(7, 9, 20, 0.88);
+    backdrop-filter: blur(22px);
+    border-bottom: 1px solid rgba(139,92,246,0.22);
 }
 
 .nav-container {
@@ -163,6 +163,7 @@ a:focus-visible {
     color: #cbd5e1;
     font-size: 14px;
     font-weight: 600;
+    white-space: nowrap;
     transition: 0.3s;
 }
 
@@ -237,16 +238,16 @@ a:focus-visible {
     position: relative;
     overflow: hidden;
     background:
-        radial-gradient(circle at 85% 20%, rgba(79,70,229,0.35), transparent 35%),
-        radial-gradient(circle at 10% 90%, rgba(6,182,212,0.15), transparent 35%),
-        #0b1224;
+        radial-gradient(circle at 82% 18%, rgba(139,92,246,0.28), transparent 32%),
+        radial-gradient(circle at 12% 82%, rgba(34,211,238,0.12), transparent 30%),
+        linear-gradient(135deg, #070914 0%, #0d1324 55%, #111827 100%);
     color: white;
-    padding: 105px 0 120px;
+    padding: 115px 0 130px;
 }
 
 .hero-grid {
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: 1.25fr 0.75fr;
     align-items: center;
     gap: 65px;
 }
@@ -259,9 +260,9 @@ a:focus-visible {
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.12);
-    color: #a5f3fc;
+    background: rgba(139,92,246,0.12);
+    border: 1px solid rgba(139,92,246,0.35);
+    color: #c4b5fd;
     padding: 9px 17px;
     border-radius: 30px;
     font-size: 12px;
@@ -270,14 +271,14 @@ a:focus-visible {
 }
 
 .hero h1 {
-    font-size: clamp(39px, 5vw, 68px);
+    font-size: clamp(42px, 5.3vw, 72px);
     line-height: 1.13;
     letter-spacing: -2px;
     margin-bottom: 25px;
 }
 
 .gradient-text {
-    background: linear-gradient(90deg, #67e8f9, #a5b4fc);
+    background: linear-gradient(90deg, #22d3ee, #c4b5fd, #f472b6);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -315,17 +316,20 @@ a:focus-visible {
 
 .hero-visual {
     position: relative;
+    min-width: 0;
     animation: float 6s ease-in-out infinite;
 }
 
 .chat-btn {
   display: inline-block;
-  padding: 12px 22px;
+  padding: 8px 14px;
   background: linear-gradient(135deg, #6c63ff, #2196f3);
   color: white;
-  border-radius: 30px;
+  border-radius: 999px;
   text-decoration: none;
+  font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
   transition: 0.3s;
 }
 
@@ -334,24 +338,27 @@ a:focus-visible {
   box-shadow: 0 8px 25px rgba(108,99,255,0.35);
 }
 
+
 .dashboard {
+    width: min(100%, 380px);
+    margin-left: auto;
     background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.16);
+    border: 1px solid rgba(139,92,246,0.28);
     backdrop-filter: blur(20px);
-    border-radius: 25px;
-    padding: 25px;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.32);
 }
 
 .dashboard-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 25px;
+    margin-bottom: 14px;
 }
 
 .dashboard-top h3 {
-    font-size: 17px;
+    font-size: 14px;
 }
 
 .dashboard-dots {
@@ -379,10 +386,10 @@ a:focus-visible {
 }
 
 .dashboard-main {
-    background: linear-gradient(135deg, #4f46e5, #0891b2);
+    background: linear-gradient(135deg, #312e81, #4f46e5 48%, #0891b2);
     border-radius: 18px;
-    padding: 25px;
-    margin-bottom: 20px;
+    padding: 14px 16px;
+    margin-bottom: 11px;
 }
 
 .dashboard-main small {
@@ -390,8 +397,13 @@ a:focus-visible {
 }
 
 .dashboard-main h2 {
-    font-size: 30px;
-    margin: 10px 0;
+    font-size: 22px;
+    margin: 6px 0;
+}
+
+.dashboard-main p {
+    margin: 0;
+    font-size: 12px;
 }
 
 .progress-bar {
@@ -399,7 +411,7 @@ a:focus-visible {
     background: rgba(255,255,255,0.25);
     border-radius: 20px;
     overflow: hidden;
-    margin-top: 20px;
+    margin-top: 12px;
 }
 
 .progress-fill {
@@ -412,27 +424,32 @@ a:focus-visible {
 .dashboard-cards {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
+    gap: 8px;
 }
 
 .mini-card {
-    padding: 20px;
-    background: rgba(255,255,255,0.07);
+    min-width: 0;
+    padding: 11px 12px;
+    background: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,255,255,0.08);
     border-radius: 15px;
 }
 
 .mini-card .icon {
-    font-size: 25px;
-    margin-bottom: 10px;
+    font-size: 18px;
+    margin-bottom: 5px;
 }
 
 .mini-card h4 {
-    font-size: 14px;
+    font-size: 12px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
 }
 
 .mini-card p {
-    font-size: 12px;
-    margin: 5px 0 0;
+    font-size: 10px;
+    line-height: 1.35;
+    margin: 3px 0 0;
 }
 
 /* =========================================
@@ -565,7 +582,7 @@ a:focus-visible {
 }
 
 .service-card {
-    background: var(--surface);
+    background: linear-gradient(145deg, rgba(17,24,39,.98), rgba(13,19,36,.92));
     border: 1px solid var(--border);
     border-radius: 20px;
     padding: 30px 23px;
@@ -607,7 +624,7 @@ a:focus-visible {
 }
 
 .language-card {
-    background: var(--surface);
+    background: linear-gradient(145deg, rgba(17,24,39,.98), rgba(13,19,36,.92));
     border: 1px solid var(--border);
     padding: 30px 20px;
     border-radius: 18px;
@@ -791,7 +808,11 @@ a:focus-visible {
 @media (max-width: 1050px) {
 
     .nav-links {
-        gap: 17px;
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
     }
 
     .hero-grid {
@@ -872,6 +893,11 @@ a:focus-visible {
         margin: auto;
     }
 
+    .dashboard {
+        width: 100%;
+        margin: 0 auto;
+    }
+
     .section {
         padding: 70px 0;
     }
@@ -916,15 +942,20 @@ a:focus-visible {
     }
 
     .dashboard {
-        padding: 15px;
+        padding: 12px;
+        border-radius: 18px;
     }
 
     .dashboard-main {
-        padding: 20px;
+        padding: 13px 14px;
+    }
+
+    .dashboard-main h2 {
+        font-size: 21px;
     }
 
     .mini-card {
-        padding: 15px;
+        padding: 10px;
     }
 
     .footer-grid {
@@ -1385,10 +1416,19 @@ function closeCourseSearch() {
     }
 }
 
-openSearchBtn.addEventListener("click", openCourseSearch);
-closeSearchBtn.addEventListener("click", closeCourseSearch);
+document.addEventListener("DOMContentLoaded", () => {
+    const openSearchButton = document.getElementById("openCourseSearch");
 
-searchInput.addEventListener("input", renderCourseResults);
+    if (openSearchButton) {
+        openSearchButton.addEventListener("click", openCourseSearch);
+    }
+    if (closeSearchBtn) {
+        closeSearchBtn.addEventListener("click", closeCourseSearch);
+    }
+    if (searchInput) {
+        searchInput.addEventListener("input", renderCourseResults);
+    }
+});
 
 /* Close when clicking outside the search box */
 searchModal.addEventListener("click", event => {
@@ -1439,8 +1479,8 @@ document.addEventListener("keydown", event => {
             My<span>Website.</span>
         </a>
         <a href="connect.html" class="chat-btn">
-  💬 Live Chat
-</a>
+            💬 Live Chat
+        </a>
 
         <ul class="nav-links" id="navLinks">
             <li><a href="home.html" class="active" aria-current="page">Home</a></li>
@@ -1511,10 +1551,6 @@ document.addEventListener("keydown", event => {
                 creativity, and explore new opportunities
                 through modern learning experiences.
             </p>
-            <P>Rajendra is currently explaining all the details of the website you can contact her to know more....</P>
-            <p>We will add our partners name soon,and we are excited to launch our new initiatives.</p>
-            <p>BUSSINESS SKILLS UPDATED YOU CAN EXPLOR</p>
-
             <div class="hero-buttons">
 
                 <a href="service.html" class="btn btn-primary">
@@ -1601,141 +1637,6 @@ document.addEventListener("keydown", event => {
                 </div>
 
             </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- =====================================
-     FEATURES
-===================================== -->
-
-<section class="section" id="features">
-
-    <div class="container">
-
-        <div class="section-heading reveal">
-
-            <span class="section-label">WHY CHOOSE US</span>
-
-            <h2>Designed for a Better Experience</h2>
-
-            <p>
-                A modern digital platform focused on
-                accessibility, creativity and learning.
-            </p>
-
-        </div>
-
-        <div class="features-grid">
-
-            <article class="feature-card reveal">
-
-                <div class="feature-icon">⚡</div>
-
-                <h3>Fast Performance</h3>
-
-                <p>
-                    Enjoy a clean, optimized interface
-                    designed for smooth browsing.
-                </p>
-
-            </article>
-
-            <article class="feature-card reveal">
-
-                <div class="feature-icon">📱</div>
-
-                <h3>Fully Responsive</h3>
-
-                <p>
-                    Explore our website comfortably
-                    on mobile, tablet and desktop.
-                </p>
-
-            </article>
-
-            <article class="feature-card reveal">
-
-                <div class="feature-icon">🌍</div>
-
-                <h3>Supported Languages</h3>
-
-                <p>
-                    Discover our language options
-                    and explore multilingual accessibility.
-                </p>
-
-                <a href="language.html">
-                    Explore Languages →
-                </a>
-
-            </article>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- =====================================
-     ABOUT SECTION
-===================================== -->
-
-<section class="section about-section" id="about">
-
-    <div class="container about-grid">
-
-        <div class="about-art reveal">
-
-            <div class="about-art-inner">
-
-                <div class="large-icon">🌐</div>
-
-                <h3>Learn. Create. Grow.</h3>
-
-                <p>
-                    Building opportunities through
-                    knowledge and creativity.
-                </p>
-
-            </div>
-
-        </div>
-
-        <div class="about-content reveal">
-
-            <span class="section-label">ABOUT OUR PLATFORM</span>
-
-            <h2>
-                Helping You Build
-                a Brighter Future
-            </h2>
-
-            <p>
-                My Website is designed to help people
-                explore digital technology, discover
-                valuable skills and develop creativity.
-            </p>
-
-            <p>
-                We believe that access to knowledge
-                and practical learning resources can
-                create meaningful opportunities.
-            </p>
-
-            <ul class="about-list">
-                <li>✓ Practical Digital Learning</li>
-                <li>✓ Creative Skill Development</li>
-                <li>✓ Beginner-Friendly Experience</li>
-                <li>✓ Accessible Website Design</li>
-            </ul>
-
-            <a href="aboutus.html" class="btn btn-primary">
-                Learn About Us →
-            </a>
 
         </div>
 
@@ -1873,43 +1774,6 @@ document.addEventListener("keydown", event => {
 
 </section>
 
-<!-- =====================================
-     MISSION
-===================================== -->
-
-<section class="mission" id="mission">
-
-    <div class="mission-content reveal">
-
-        <span class="hero-badge">
-            OUR PURPOSE
-        </span>
-
-        <h2>
-            Our Mission Is to
-            Empower Every Learner
-        </h2>
-
-        <p>
-            Our mission is to help people discover valuable
-            skills, explore their creativity and unlock
-            opportunities for personal and professional growth.
-        </p>
-
-        <p>
-            We believe everyone deserves access to knowledge,
-            learning resources and tools that can help
-            build a successful future.
-        </p>
-
-        <a href="ourmission.html" class="btn btn-primary">
-            Discover Our Mission →
-        </a>
-
-    </div>
-
-</section>
-
 </main>
 
 <!-- =====================================
@@ -1959,7 +1823,6 @@ document.addEventListener("keydown", event => {
                 <ul class="footer-links">
                     <li><a href="language.html">Languages</a></li>
                     <li><a href="ourmission.html">Our Mission</a></li>
-                    <li><a href="#features">Why Choose Us</a></li>
                     <li><a href="#services">Digital Skills</a></li>
                 </ul>
 
@@ -2053,18 +1916,18 @@ window.addEventListener("resize", () => {
 /* DARK / LIGHT MODE */
 
 function updateThemeButton() {
-    const isDark = document.body.classList.contains("dark-mode");
+    const isLight = document.body.classList.contains("light-mode");
 
-    themeBtn.textContent = isDark ? "☀" : "☾";
+    themeBtn.textContent = isLight ? "☾" : "☀";
     themeBtn.setAttribute(
         "aria-label",
-        isDark ? "Enable light mode" : "Enable dark mode"
+        isLight ? "Enable dark mode" : "Enable light mode"
     );
-    themeBtn.setAttribute("aria-pressed", String(isDark));
+    themeBtn.setAttribute("aria-pressed", String(isLight));
 }
 
 themeBtn.addEventListener("click", () => {
-    document.body.classList.toggle("dark-mode");
+    document.body.classList.toggle("light-mode");
     updateThemeButton();
 });
 
