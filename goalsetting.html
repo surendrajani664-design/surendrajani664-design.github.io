@@ -677,13 +677,21 @@ const resources=[
 let language="en";
 let completed=new Set();
 
-function setGoogleLanguage(code){
+try{
+ const savedLanguage=localStorage.getItem("goalSettingLanguage");
+ if(["en","hi","or"].includes(savedLanguage))language=savedLanguage;
+}catch(e){}
+
+function setGoogleLanguage(code, attempts=20){
  document.cookie="googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
  document.cookie="googtrans=/en/"+code+"; path=/;";
  const combo=document.querySelector(".goog-te-combo");
  if(combo){
   combo.value=code;
   combo.dispatchEvent(new Event("change"));
+  document.documentElement.lang=code;
+ }else if(attempts>0){
+  setTimeout(()=>setGoogleLanguage(code,attempts-1),250);
  }
 }
 
@@ -941,18 +949,21 @@ $("start").addEventListener("click",()=>{
 $("enBtn").addEventListener("click",()=>{
  language="en";
  render();
+ try{localStorage.setItem("goalSettingLanguage","en");}catch(e){}
  setGoogleLanguage("en");
 });
 
 $("hiBtn").addEventListener("click",()=>{
  language="hi";
  render();
+ try{localStorage.setItem("goalSettingLanguage","hi");}catch(e){}
  setGoogleLanguage("hi");
 });
 
 $("orBtn").addEventListener("click",()=>{
  language="or";
  render();
+ try{localStorage.setItem("goalSettingLanguage","or");}catch(e){}
  applyOdia();
 });
 
@@ -989,6 +1000,8 @@ if(innerWidth<=760){
 }
 
 render();
+if(language==="or")applyOdia();
+else if(language==="hi")setGoogleLanguage("hi");
 </script>
 </body>
 </html>

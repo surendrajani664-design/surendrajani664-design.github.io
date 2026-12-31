@@ -844,6 +844,31 @@ exercise: "किसी वास्तविक फैसले का एक �
 
 let currentLanguage = "en";
 
+function applyGoogleLanguage(language, attempts = 20) {
+  document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+  document.cookie = "googtrans=/en/" + language + "; path=/;";
+
+  const combo = document.querySelector(".goog-te-combo");
+  if (!combo) {
+    if (attempts > 0) {
+      setTimeout(() => applyGoogleLanguage(language, attempts - 1), 250);
+    }
+    return;
+  }
+
+  combo.value = language;
+  combo.dispatchEvent(new Event("change"));
+  document.documentElement.lang = language;
+}
+
+let savedLanguage = "en";
+try {
+  savedLanguage = localStorage.getItem("criticalThinkingLanguage") || "en";
+} catch (error) {}
+if (["en", "hi", "or"].includes(savedLanguage)) {
+  currentLanguage = savedLanguage === "or" ? "en" : savedLanguage;
+}
+
 const translations = {
 en: {
 sidebar: "COURSE CONTENT",
@@ -1126,19 +1151,22 @@ function changeLanguage(language) {
 document.getElementById("englishBtn")
   .addEventListener("click", () => {
     changeLanguage("en");
-    setGoogleLanguage("en");
+    try { localStorage.setItem("criticalThinkingLanguage", "en"); } catch (error) {}
+    applyGoogleLanguage("en");
   });
 
 document.getElementById("hindiBtn")
   .addEventListener("click", () => {
     changeLanguage("hi");
-    setGoogleLanguage("hi");
+    try { localStorage.setItem("criticalThinkingLanguage", "hi"); } catch (error) {}
+    applyGoogleLanguage("hi");
   });
 
 document.getElementById("odiaBtn")
   .addEventListener("click", () => {
     changeLanguage("or");
-    setGoogleLanguage("or");
+    try { localStorage.setItem("criticalThinkingLanguage", "or"); } catch (error) {}
+    applyGoogleLanguage("or");
   });
 
 /* SIDEBAR */
@@ -1192,7 +1220,8 @@ if (window.innerWidth <= 768) {
   sidebar.classList.add("closed");
 }
 
-changeLanguage("en");
+changeLanguage(savedLanguage === "or" ? "or" : currentLanguage);
+if (savedLanguage === "or") applyGoogleLanguage("or");
 
 </script>
 
