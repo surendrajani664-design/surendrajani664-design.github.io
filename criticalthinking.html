@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Critical Thinking | Complete Course</title>
+
+<style>
+:root {
+  --primary: #6250df;
+  --secondary: #9380f1;
+  --dark: #19233b;
+  --muted: #667085;
+  --background: #f5f7fc;
+  --border: #e4e7f0;
+  --success: #16865e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--background);
+  color: var(--dark);
+  line-height: 1.8;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: 2px;
+}
+
+/* HEADER */
+
+.header {
+  height: 70px;
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.menu-btn {
+  border: none;
+  background: #eeebff;
+  color: var(--primary);
+  padding: 8px 13px;
+  border-radius: 9px;
+  font-size: 20px;
+}
+
+.search {
+  margin-left: auto;
+  width: 260px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.language-buttons {
+  display: flex;
+  gap: 5px;
+}
+
+.language-buttons button {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #eeebff;
+  color: var(--primary);
+}
+
+.language-buttons button.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* LAYOUT */
+
+.layout {
+  display: flex;
+}
+
+.sidebar {
+  width: 275px;
+  flex-shrink: 0;
+  background: white;
+  border-right: 1px solid var(--border);
+  height: calc(100vh - 70px);
+  position: sticky;
+  top: 70px;
+  overflow-y: auto;
+  padding: 20px 12px;
+  transition: 0.25s;
+}
+
+.sidebar.closed {
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.sidebar h3 {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 0 12px;
+}
+
+.nav-item {
+  width: 100%;
+  display: block;
+  border: none;
+  background: transparent;
+  padding: 12px;
+  text-align: left;
+  border-radius: 9px;
+  color: #475467;
+}
+
+.nav-item:hover {
+  background: #eeebff;
+  color: var(--primary);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px;
+}
+
+/* HERO */
+
+.hero {
+  background: linear-gradient(125deg, #4939bf, #9380f1);
+  color: white;
+  border-radius: 24px;
+  padding: 48px 40px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1.2;
+}
+
+.hero p {
+  max-width: 650px;
+}
+
+.badge {
+  display: inline-block;
+  background: #ffffff25;
+  padding: 6px 14px;
+  border-radius: 30px;
+}
+
+.hero-btn {
+  background: white;
+  color: var(--primary);
+  border: none;
+  padding: 13px 22px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+/* STATS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.stat {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 22px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 25px;
+  color: var(--primary);
+}
+
+.progress {
+  height: 12px;
+  background: #e4e7f2;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: #20aa7b;
+  transition: 0.3s;
+}
+
+/* LESSONS */
+
+.lesson {
+  background: white;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  margin: 24px 0;
+  scroll-margin-top: 90px;
+}
+
+.lesson h2 {
+  color: var(--primary);
+  font-size: 25px;
+}
+
+.example {
+  background: #ecf8f1;
+  border-left: 4px solid #20a879;
+  padding: 17px;
+  border-radius: 9px;
+  margin: 18px 0;
+}
+
+.exercise {
+  background: #fff8e8;
+  border-left: 4px solid #e5a500;
+  padding: 17px;
+  border-radius: 9px;
+  margin: 18px 0;
+}
+
+.complete-btn {
+  border: none;
+  background: var(--primary);
+  color: white;
+  padding: 11px 18px;
+  border-radius: 9px;
+}
+
+.complete-btn.done {
+  background: var(--success);
+}
+
+/* PDF DOWNLOAD */
+
+.pdf-section {
+  background: #f0edff;
+  padding: 30px;
+  border-radius: 17px;
+  text-align: center;
+  margin: 25px 0;
+}
+
+.pdf-section h2 {
+  color: var(--primary);
+}
+
+.pdf-btn {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  text-decoration: none;
+  padding: 14px 24px;
+  border-radius: 10px;
+  font-weight: bold;
+  min-height: 48px;
+}
+
+.pdf-btn:hover {
+  background: #4939bf;
+}
+
+/* RESOURCES */
+
+.resources {
+  background: white;
+  border-radius: 17px;
+  padding: 28px;
+  margin: 25px 0;
+}
+
+.resources a {
+  display: block;
+  padding: 12px;
+  color: var(--primary);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.resources a:hover {
+  text-decoration: underline;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* MOBILE */
+
+@media(max-width: 768px) {
+
+  .header {
+    padding: 0 8px;
+    gap: 7px;
+  }
+
+  .logo {
+    font-size: 14px;
+  }
+
+  .search {
+    width: 90px;
+    font-size: 12px;
+  }
+
+  .language-buttons button {
+    padding: 7px;
+    font-size: 12px;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    bottom: 0;
+    height: auto;
+    z-index: 90;
+    box-shadow: 4px 0 20px #0002;
+  }
+
+  .sidebar.closed {
+    width: 275px;
+    padding: 20px 12px;
+    transform: translateX(-100%);
+  }
+
+  .main {
+    padding: 15px;
+  }
+
+  .hero {
+    padding: 30px 22px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .lesson {
+    padding: 20px;
+  }
+
+  .pdf-section {
+    padding: 22px 15px;
+  }
+
+  .pdf-btn {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    margin: auto;
+    padding: 14px 10px;
+  }
+}
+
+@media(max-width: 360px) {
+  .logo {
+    font-size: 12px;
+  }
+
+  .search {
+    width: 65px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+  <button class="menu-btn" id="menuBtn"
+    aria-label="Toggle sidebar">☰</button>
+
+  <div class="logo">🧠 Skill Academy</div>
+
+  <input
+    type="search"
+    class="search"
+    id="searchInput"
+    placeholder="Search..."
+    aria-label="Search lessons"
+  >
+
+  <div class="language-buttons">
+    <button id="englishBtn" class="active">EN</button>
+    <button id="hindiBtn">हिंदी</button>
+  </div>
+
+</header>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+  <h3 id="sidebarTitle">COURSE CONTENT</h3>
+  <nav id="courseNav"></nav>
+</aside>
+
+<main class="main">
+
+<section class="hero">
+
+  <span class="badge" id="courseBadge">
+    Beginner to Advanced • Free Course
+  </span>
+
+  <h1 id="heroTitle">
+    Master Critical Thinking
+  </h1>
+
+  <p id="heroDescription">
+    Learn how to think logically, question information,
+    evaluate evidence and make better decisions.
+  </p>
+
+  <button class="hero-btn" id="startBtn">
+    Start Learning →
+  </button>
+
+</section>
+
+<div class="stats">
+
+  <div class="stat">
+    <strong>15</strong>
+    <span id="modulesLabel">Modules</span>
+  </div>
+
+  <div class="stat">
+    <strong>2</strong>
+    <span id="languagesLabel">Languages</span>
+  </div>
+
+  <div class="stat">
+    <strong id="progressText">0%</strong>
+    <span id="completedLabel">Completed</span>
+  </div>
+
+</div>
+
+<div class="progress">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<section class="pdf-section">
+
+  <h2 id="pdfTitle">
+    📚 Download Course Notes
+  </h2>
+
+  <p id="pdfDescription">
+    Download all 15 modules in English and Hindi.
+  </p>
+
+  <a
+    href="critical-thinking-notes.pdf"
+    download="critical-thinking-notes.pdf"
+    class="pdf-btn"
+    id="pdfButton"
+  >
+    📥 Download PDF Notes
+  </a>
+
+</section>
+
+<div id="lessonsContainer"></div>
+
+<section class="resources">
+
+  <h2 id="resourcesTitle">
+    🔗 Real Learning Resources
+  </h2>
+
+  <p id="resourcesDescription">
+    Explore trusted educational resources and real datasets.
+  </p>
+
+  <a
+    href="https://www.open.edu/openlearn/mod/oucontent/view.php?id=135715&section=2.1"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    📘 Open University: Critical Thinking
+  </a>
+
+  <a
+    href="https://www.open.edu/openlearn/education-development/extending-and-developing-your-thinking-skills/content-section-8"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    📖 OpenLearn: Thinking Skills
+  </a>
+
+  <a
+    href="https://ourworldindata.org/explorers"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    📊 Our World in Data
+  </a>
+
+  <a
+    href="https://www.data.gov.in/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    🇮🇳 Open Government Data India
+  </a>
+
+</section>
+
+</main>
+</div>
+
+<script>
+
+/* COURSE CONTENT */
+
+const modules = [
+
+{
+en: {
+title: "Introduction to Critical Thinking",
+text: "Critical thinking means carefully examining information before accepting it as true. It helps you make decisions based on evidence instead of guesses.",
+example: "Someone says that learning programming is impossible. Instead of believing this immediately, you investigate learning methods and beginner experiences.",
+exercise: "Write three situations where critical thinking could help you."
+},
+hi: {
+title: "क्रिटिकल थिंकिंग का परिचय",
+text: "क्रिटिकल थिंकिंग का मतलब है किसी जानकारी को सच मानने से पहले उसे ध्यान से समझना और जाँचना।",
+example: "कोई कहता है कि प्रोग्रामिंग सीखना असंभव है। आप तुरंत मानने के बजाय जानकारी और उदाहरण खोजते हैं।",
+exercise: "तीन परिस्थितियाँ लिखें जहाँ क्रिटिकल थिंकिंग मदद कर सकती है।"
+}
+},
+
+{
+en: {
+title: "Curiosity and Asking Questions",
+text: "Curiosity means wanting to understand something better. Good questions help you discover missing information.",
+example: "Instead of asking only why a website is slow, ask when it becomes slow and which pages are affected.",
+exercise: "Write five useful questions about a problem."
+},
+hi: {
+title: "जिज्ञासा और सवाल पूछना",
+text: "जिज्ञासा का मतलब है किसी चीज को बेहतर समझने की इच्छा रखना। अच्छे सवाल नई जानकारी खोजने में मदद करते हैं।",
+example: "वेबसाइट धीमी क्यों है, यह पूछने के साथ यह भी पूछें कि कब धीमी होती है और कौन-से पेज प्रभावित हैं।",
+exercise: "किसी समस्या के बारे में पाँच सवाल लिखें।"
+}
+},
+
+{
+en: {
+title: "Facts, Opinions and Claims",
+text: "A fact is something that can be checked with evidence. An opinion expresses someone's judgment or preference. A claim may need supporting evidence.",
+example: "Fact: The course contains 15 modules. Opinion: This is the best course.",
+exercise: "Write three facts and three opinions."
+},
+hi: {
+title: "तथ्य, राय और दावे",
+text: "तथ्य वह बात है जिसे प्रमाण से जाँचा जा सकता है। राय किसी व्यक्ति की सोच या पसंद होती है।",
+example: "तथ्य: कोर्स में 15 मॉड्यूल हैं। राय: यह सबसे अच्छा कोर्स है।",
+exercise: "तीन तथ्य और तीन राय लिखें।"
+}
+},
+
+{
+en: {
+title: "Evidence and Reliable Sources",
+text: "Evidence is information that supports a claim. Check the author, date, methods and original source before trusting information.",
+example: "Before sharing a statistic, find the original report and check when the data was collected.",
+exercise: "Find two sources on one topic and compare them."
+},
+hi: {
+title: "प्रमाण और भरोसेमंद स्रोत",
+text: "प्रमाण वह जानकारी है जो किसी दावे का समर्थन करती है। लेखक, तारीख और मूल स्रोत की जाँच करें।",
+example: "कोई आँकड़ा शेयर करने से पहले उसकी मूल रिपोर्ट और डेटा की तारीख देखें।",
+exercise: "एक विषय पर दो स्रोत खोजकर तुलना करें।"
+}
+},
+
+{
+en: {
+title: "Observation and Inference",
+text: "Observation is what you directly notice. Inference is a possible explanation based on observations.",
+example: "Observation: A website takes longer to load on one phone. Inference: The phone or network might be contributing.",
+exercise: "Write one observation and two possible explanations."
+},
+hi: {
+title: "अवलोकन और निष्कर्ष",
+text: "अवलोकन वह है जो आप सीधे देखते हैं। निष्कर्ष वह संभावित व्याख्या है जो अवलोकन से निकलती है।",
+example: "अवलोकन: एक फोन पर वेबसाइट देर से खुलती है। अनुमान: फोन या नेटवर्क कारण हो सकता है।",
+exercise: "एक अवलोकन और दो संभावित कारण लिखें।"
+}
+},
+
+{
+en: {
+title: "Understanding Assumptions",
+text: "An assumption is something you believe without checking enough evidence. Recognizing assumptions helps prevent mistakes.",
+example: "You assume students prefer video lessons, but you have not asked them.",
+exercise: "Identify three assumptions you sometimes make."
+},
+hi: {
+title: "धारणाओं को समझना",
+text: "धारणा वह बात है जिसे हम पर्याप्त जाँच के बिना सच मान लेते हैं।",
+example: "आप मान लेते हैं कि छात्रों को वीडियो पसंद हैं, लेकिन आपने उनसे पूछा नहीं।",
+exercise: "अपनी तीन धारणाएँ लिखें।"
+}
+},
+
+{
+en: {
+title: "Logical Reasoning",
+text: "Logical reasoning means connecting information and conclusions carefully. Deductive reasoning applies rules; inductive reasoning identifies patterns.",
+example: "If every registered participant receives an email and Ravi is registered, the rule suggests Ravi receives an email.",
+exercise: "Write one deductive and one inductive reasoning example."
+},
+hi: {
+title: "तार्किक सोच",
+text: "तार्किक सोच का मतलब है जानकारी और निष्कर्ष के बीच सही संबंध समझना।",
+example: "अगर सभी पंजीकृत लोगों को ईमेल मिलता है और रवि पंजीकृत है, तो नियम के अनुसार रवि को ईमेल मिलेगा।",
+exercise: "दो प्रकार के तर्क के एक-एक उदाहरण लिखें।"
+}
+},
+
+{
+en: {
+title: "Arguments and Conclusions",
+text: "An argument gives reasons to support a conclusion. A strong argument uses relevant and sufficient evidence.",
+example: "Claim: Improve mobile navigation. Reason: Users in testing struggled to find lessons on small screens.",
+exercise: "Find an argument and identify its supporting reasons."
+},
+hi: {
+title: "तर्क और निष्कर्ष",
+text: "तर्क में किसी निष्कर्ष को सही साबित करने के लिए कारण दिए जाते हैं। अच्छे तर्क में संबंधित प्रमाण होते हैं।",
+example: "दावा: मोबाइल मेन्यू सुधारना चाहिए। कारण: टेस्ट में यूज़र को पाठ खोजने में परेशानी हुई।",
+exercise: "एक तर्क खोजें और उसके कारण पहचानें।"
+}
+},
+
+{
+en: {
+title: "Logical Fallacies",
+text: "Logical fallacies are mistakes in reasoning. Examples include personal attacks, false choices and conclusions based on too few examples.",
+example: "One student dislikes a lesson. That does not prove every student dislikes it.",
+exercise: "Find one weak argument and explain its mistake."
+},
+hi: {
+title: "तर्क की गलतियाँ",
+text: "तर्क की गलतियाँ वे तरीके हैं जिनसे गलत निष्कर्ष निकल सकते हैं।",
+example: "एक छात्र को पाठ पसंद नहीं आया। इससे साबित नहीं होता कि सभी छात्रों को पाठ पसंद नहीं है।",
+exercise: "एक कमजोर तर्क खोजकर उसकी गलती समझाएँ।"
+}
+},
+
+{
+en: {
+title: "Cognitive Biases",
+text: "Cognitive biases are thinking patterns that can affect judgment. Confirmation bias makes us favor evidence supporting existing beliefs.",
+example: "You believe one programming language is always best and ignore evidence favoring alternatives.",
+exercise: "Look for evidence that challenges one of your beliefs."
+},
+hi: {
+title: "मानसिक पक्षपात",
+text: "मानसिक पक्षपात हमारी सोच और फैसलों को प्रभावित कर सकता है।",
+example: "आप मानते हैं कि एक प्रोग्रामिंग भाषा हमेशा सबसे अच्छी है और दूसरे विकल्पों का प्रमाण नहीं देखते।",
+exercise: "अपनी किसी एक धारणा के खिलाफ प्रमाण खोजें।"
+}
+},
+
+{
+en: {
+title: "Understanding Data and Statistics",
+text: "Data helps investigate questions, but numbers need context. Check the source, sample size, units, dates and missing information.",
+example: "Before comparing two percentages, check whether they measure the same thing.",
+exercise: "Open Our World in Data and examine one chart's source notes."
+},
+hi: {
+title: "डेटा और आँकड़ों को समझना",
+text: "डेटा सवालों की जाँच में मदद करता है, लेकिन संख्याओं का संदर्भ समझना जरूरी है।",
+example: "दो प्रतिशत की तुलना करने से पहले देखें कि वे एक ही चीज मापते हैं या नहीं।",
+exercise: "Our World in Data पर एक चार्ट और उसके स्रोत नोट देखें।"
+}
+},
+
+{
+en: {
+title: "Cause vs. Correlation",
+text: "Correlation means two things change together. It does not automatically mean one causes the other.",
+example: "Website traffic and sales increase together. This alone does not prove traffic was the only reason for increased sales.",
+exercise: "Find one example where correlation does not prove causation."
+},
+hi: {
+title: "कारण और संबंध का अंतर",
+text: "दो चीजों का साथ बदलना यह साबित नहीं करता कि एक दूसरी का कारण है।",
+example: "वेबसाइट ट्रैफिक और बिक्री दोनों बढ़े। इससे अकेले साबित नहीं होता कि बिक्री केवल ट्रैफिक से बढ़ी।",
+exercise: "ऐसा उदाहरण खोजें जहाँ संबंध से कारण साबित नहीं होता।"
+}
+},
+
+{
+en: {
+title: "Decision Making",
+text: "Good decisions involve understanding the problem, comparing options, considering risks and reviewing the outcome.",
+example: "Before buying a laptop, compare your budget, required software, performance and warranty.",
+exercise: "Compare two possible solutions to a problem."
+},
+hi: {
+title: "निर्णय लेना",
+text: "अच्छे फैसले के लिए समस्या समझें, विकल्पों की तुलना करें, जोखिम देखें और परिणाम जाँचें।",
+example: "लैपटॉप खरीदने से पहले बजट, सॉफ्टवेयर जरूरत, प्रदर्शन और वारंटी देखें।",
+exercise: "किसी समस्या के दो समाधानों की तुलना करें।"
+}
+},
+
+{
+en: {
+title: "Media and Online Information",
+text: "Online information may be incomplete or misleading. Check original sources, dates, context and supporting evidence.",
+example: "A viral post makes a surprising claim. Before sharing, look for the original source and reliable confirmation.",
+exercise: "Verify one ordinary online claim using trustworthy sources."
+},
+hi: {
+title: "मीडिया और ऑनलाइन जानकारी",
+text: "ऑनलाइन जानकारी अधूरी या भ्रामक हो सकती है। मूल स्रोत, तारीख और प्रमाण जाँचें।",
+example: "वायरल पोस्ट में चौंकाने वाला दावा है। शेयर करने से पहले मूल स्रोत और पुष्टि खोजें।",
+exercise: "किसी सामान्य ऑनलाइन दावे की भरोसेमंद स्रोत से जाँच करें।"
+}
+},
+
+{
+en: {
+title: "Critical Thinking in Everyday Life",
+text: "Critical thinking is a continuous habit of questioning, investigating, comparing alternatives and reflecting on decisions.",
+example: "Before choosing an online course, compare its syllabus, examples, accessibility and your learning goals.",
+exercise: "Write a one-page analysis of a real decision."
+},
+hi: {
+title: "रोजमर्रा की जिंदगी में क्रिटिकल थिंकिंग",
+text: "क्रिटिकल थिंकिंग सवाल पूछने, जाँच करने, विकल्पों की तुलना करने और फैसलों की समीक्षा करने की आदत है।",
+example: "ऑनलाइन कोर्स चुनने से पहले उसका सिलेबस, उदाहरण और अपनी जरूरतों की तुलना करें।",
+exercise: "किसी वास्तविक फैसले का एक पेज विश्लेषण लिखें।"
+}
+}
+
+];
+
+/* LANGUAGE */
+
+let currentLanguage = "en";
+
+const translations = {
+en: {
+sidebar: "COURSE CONTENT",
+badge: "Beginner to Advanced • Free Course",
+hero: "Master Critical Thinking",
+description: "Learn how to think logically, question information, evaluate evidence and make better decisions.",
+start: "Start Learning →",
+modules: "Modules",
+languages: "Languages",
+completed: "Completed",
+pdfTitle: "📚 Download Course Notes",
+pdfDescription: "Download all 15 modules in English and Hindi.",
+pdfButton: "📥 Download PDF Notes",
+resources: "🔗 Real Learning Resources",
+resourcesDescription: "Explore trusted educational resources and real datasets.",
+module: "Module",
+example: "Real-Life Example",
+exercise: "Practice Exercise",
+mark: "Mark as Completed",
+done: "✓ Completed"
+},
+
+hi: {
+sidebar: "कोर्स के अध्याय",
+badge: "शुरुआत से एडवांस • फ्री कोर्स",
+hero: "क्रिटिकल थिंकिंग सीखें",
+description: "तार्किक सोच, जानकारी की जाँच, प्रमाण समझना और बेहतर निर्णय लेना सीखें।",
+start: "सीखना शुरू करें →",
+modules: "मॉड्यूल",
+languages: "भाषाएँ",
+completed: "पूरा हुआ",
+pdfTitle: "📚 हिंदी और English PDF नोट्स",
+pdfDescription: "सभी 15 मॉड्यूल के हिंदी और English नोट्स डाउनलोड करें।",
+pdfButton: "📥 PDF नोट्स डाउनलोड करें",
+resources: "🔗 असली लर्निंग रिसोर्स",
+resourcesDescription: "भरोसेमंद शैक्षिक स्रोत और वास्तविक डेटा देखें।",
+module: "मॉड्यूल",
+example: "वास्तविक उदाहरण",
+exercise: "अभ्यास",
+mark: "अध्याय पूरा करें",
+done: "✓ पूरा हुआ"
+}
+};
+
+/* PROGRESS */
+
+let completed = new Set();
+
+try {
+  const saved = JSON.parse(
+    localStorage.getItem("criticalThinkingProgress") || "[]"
+  );
+
+  if (Array.isArray(saved)) {
+    completed = new Set(
+      saved.filter(n =>
+        Number.isInteger(n) && n >= 1 && n <= 15
+      )
+    );
+  }
+} catch (error) {
+  completed = new Set();
+}
+
+/* RENDER LESSONS */
+
+function renderLessons() {
+
+  const container = document.getElementById("lessonsContainer");
+  const nav = document.getElementById("courseNav");
+
+  container.replaceChildren();
+  nav.replaceChildren();
+
+  const t = translations[currentLanguage];
+
+  modules.forEach((module, index) => {
+
+    const data = module[currentLanguage];
+    const number = index + 1;
+
+    const section = document.createElement("section");
+    section.className = "lesson";
+    section.id = "module" + number;
+
+    section.dataset.search = (
+      Object.values(module.en).join(" ") + " " +
+      Object.values(module.hi).join(" ")
+    ).toLowerCase();
+
+    const heading = document.createElement("h2");
+    heading.textContent =
+      t.module + " " + number + ": " + data.title;
+
+    const description = document.createElement("p");
+    description.textContent = data.text;
+
+    const example = document.createElement("div");
+    example.className = "example";
+
+    const exampleTitle = document.createElement("strong");
+    exampleTitle.textContent = t.example + ": ";
+
+    example.append(
+      exampleTitle,
+      document.createTextNode(data.example)
+    );
+
+    const exercise = document.createElement("div");
+    exercise.className = "exercise";
+
+    const exerciseTitle = document.createElement("strong");
+    exerciseTitle.textContent = t.exercise + ": ";
+
+    exercise.append(
+      exerciseTitle,
+      document.createTextNode(data.exercise)
+    );
+
+    const completeButton = document.createElement("button");
+    completeButton.className = "complete-btn";
+
+    completeButton.addEventListener("click", () => {
+
+      if (completed.has(number)) {
+        completed.delete(number);
+      } else {
+        completed.add(number);
+      }
+
+      saveProgress();
+      updateProgress();
+    });
+
+    section.append(
+      heading,
+      description,
+      example,
+      exercise,
+      completeButton
+    );
+
+    container.appendChild(section);
+
+    const navButton = document.createElement("button");
+    navButton.className = "nav-item";
+    navButton.type = "button";
+
+    navButton.addEventListener("click", () => {
+
+      section.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+      if (window.innerWidth <= 768) {
+        document.getElementById("sidebar")
+          .classList.add("closed");
+      }
+    });
+
+    nav.appendChild(navButton);
+  });
+
+  updateProgress();
+  searchLessons();
+}
+
+/* SAVE PROGRESS */
+
+function saveProgress() {
+  try {
+    localStorage.setItem(
+      "criticalThinkingProgress",
+      JSON.stringify([...completed])
+    );
+  } catch (error) {}
+}
+
+function updateProgress() {
+
+  const percent = Math.round(
+    completed.size / modules.length * 100
+  );
+
+  document.getElementById("progressText").textContent =
+    percent + "%";
+
+  document.getElementById("progressFill").style.width =
+    percent + "%";
+
+  const buttons = document.querySelectorAll(".complete-btn");
+  const navButtons = document.querySelectorAll(".nav-item");
+
+  const t = translations[currentLanguage];
+
+  modules.forEach((module, index) => {
+
+    const number = index + 1;
+    const done = completed.has(number);
+
+    buttons[index].textContent =
+      done ? t.done : t.mark;
+
+    buttons[index].classList.toggle("done", done);
+
+    buttons[index].setAttribute(
+      "aria-pressed",
+      String(done)
+    );
+
+    navButtons[index].textContent =
+      (done ? "✓ " : "") +
+      number + ". " +
+      module[currentLanguage].title;
+  });
+}
+
+/* LANGUAGE SWITCH */
+
+function changeLanguage(language) {
+
+  currentLanguage = language;
+
+  document.documentElement.lang = language;
+
+  const t = translations[language];
+
+  document.getElementById("sidebarTitle").textContent =
+    t.sidebar;
+
+  document.getElementById("courseBadge").textContent =
+    t.badge;
+
+  document.getElementById("heroTitle").textContent =
+    t.hero;
+
+  document.getElementById("heroDescription").textContent =
+    t.description;
+
+  document.getElementById("startBtn").textContent =
+    t.start;
+
+  document.getElementById("modulesLabel").textContent =
+    t.modules;
+
+  document.getElementById("languagesLabel").textContent =
+    t.languages;
+
+  document.getElementById("completedLabel").textContent =
+    t.completed;
+
+  document.getElementById("pdfTitle").textContent =
+    t.pdfTitle;
+
+  document.getElementById("pdfDescription").textContent =
+    t.pdfDescription;
+
+  document.getElementById("pdfButton").textContent =
+    t.pdfButton;
+
+  document.getElementById("resourcesTitle").textContent =
+    t.resources;
+
+  document.getElementById("resourcesDescription").textContent =
+    t.resourcesDescription;
+
+  document.getElementById("englishBtn")
+    .classList.toggle("active", language === "en");
+
+  document.getElementById("hindiBtn")
+    .classList.toggle("active", language === "hi");
+
+  renderLessons();
+}
+
+document.getElementById("englishBtn")
+  .addEventListener("click", () => {
+    changeLanguage("en");
+  });
+
+document.getElementById("hindiBtn")
+  .addEventListener("click", () => {
+    changeLanguage("hi");
+  });
+
+/* SIDEBAR */
+
+const sidebar = document.getElementById("sidebar");
+
+document.getElementById("menuBtn")
+  .addEventListener("click", () => {
+    sidebar.classList.toggle("closed");
+  });
+
+document.getElementById("startBtn")
+  .addEventListener("click", () => {
+
+    document.getElementById("module1")
+      .scrollIntoView({
+        behavior: "smooth"
+      });
+
+    if (window.innerWidth <= 768) {
+      sidebar.classList.add("closed");
+    }
+  });
+
+/* SEARCH */
+
+function searchLessons() {
+
+  const query = document.getElementById("searchInput")
+    .value.trim().toLowerCase();
+
+  const lessons = document.querySelectorAll(".lesson");
+  const navButtons = document.querySelectorAll(".nav-item");
+
+  lessons.forEach((lesson, index) => {
+
+    const matches =
+      !query || lesson.dataset.search.includes(query);
+
+    lesson.hidden = !matches;
+    navButtons[index].hidden = !matches;
+  });
+}
+
+document.getElementById("searchInput")
+  .addEventListener("input", searchLessons);
+
+/* INITIALIZE */
+
+if (window.innerWidth <= 768) {
+  sidebar.classList.add("closed");
+}
+
+changeLanguage("en");
+
+</script>
+
+</body>
+</html>

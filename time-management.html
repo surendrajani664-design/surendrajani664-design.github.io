@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time Management | Complete Course</title>
+<style>
+:root {
+  --primary:#5b4bdb;
+  --dark:#172033;
+  --muted:#667085;
+  --light:#f5f7ff;
+  --border:#e5e7ef;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--dark);line-height:1.7}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{height:68px;background:white;display:flex;align-items:center;gap:18px;padding:0 24px;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--border)}
+.logo{font-size:21px;font-weight:800;color:var(--primary)}
+.menu-btn{border:0;background:#eeeaff;color:var(--primary);padding:8px 13px;border-radius:9px;font-size:20px}
+.search{margin-left:auto;max-width:320px;width:100%;padding:11px 15px;border:1px solid var(--border);border-radius:10px}
+.layout{display:flex}
+.sidebar{width:270px;flex-shrink:0;background:white;height:calc(100vh - 68px);position:sticky;top:68px;overflow:auto;border-right:1px solid var(--border);padding:22px 14px;transition:.25s}
+.sidebar h3{padding:0 12px;font-size:15px;color:var(--muted)}
+.nav-item{display:block;width:100%;text-align:left;border:0;background:transparent;padding:12px;border-radius:9px;color:#344054;font-size:14px}
+.nav-item:hover,.nav-item.active{background:#eeeaff;color:var(--primary);font-weight:bold}
+.sidebar.closed{width:0;padding:0;overflow:hidden}
+.main{flex:1;min-width:0;padding:30px;max-width:1150px;margin:auto}
+.hero{background:linear-gradient(125deg,#5140c9,#8575f2);color:white;padding:48px 38px;border-radius:22px}
+.badge{display:inline-block;background:#ffffff25;padding:5px 13px;border-radius:30px;font-size:13px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.2;margin:18px 0}
+.hero p{max-width:650px;color:#f2efff}
+.hero button,.primary-btn{border:0;background:white;color:var(--primary);font-weight:bold;padding:12px 20px;border-radius:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0}
+.stat,.card,.lesson,.quiz{background:white;border:1px solid var(--border);border-radius:16px;padding:24px}
+.stat{text-align:center}
+.stat strong{display:block;font-size:24px;color:var(--primary)}
+.section-title{margin:35px 0 15px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card h3{margin-top:0}
+.lesson{margin:22px 0;scroll-margin-top:90px}
+.lesson h2{font-size:25px;margin-top:0}
+.lesson h3{color:var(--primary);margin-top:25px}
+.example{background:#eef8f3;border-left:4px solid #23a675;padding:15px 18px;border-radius:8px;margin:18px 0}
+.exercise{background:#fff8e8;border-left:4px solid #e5a500;padding:15px 18px;border-radius:8px;margin:18px 0}
+.tip{background:#eff3ff;border-left:4px solid var(--primary);padding:15px 18px;border-radius:8px;margin:18px 0}
+table{width:100%;border-collapse:collapse;margin:18px 0}
+th,td{padding:12px;border:1px solid var(--border);text-align:left}
+th{background:#f1efff}
+.complete{background:var(--primary);color:white;border:0;padding:11px 17px;border-radius:9px;margin-top:12px}
+.complete.done{background:#16865e}
+.progress{background:#e6e8f3;height:11px;border-radius:20px;overflow:hidden}
+.progress-fill{background:#28b485;height:100%;width:0;transition:.3s}
+.quiz label{display:block;margin:9px 0}
+.quiz button{background:var(--primary);color:white;border:0;padding:10px 18px;border-radius:8px}
+#quizResult{font-weight:bold}
+.footer{text-align:center;padding:30px;color:var(--muted)}
+@media(max-width:750px){
+ .topbar{padding:0 12px;gap:10px}
+ .logo{font-size:16px}
+ .search{max-width:145px;font-size:12px}
+ .sidebar{position:fixed;top:68px;bottom:0;left:0;height:auto;z-index:30;box-shadow:5px 0 20px #0001}
+ .sidebar.closed{transform:translateX(-100%);width:270px;padding:22px 14px}
+ .main{padding:15px}
+ .hero{padding:30px 22px}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat:last-child{grid-column:1/-1}
+ .lesson{padding:19px}
+ .lesson h2{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle course menu">☰</button>
+  <div class="logo">⏰ Skill Academy</div>
+  <input class="search" id="search" type="search" placeholder="Search lessons..." aria-label="Search lessons">
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <h3>COURSE CONTENT</h3>
+  <nav id="courseNav"></nav>
+</aside>
+
+<main class="main">
+<section class="hero">
+  <span class="badge">Beginner to Advanced • Free Course</span>
+  <h1>Master Time Management</h1>
+  <p>Learn how to plan your day, stop procrastinating, stay focused, build productive habits, and achieve your goals with simple, practical lessons.</p>
+  <button id="startBtn">Start Learning →</button>
+</section>
+
+<div class="stats">
+  <div class="stat"><strong>15</strong>Modules</div>
+  <div class="stat"><strong>100%</strong>Beginner Friendly</div>
+  <div class="stat"><strong id="progressText">0%</strong>Completed</div>
+</div>
+
+<div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+
+<h2 class="section-title">What You Will Learn</h2>
+<div class="card-grid">
+  <div class="card"><h3>🎯 Set Goals</h3><p>Turn your dreams into clear, achievable goals.</p></div>
+  <div class="card"><h3>📅 Plan Better</h3><p>Organize daily, weekly, and monthly activities.</p></div>
+  <div class="card"><h3>🧠 Stay Focused</h3><p>Reduce distractions and improve concentration.</p></div>
+  <div class="card"><h3>🚀 Be Productive</h3><p>Complete important tasks without feeling overwhelmed.</p></div>
+</div>
+
+<div id="lessons">
+
+<section class="lesson" id="module1">
+<h2>📘 Module 1: Introduction to Time Management</h2>
+<h3>1.1 What Is Time Management?</h3>
+<p>Time management means deciding how to use your available time to complete important activities. It is not about working every minute. It is about making good choices.</p>
+<div class="example"><b>Example:</b> You have three hours after school. You spend one hour studying, one hour practicing a skill, and one hour relaxing. You have used your time intentionally.</div>
+<h3>1.2 Why Is It Important?</h3>
+<ul><li>Helps you finish work on time.</li><li>Reduces last-minute pressure.</li><li>Creates time for learning and relaxation.</li><li>Helps you make progress toward goals.</li></ul>
+<div class="exercise"><b>Practice:</b> Write down everything you did yesterday. Identify one activity you could reduce.</div>
+</section>
+
+<section class="lesson" id="module2">
+<h2>🎯 Module 2: Goal Setting</h2>
+<p>A goal is a result you want to achieve. Clear goals help you decide which activities deserve your time.</p>
+<h3>The SMART Method</h3>
+<ul><li><b>Specific:</b> Clearly describe your goal.</li><li><b>Measurable:</b> Decide how to track progress.</li><li><b>Achievable:</b> Make it realistic.</li><li><b>Relevant:</b> Connect it to your needs.</li><li><b>Time-bound:</b> Set a deadline.</li></ul>
+<div class="example"><b>Weak goal:</b> I want to learn coding.<br><b>SMART goal:</b> I will complete 20 beginner HTML lessons in 30 days.</div>
+<div class="exercise"><b>Practice:</b> Write three SMART goals for your education, career, or personal life.</div>
+</section>
+
+<section class="lesson" id="module3">
+<h2>📅 Module 3: Daily Planning</h2>
+<p>Daily planning means deciding what you want to accomplish before your day becomes busy.</p>
+<h3>How to Plan Your Day</h3>
+<ol><li>List your tasks.</li><li>Choose the three most important ones.</li><li>Estimate the time each task needs.</li><li>Schedule breaks and personal activities.</li><li>Review your progress in the evening.</li></ol>
+<table><tr><th>Time</th><th>Activity</th></tr><tr><td>8:00 AM</td><td>Study</td></tr><tr><td>10:00 AM</td><td>Practice coding</td></tr><tr><td>12:00 PM</td><td>Lunch and rest</td></tr><tr><td>2:00 PM</td><td>Complete assignments</td></tr><tr><td>5:00 PM</td><td>Exercise or hobbies</td></tr></table>
+<div class="tip"><b>Remember:</b> Your schedule should match your actual routine. Leave some free time for unexpected events.</div>
+<div class="exercise"><b>Practice:</b> Create tomorrow's schedule and select your top three priorities.</div>
+</section>
+
+<section class="lesson" id="module4">
+<h2>⭐ Module 4: Task Prioritization</h2>
+<p>Prioritization means deciding which task should receive your attention first.</p>
+<h3>Eisenhower Matrix</h3>
+<table><tr><th>Task Type</th><th>Action</th></tr><tr><td>Urgent and important</td><td>Do first</td></tr><tr><td>Important, not urgent</td><td>Schedule</td></tr><tr><td>Urgent, less important</td><td>Delegate when appropriate</td></tr><tr><td>Neither urgent nor important</td><td>Reduce or remove</td></tr></table>
+<div class="example"><b>Example:</b> Studying for tomorrow's exam is urgent and important. Organizing your notes for next month is important but not urgent.</div>
+<h3>ABC Method</h3>
+<p><b>A:</b> Essential tasks. <b>B:</b> Useful tasks. <b>C:</b> Optional tasks.</p>
+<div class="exercise"><b>Practice:</b> List 10 tasks and label each A, B, or C.</div>
+</section>
+
+<section class="lesson" id="module5">
+<h2>🍅 Module 5: Pomodoro Technique</h2>
+<p>The Pomodoro Technique is a method of dividing work into focused sessions separated by short breaks.</p>
+<ol><li>Choose one task.</li><li>Set a timer for 25 minutes.</li><li>Work without unnecessary interruptions.</li><li>Take a 5-minute break.</li><li>After four sessions, take a longer break.</li></ol>
+<div class="example"><b>Example:</b> Spend one session learning JavaScript variables, another practicing examples, and a third solving exercises.</div>
+<div class="tip">If 25 minutes feels too difficult, begin with a shorter session and gradually adjust.</div>
+<div class="exercise"><b>Practice:</b> Try two focused sessions and record what you completed.</div>
+</section>
+
+<section class="lesson" id="module6">
+<h2>🚀 Module 6: Overcoming Procrastination</h2>
+<p>Procrastination means delaying something even though you know completing it would be beneficial.</p>
+<h3>Common Reasons</h3>
+<ul><li>A task feels too large.</li><li>You do not know where to begin.</li><li>You fear making mistakes.</li><li>Other activities feel more enjoyable.</li></ul>
+<h3>Simple Solutions</h3>
+<ol><li>Break work into small steps.</li><li>Start with just two minutes.</li><li>Remove obvious distractions.</li><li>Set a realistic deadline.</li><li>Celebrate meaningful progress.</li></ol>
+<div class="example"><b>Example:</b> Instead of saying "Build a complete website," begin with "Create the HTML file and write the heading."</div>
+<div class="exercise"><b>Practice:</b> Choose one delayed task and complete its first small step today.</div>
+</section>
+
+<section class="lesson" id="module7">
+<h2>🧠 Module 7: Focus and Deep Work</h2>
+<p>Focus means giving your attention to the activity you are doing.</p>
+<h3>How to Improve Focus</h3>
+<ul><li>Choose a quiet workspace.</li><li>Keep only necessary materials nearby.</li><li>Silence unnecessary notifications.</li><li>Work on one demanding task at a time.</li><li>Take breaks when needed.</li></ul>
+<h3>Deep Work</h3>
+<p>Deep work is concentrated effort on a mentally demanding task without unnecessary interruptions.</p>
+<div class="example"><b>Example:</b> Spend 45 minutes solving coding problems instead of switching between coding, social media, and videos.</div>
+<div class="exercise"><b>Practice:</b> Complete one distraction-free session and note how often you wanted to check your phone.</div>
+</section>
+
+<section class="lesson" id="module8">
+<h2>📱 Module 8: Digital Distraction Management</h2>
+<p>Phones, games, social media, and notifications can interrupt planned activities.</p>
+<h3>Build Digital Discipline</h3>
+<ol><li>Identify your biggest digital distractions.</li><li>Turn off unnecessary notifications.</li><li>Set specific times to check messages.</li><li>Keep distracting apps away while studying.</li><li>Review your screen-time habits.</li></ol>
+<div class="example"><b>Example:</b> Check social media during a planned break instead of opening it every few minutes.</div>
+<div class="exercise"><b>Practice:</b> Track your screen time for three days and choose one habit to improve.</div>
+</section>
+
+<section class="lesson" id="module9">
+<h2>📊 Module 9: Weekly and Monthly Planning</h2>
+<p>Daily planning helps you manage today. Weekly and monthly planning help you make progress on larger goals.</p>
+<h3>Weekly Planning</h3>
+<ol><li>Review unfinished tasks.</li><li>Choose important weekly goals.</li><li>Reserve time for each goal.</li><li>Leave room for unexpected activities.</li><li>Review your results at the end of the week.</li></ol>
+<h3>Monthly Example: Learn Web Development</h3>
+<table><tr><th>Week</th><th>Learning Goal</th></tr><tr><td>1</td><td>HTML fundamentals</td></tr><tr><td>2</td><td>CSS fundamentals</td></tr><tr><td>3</td><td>JavaScript basics</td></tr><tr><td>4</td><td>Build a mini project</td></tr></table>
+<div class="exercise"><b>Practice:</b> Create a four-week plan for one personal goal.</div>
+</section>
+
+<section class="lesson" id="module10">
+<h2>⚡ Module 10: Productivity Techniques</h2>
+<h3>Time Blocking</h3>
+<p>Reserve a particular period for a particular activity.</p>
+<div class="example"><b>Example:</b> 9:00–10:00 AM for studying and 10:15–11:15 AM for coding practice.</div>
+<h3>Task Batching</h3>
+<p>Group similar tasks and complete them together.</p>
+<div class="example"><b>Example:</b> Reply to nonurgent emails during one planned session rather than checking repeatedly.</div>
+<h3>80/20 Principle</h3>
+<p>Look for the activities that create the most valuable results. Focus on those activities first. The 80/20 numbers are a useful guideline, not a guaranteed mathematical rule.</p>
+<div class="exercise"><b>Practice:</b> Identify three activities that contribute most to your goals.</div>
+</section>
+
+<section class="lesson" id="module11">
+<h2>⚖️ Module 11: Work-Life Balance</h2>
+<p>Good time management includes work, learning, rest, health, and personal relationships.</p>
+<h3>Healthy Planning Habits</h3>
+<ul><li>Make room for sufficient sleep.</li><li>Schedule breaks and meals.</li><li>Protect time for family and friends.</li><li>Avoid accepting too many commitments.</li><li>Allow yourself to relax without guilt.</li></ul>
+<div class="tip"><b>Important:</b> Being productive does not mean being busy all day.</div>
+<div class="exercise"><b>Practice:</b> Add rest, exercise, and personal time to your weekly schedule.</div>
+</section>
+
+<section class="lesson" id="module12">
+<h2>💼 Module 12: Time Management for Different Careers</h2>
+<h3>For Students</h3>
+<ul><li>Make a study timetable.</li><li>Review lessons regularly.</li><li>Begin assignments before deadlines.</li></ul>
+<h3>For Professionals</h3>
+<ul><li>Identify important responsibilities.</li><li>Prepare before meetings.</li><li>Organize deadlines and commitments.</li></ul>
+<h3>For Freelancers</h3>
+<ul><li>Estimate project time realistically.</li><li>Schedule client communication.</li><li>Allow time for revisions.</li><li>Track progress across projects.</li></ul>
+<div class="example"><b>Example:</b> A freelance web developer can reserve mornings for coding and afternoons for client communication and testing.</div>
+<div class="exercise"><b>Practice:</b> Create a schedule for your current role or career goal.</div>
+</section>
+
+<section class="lesson" id="module13">
+<h2>🛠️ Module 13: Time Management Tools</h2>
+<p>You can manage your time using a notebook, calendar, task list, or digital planning application.</p>
+<h3>Useful Tool Categories</h3>
+<ul><li><b>Calendar:</b> Schedule activities and deadlines.</li><li><b>To-do list:</b> Record tasks and priorities.</li><li><b>Timer:</b> Run focused work sessions.</li><li><b>Task board:</b> Track work from start to completion.</li><li><b>Notebook:</b> Write goals and daily reflections.</li></ul>
+<h3>Simple Task Tracker</h3>
+<table><tr><th>Task</th><th>Priority</th><th>Status</th></tr><tr><td>Learn HTML</td><td>High</td><td>In progress</td></tr><tr><td>Practice CSS</td><td>Medium</td><td>Not started</td></tr><tr><td>Finish project</td><td>High</td><td>Not started</td></tr></table>
+<div class="exercise"><b>Practice:</b> Choose one planning tool and record five tasks.</div>
+</section>
+
+<section class="lesson" id="module14">
+<h2>📈 Module 14: Tracking Progress</h2>
+<p>Reviewing your progress helps you discover what is working and what needs improvement.</p>
+<h3>Weekly Review Questions</h3>
+<ol><li>What did I complete?</li><li>Which tasks are unfinished?</li><li>What distracted me?</li><li>What worked well?</li><li>What will I change next week?</li></ol>
+<h3>Task Completion Rate</h3>
+<p><b>Completion Rate = Completed Tasks ÷ Planned Tasks × 100</b></p>
+<div class="example">If you planned 20 tasks and completed 15, your completion rate is 75%.</div>
+<div class="tip">Completing meaningful tasks matters more than simply completing many easy tasks.</div>
+<div class="exercise"><b>Practice:</b> Review your past seven days and write three improvements.</div>
+</section>
+
+<section class="lesson" id="module15">
+<h2>🏆 Module 15: Advanced Time Management</h2>
+<h3>Energy Management</h3>
+<p>Notice when you concentrate best. When possible, schedule difficult tasks during those periods.</p>
+<h3>Learn to Say No</h3>
+<p>You cannot accept every request. Politely decline activities that interfere with important commitments.</p>
+<h3>Build Consistent Habits</h3>
+<ul><li>Begin with small, realistic actions.</li><li>Connect new habits to an existing routine.</li><li>Track consistency without expecting perfection.</li><li>Review and improve your system regularly.</li></ul>
+<div class="example"><b>Example:</b> After breakfast each morning, spend five minutes planning your three most important tasks.</div>
+<div class="exercise"><b>Practice:</b> Create a personal time management system combining planning, prioritization, focused work, and weekly reviews.</div>
+</section>
+
+</div>
+
+<section class="lesson" id="finalProject">
+<h2>🎓 Final Project: 7-Day Productivity Challenge</h2>
+<p>Apply what you learned through this practical challenge.</p>
+<ol>
+<li><b>Day 1:</b> Record how you spend your time.</li>
+<li><b>Day 2:</b> Write three SMART goals.</li>
+<li><b>Day 3:</b> Prioritize tasks using the Eisenhower Matrix.</li>
+<li><b>Day 4:</b> Practice focused work sessions.</li>
+<li><b>Day 5:</b> Reduce one major digital distraction.</li>
+<li><b>Day 6:</b> Prepare your next weekly schedule.</li>
+<li><b>Day 7:</b> Review your achievements and challenges.</li>
+</ol>
+<div class="tip"><b>Final Goal:</b> Build a realistic routine that you can continue using after the course.</div>
+</section>
+
+<section class="quiz" id="quiz">
+<h2>📝 Final Knowledge Quiz</h2>
+<div id="quizQuestions"></div>
+<button id="submitQuiz">Check My Answers</button>
+<p id="quizResult" aria-live="polite"></p>
+</section>
+
+<div class="footer">
+  <p>⏰ Time Management Mastery • Learn. Practice. Improve.</p>
+</div>
+</main>
+</div>
+
+<script>
+const titles=[
+"Introduction to Time Management",
+"Goal Setting",
+"Daily Planning",
+"Task Prioritization",
+"Pomodoro Technique",
+"Overcoming Procrastination",
+"Focus and Deep Work",
+"Digital Distractions",
+"Weekly and Monthly Planning",
+"Productivity Techniques",
+"Work-Life Balance",
+"Time Management for Careers",
+"Time Management Tools",
+"Tracking Progress",
+"Advanced Time Management"
+];
+
+const sidebar=document.getElementById("sidebar");
+const nav=document.getElementById("courseNav");
+const lessons=[...document.querySelectorAll(".lesson[id^='module']")];
+let completed=new Set();
+
+try{
+  const saved=JSON.parse(localStorage.getItem("timeCourseProgress")||"[]");
+  if(Array.isArray(saved)) completed=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=15));
+}catch(e){completed=new Set()}
+
+function updateProgress(){
+  const percent=Math.round(completed.size/15*100);
+  document.getElementById("progressText").textContent=percent+"%";
+  document.getElementById("progressFill").style.width=percent+"%";
+  lessons.forEach((lesson,i)=>{
+    const btn=lesson.querySelector(".complete");
+    if(btn){
+      const done=completed.has(i+1);
+      btn.textContent=done?"✓ Completed":"Mark as Completed";
+      btn.classList.toggle("done",done);
+      btn.setAttribute("aria-pressed",String(done));
+    }
+  });
+  document.querySelectorAll(".nav-item[data-module]").forEach(btn=>{
+    const n=Number(btn.dataset.module);
+    btn.textContent=(completed.has(n)?"✓ ":"")+n+". "+titles[n-1];
+  });
+  try{localStorage.setItem("timeCourseProgress",JSON.stringify([...completed]))}catch(e){}
+}
+
+lessons.forEach((lesson,i)=>{
+  const n=i+1;
+  const link=document.createElement("button");
+  link.type="button";
+  link.className="nav-item";
+  link.dataset.module=n;
+  link.textContent=n+". "+titles[i];
+  link.addEventListener("click",()=>goTo(lesson.id));
+  nav.appendChild(link);
+
+  const complete=document.createElement("button");
+  complete.type="button";
+  complete.className="complete";
+  complete.addEventListener("click",()=>{
+    if(completed.has(n))completed.delete(n);
+    else completed.add(n);
+    updateProgress();
+  });
+  lesson.appendChild(complete);
+});
+
+function goTo(id){
+  const target=document.getElementById(id);
+  if(!target)return;
+  target.scrollIntoView({behavior:"smooth",block:"start"});
+  if(window.innerWidth<=750)sidebar.classList.add("closed");
+}
+
+document.getElementById("menuBtn").addEventListener("click",()=>{
+  sidebar.classList.toggle("closed");
+});
+document.getElementById("startBtn").addEventListener("click",()=>goTo("module1"));
+
+const search=document.getElementById("search");
+search.addEventListener("input",()=>{
+  const term=search.value.trim().toLowerCase();
+  let firstMatch=null;
+  lessons.forEach((lesson,i)=>{
+    const match=titles[i].toLowerCase().includes(term)||
+                lesson.textContent.toLowerCase().includes(term);
+    lesson.hidden=!!term&&!match;
+    const navBtn=nav.querySelector(`[data-module="${i+1}"]`);
+    navBtn.hidden=!!term&&!match;
+    if(match&&!firstMatch)firstMatch=lesson;
+  });
+});
+search.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){
+    const first=lessons.find(l=>!l.hidden);
+    if(first)goTo(first.id);
+  }
+});
+
+const questions=[
+ {q:"What is the main purpose of time management?",a:["Stay busy every minute","Use time intentionally","Avoid all breaks"],correct:1},
+ {q:"What does the T in SMART goals mean?",a:["Time-bound","Technical","Temporary"],correct:0},
+ {q:"What should you do with urgent and important tasks?",a:["Ignore them","Do them first","Always delegate them"],correct:1},
+ {q:"What is a common Pomodoro focus session length?",a:["5 minutes","25 minutes","3 hours"],correct:1},
+ {q:"What is task batching?",a:["Grouping similar tasks","Doing every task at once","Skipping difficult tasks"],correct:0},
+ {q:"What can help reduce procrastination?",a:["Waiting for motivation","Breaking tasks into small steps","Adding more distractions"],correct:1},
+ {q:"What is time blocking?",a:["Scheduling time for activities","Avoiding a calendar","Working without breaks"],correct:0},
+ {q:"Why should you review your week?",a:["To find improvements","To count only failures","To remove all free time"],correct:0},
+ {q:"What is deep work?",a:["Constant multitasking","Focused demanding work","Checking notifications"],correct:1},
+ {q:"Which is part of healthy time management?",a:["Skipping sleep","Working continuously","Making time for rest"],correct:2}
+];
+
+const quizBox=document.getElementById("quizQuestions");
+questions.forEach((item,i)=>{
+  const group=document.createElement("fieldset");
+  group.style.cssText="border:0;border-bottom:1px solid #eee;padding:16px 0;margin:0";
+  const legend=document.createElement("legend");
+  legend.style.fontWeight="bold";
+  legend.textContent=(i+1)+". "+item.q;
+  group.appendChild(legend);
+  item.a.forEach((answer,j)=>{
+    const label=document.createElement("label");
+    const radio=document.createElement("input");
+    radio.type="radio";
+    radio.name="question"+i;
+    radio.value=j;
+    label.append(radio,document.createTextNode(" "+answer));
+    group.appendChild(label);
+  });
+  quizBox.appendChild(group);
+});
+
+document.getElementById("submitQuiz").addEventListener("click",()=>{
+  let score=0,answered=0;
+  questions.forEach((item,i)=>{
+    const checked=document.querySelector(`input[name="question${i}"]:checked`);
+    if(checked){
+      answered++;
+      if(Number(checked.value)===item.correct)score++;
+    }
+  });
+  const result=document.getElementById("quizResult");
+  if(answered<questions.length){
+    result.textContent=`Please answer all ${questions.length} questions. You have answered ${answered}.`;
+    return;
+  }
+  result.textContent=`Your Score: ${score}/${questions.length}. `+
+    (score>=8?"Excellent work!":score>=5?"Good effort! Review the lessons and try again.":"Keep learning! Review the modules and retry.");
+});
+updateProgress();
+</script>
+</body>
+</html>

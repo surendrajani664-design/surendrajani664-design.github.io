@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Problem Solving | Complete Course</title>
+
+<style>
+:root{
+ --primary:#6350dc;
+ --secondary:#8a79f0;
+ --dark:#172033;
+ --muted:#667085;
+ --bg:#f5f7fc;
+ --border:#e5e7ef;
+ --success:#16865e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:var(--dark);
+ line-height:1.75;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
+ outline:3px solid #a99afa;
+ outline-offset:2px;
+}
+.topbar{
+ height:70px;
+ background:white;
+ display:flex;
+ align-items:center;
+ gap:15px;
+ padding:0 24px;
+ position:sticky;
+ top:0;
+ z-index:100;
+ border-bottom:1px solid var(--border);
+}
+.logo{
+ font-weight:800;
+ font-size:21px;
+ color:var(--primary);
+ white-space:nowrap;
+}
+.menu-btn{
+ border:0;
+ background:#f0edff;
+ color:var(--primary);
+ border-radius:10px;
+ padding:7px 13px;
+ font-size:22px;
+}
+.search{
+ margin-left:auto;
+ width:100%;
+ max-width:330px;
+ padding:11px 14px;
+ border:1px solid var(--border);
+ border-radius:10px;
+}
+.layout{display:flex}
+.sidebar{
+ width:280px;
+ flex-shrink:0;
+ background:white;
+ height:calc(100vh - 70px);
+ position:sticky;
+ top:70px;
+ overflow-y:auto;
+ padding:20px 12px;
+ border-right:1px solid var(--border);
+ transition:.25s;
+}
+.sidebar.closed{
+ width:0;
+ padding:0;
+ overflow:hidden;
+}
+.sidebar h3{
+ font-size:13px;
+ letter-spacing:1px;
+ color:var(--muted);
+ padding:0 12px;
+}
+.nav-item{
+ display:block;
+ width:100%;
+ text-align:left;
+ border:0;
+ background:transparent;
+ padding:12px;
+ border-radius:9px;
+ color:#475467;
+ font-size:14px;
+}
+.nav-item:hover,.nav-item.active{
+ background:#f0edff;
+ color:var(--primary);
+ font-weight:bold;
+}
+.main{
+ flex:1;
+ min-width:0;
+ max-width:1150px;
+ margin:auto;
+ padding:30px;
+}
+.hero{
+ background:linear-gradient(125deg,#5140c9,#917cf1);
+ border-radius:24px;
+ padding:48px 40px;
+ color:white;
+}
+.hero h1{
+ font-size:clamp(30px,5vw,46px);
+ line-height:1.2;
+ margin:17px 0;
+}
+.hero p{
+ max-width:680px;
+ color:#f5f1ff;
+}
+.badge{
+ display:inline-block;
+ padding:6px 14px;
+ background:#ffffff25;
+ border:1px solid #ffffff40;
+ border-radius:30px;
+ font-size:13px;
+}
+.hero-btn{
+ border:0;
+ background:white;
+ color:var(--primary);
+ font-weight:bold;
+ padding:12px 21px;
+ border-radius:10px;
+ margin-top:12px;
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ margin:25px 0;
+}
+.stat,.card,.lesson,.practice-panel,.quiz{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:24px;
+}
+.stat{text-align:center}
+.stat strong{
+ display:block;
+ font-size:25px;
+ color:var(--primary);
+}
+.progress{
+ height:12px;
+ background:#e6e8f3;
+ border-radius:20px;
+ overflow:hidden;
+}
+.progress-fill{
+ width:0;
+ height:100%;
+ background:#20a879;
+ transition:.3s;
+}
+.section-title{margin:35px 0 18px}
+.card-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:16px;
+}
+.card h3{margin-top:0}
+.lesson{
+ margin:24px 0;
+ scroll-margin-top:90px;
+}
+.lesson h2{
+ font-size:25px;
+ line-height:1.4;
+ margin-top:0;
+}
+.lesson h3{
+ color:var(--primary);
+ margin-top:25px;
+}
+.example,.exercise,.tip{
+ padding:16px 19px;
+ border-radius:9px;
+ margin:18px 0;
+}
+.example{
+ background:#eaf8f1;
+ border-left:4px solid #20a879;
+}
+.exercise{
+ background:#fff8e8;
+ border-left:4px solid #e5a500;
+}
+.tip{
+ background:#f0efff;
+ border-left:4px solid var(--primary);
+}
+.resource-link{
+ display:inline-block;
+ color:var(--primary);
+ font-weight:bold;
+ text-decoration:none;
+ margin:8px 0;
+ overflow-wrap:anywhere;
+}
+.resource-link:hover{text-decoration:underline}
+.complete,.action-btn{
+ border:0;
+ background:var(--primary);
+ color:white;
+ padding:11px 18px;
+ border-radius:9px;
+ margin-top:12px;
+}
+.complete.done{background:var(--success)}
+textarea{
+ width:100%;
+ min-height:100px;
+ padding:12px;
+ border:1px solid var(--border);
+ border-radius:10px;
+ resize:vertical;
+}
+.practice-panel,.quiz{
+ margin:25px 0;
+}
+.practice-panel h2,.quiz h2{margin-top:0}
+.quiz label{display:block;margin:9px 0}
+#quizResult,#practiceResult{font-weight:bold}
+.footer{
+ text-align:center;
+ padding:35px 0;
+ color:var(--muted);
+}
+[hidden]{display:none!important}
+@media(max-width:750px){
+ .topbar{padding:0 12px;gap:9px}
+ .logo{font-size:16px}
+ .search{max-width:145px;font-size:12px}
+ .sidebar{
+  position:fixed;
+  top:70px;
+  bottom:0;
+  left:0;
+  height:auto;
+  z-index:90;
+  box-shadow:5px 0 20px #0002;
+ }
+ .sidebar.closed{
+  width:280px;
+  padding:20px 12px;
+  transform:translateX(-100%);
+ }
+ .main{padding:15px}
+ .hero{padding:32px 23px}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat:last-child{grid-column:1/-1}
+ .lesson{padding:20px}
+ .lesson h2{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <button class="menu-btn" id="menuBtn" aria-label="Toggle sidebar">☰</button>
+ <div class="logo">🧩 Skill Academy</div>
+ <input class="search" id="search" type="search"
+ placeholder="Search lessons..." aria-label="Search lessons">
+</header>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+ <h3>COURSE CONTENT</h3>
+ <nav id="courseNav"></nav>
+</aside>
+
+<main class="main">
+
+<section class="hero">
+ <span class="badge">Beginner to Advanced • Free Course</span>
+ <h1>Master Problem Solving</h1>
+ <p>
+ Learn how to identify problems, understand root causes,
+ think creatively, make smart decisions, and develop
+ practical solutions using real-world examples and data.
+ </p>
+ <button class="hero-btn" id="startBtn">Start Learning →</button>
+</section>
+
+<div class="stats">
+ <div class="stat"><strong>15</strong>Course Modules</div>
+ <div class="stat"><strong>Real</strong>Learning Resources</div>
+ <div class="stat"><strong id="progressText">0%</strong>Completed</div>
+</div>
+
+<div class="progress">
+ <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<h2 class="section-title">What You Will Learn</h2>
+
+<div class="card-grid">
+ <div class="card">
+  <h3>🔍 Identify Problems</h3>
+  <p>Understand what is wrong before choosing a solution.</p>
+ </div>
+ <div class="card">
+  <h3>🧠 Think Critically</h3>
+  <p>Use evidence and logic to understand situations.</p>
+ </div>
+ <div class="card">
+  <h3>💡 Create Solutions</h3>
+  <p>Generate useful ideas and compare alternatives.</p>
+ </div>
+ <div class="card">
+  <h3>📊 Use Real Data</h3>
+  <p>Explore actual datasets to practice evidence-based thinking.</p>
+ </div>
+</div>
+
+<div id="lessons">
+
+<section class="lesson" id="module1">
+<h2>📘 Module 1: Introduction to Problem Solving</h2>
+
+<h3>1.1 What Is Problem Solving?</h3>
+<p>
+Problem solving means identifying a difficulty,
+understanding why it happens, choosing a possible solution,
+taking action, and checking the results.
+</p>
+
+<h3>1.2 Why Is Problem Solving Important?</h3>
+<ul>
+<li>Helps you make better decisions.</li>
+<li>Improves learning and productivity.</li>
+<li>Supports personal and professional growth.</li>
+<li>Helps you respond to unexpected challenges.</li>
+<li>Encourages logical and creative thinking.</li>
+</ul>
+
+<div class="example">
+<b>Example:</b><br>
+Your website is loading slowly.
+Instead of immediately changing the design,
+you investigate possible causes such as large images,
+unnecessary scripts, or network problems.
+</div>
+
+<h3>1.3 Basic Problem-Solving Process</h3>
+<ol>
+<li>Define the problem.</li>
+<li>Collect information.</li>
+<li>Find possible causes.</li>
+<li>Generate solutions.</li>
+<li>Choose and test a solution.</li>
+<li>Review the results.</li>
+</ol>
+
+<div class="exercise">
+<b>Practice:</b>
+Write down one problem you are currently facing.
+Describe it in two simple sentences.
+</div>
+
+<a class="resource-link"
+href="https://asq.org/quality-resources/problem-solving"
+target="_blank" rel="noopener noreferrer">
+📚 Read: ASQ Problem-Solving Guide ↗
+</a>
+</section>
+
+<section class="lesson" id="module2">
+<h2>🔎 Module 2: Identifying the Real Problem</h2>
+
+<h3>2.1 Problem vs. Symptom</h3>
+<p>
+A symptom is something you notice.
+The actual problem may be deeper.
+</p>
+
+<div class="example">
+<b>Symptom:</b> Students are receiving low test scores.<br>
+<b>Possible Cause:</b> They do not understand a particular topic.<br>
+<b>Better Approach:</b> Identify which topics are difficult
+before deciding how to improve learning.
+</div>
+
+<h3>2.2 Ask the Right Questions</h3>
+<ul>
+<li>What exactly is happening?</li>
+<li>When does it happen?</li>
+<li>Where does it happen?</li>
+<li>Who is affected?</li>
+<li>How often does it happen?</li>
+<li>What evidence is available?</li>
+</ul>
+
+<h3>2.3 Write a Problem Statement</h3>
+<p>
+A problem statement clearly describes the situation
+without assuming its cause.
+</p>
+
+<div class="example">
+<b>Weak:</b> My website is bad.<br>
+<b>Better:</b> The homepage takes longer than expected
+to become usable on some mobile devices.
+</div>
+
+<div class="exercise">
+<b>Assignment:</b>
+Write a clear problem statement for a school,
+business, or website-related problem.
+</div>
+</section>
+
+<section class="lesson" id="module3">
+<h2>❓ Module 3: Root Cause Analysis</h2>
+
+<p>
+Root cause analysis means investigating the underlying
+reasons a problem occurs.
+</p>
+
+<h3>3.1 Five Whys Technique</h3>
+<p>
+Ask "Why?" repeatedly to explore possible causes.
+You may need fewer or more than five questions.
+</p>
+
+<div class="example">
+<b>Example: A Website Page Is Not Displaying Correctly</b>
+<ol>
+<li>Why? The stylesheet is not loading.</li>
+<li>Why? The CSS file request fails.</li>
+<li>Why? The requested file path is incorrect.</li>
+<li>Why? The HTML still uses an old folder path.</li>
+<li>Why? The path was not updated after moving the file.</li>
+</ol>
+<b>Possible Solution:</b> Correct the file path
+and test the page again.
+</div>
+
+<div class="tip">
+This example is hypothetical.
+In a real investigation, verify each answer with evidence.
+</div>
+
+<div class="exercise">
+<b>Practice:</b>
+Choose a recurring problem and write a chain
+of "Why?" questions.
+</div>
+
+<a class="resource-link"
+href="https://asq.org/quality-resources/five-whys"
+target="_blank" rel="noopener noreferrer">
+📚 Learn: Five Whys from ASQ ↗
+</a>
+</section>
+
+<section class="lesson" id="module4">
+<h2>🐟 Module 4: Fishbone Diagram</h2>
+
+<h3>4.1 What Is a Fishbone Diagram?</h3>
+<p>
+A fishbone diagram is a tool for organizing
+possible causes of a problem into categories.
+</p>
+
+<h3>4.2 Example: Poor Website Performance</h3>
+<ul>
+<li><b>Technology:</b> Slow server or unnecessary scripts.</li>
+<li><b>Methods:</b> Inefficient loading process.</li>
+<li><b>Materials:</b> Large image files.</li>
+<li><b>People:</b> Limited testing experience.</li>
+<li><b>Environment:</b> Slow network connection.</li>
+<li><b>Measurement:</b> Missing performance monitoring.</li>
+</ul>
+
+<div class="example">
+<b>How to Use It:</b><br>
+Write your problem on the right side of a page.
+Draw branches for cause categories.
+Add possible causes under each category.
+Then investigate which causes are supported by evidence.
+</div>
+
+<div class="exercise">
+<b>Assignment:</b>
+Create a fishbone diagram for a problem
+related to studying, teamwork, or technology.
+</div>
+
+<a class="resource-link"
+href="https://asq.org/quality-resources/fishbone"
+target="_blank" rel="noopener noreferrer">
+📚 Learn: Fishbone Diagram from ASQ ↗
+</a>
+</section>
+
+<section class="lesson" id="module5">
+<h2>🧠 Module 5: Critical Thinking</h2>
+
+<h3>5.1 What Is Critical Thinking?</h3>
+<p>
+Critical thinking means examining information
+carefully before accepting a conclusion.
+</p>
+
+<h3>5.2 Facts vs. Opinions</h3>
+
+<div class="example">
+<b>Fact:</b> A webpage's measured loading time was 4 seconds
+during a particular test.<br>
+<b>Opinion:</b> This is the worst website ever.
+</div>
+
+<h3>5.3 Questions to Ask</h3>
+<ul>
+<li>What evidence supports this claim?</li>
+<li>Is the source reliable?</li>
+<li>Could there be another explanation?</li>
+<li>What information is missing?</li>
+<li>Am I making an assumption?</li>
+</ul>
+
+<div class="exercise">
+<b>Practice:</b>
+Find an online claim.
+Identify its source and look for evidence
+before deciding whether to trust it.
+</div>
+</section>
+
+<section class="lesson" id="module6">
+<h2>💡 Module 6: Creative Problem Solving</h2>
+
+<p>
+Creative problem solving means exploring different
+approaches instead of accepting the first idea.
+</p>
+
+<h3>6.1 Brainstorming</h3>
+<ol>
+<li>Define the challenge.</li>
+<li>Generate several ideas.</li>
+<li>Avoid judging ideas immediately.</li>
+<li>Group similar ideas.</li>
+<li>Evaluate promising options.</li>
+</ol>
+
+<h3>6.2 Think of Alternatives</h3>
+
+<div class="example">
+<b>Problem:</b> Students are not completing an online course.<br>
+<b>Possible Ideas:</b>
+<ul>
+<li>Shorter lessons.</li>
+<li>Practice exercises.</li>
+<li>Progress tracking.</li>
+<li>Clearer explanations.</li>
+<li>Better mobile navigation.</li>
+</ul>
+</div>
+
+<div class="exercise">
+<b>Challenge:</b>
+Generate 10 possible solutions for one problem.
+Select the three most practical options.
+</div>
+</section>
+
+<section class="lesson" id="module7">
+<h2>⚖️ Module 7: Decision Making</h2>
+
+<h3>7.1 Choosing the Best Solution</h3>
+<p>
+A useful solution should address the problem
+while considering available time, cost, effort,
+and possible risks.
+</p>
+
+<h3>7.2 Decision Matrix</h3>
+<p>
+A decision matrix compares alternatives
+using selected criteria.
+</p>
+
+<div class="example">
+<b>Example:</b> Choosing a website improvement.
+<ul>
+<li>Option A: Compress images.</li>
+<li>Option B: Remove unused scripts.</li>
+<li>Option C: Change hosting.</li>
+</ul>
+Compare cost, implementation effort, and expected benefit.
+</div>
+
+<h3>7.3 Avoid Common Mistakes</h3>
+<ul>
+<li>Choosing without enough information.</li>
+<li>Ignoring important risks.</li>
+<li>Assuming the most expensive option is best.</li>
+<li>Refusing to reconsider a decision.</li>
+</ul>
+
+<div class="exercise">
+<b>Practice:</b>
+Compare three solutions using cost,
+time, difficulty, and expected results.
+</div>
+</section>
+
+<section class="lesson" id="module8">
+<h2>📊 Module 8: Data-Driven Problem Solving</h2>
+
+<h3>8.1 What Is Data-Driven Problem Solving?</h3>
+<p>
+It means using relevant information,
+measurements, and evidence to understand
+a problem and evaluate solutions.
+</p>
+
+<h3>8.2 Types of Data</h3>
+<ul>
+<li><b>Quantitative:</b> Numbers, percentages, measurements.</li>
+<li><b>Qualitative:</b> Feedback, observations, explanations.</li>
+</ul>
+
+<div class="example">
+<b>Example:</b><br>
+A school wants to understand declining attendance.
+It could compare attendance records over time,
+review patterns, and collect student feedback.
+</div>
+
+<h3>8.3 Real Data Sources</h3>
+
+<p>
+Explore public datasets and practice asking
+questions that can be answered with evidence.
+</p>
+
+<a class="resource-link"
+href="https://ourworldindata.org/explorers"
+target="_blank" rel="noopener noreferrer">
+🌍 Our World in Data: Data Explorers ↗
+</a>
+<br>
+<a class="resource-link"
+href="https://www.data.gov.in/"
+target="_blank" rel="noopener noreferrer">
+🇮🇳 Government of India: Open Data ↗
+</a>
+
+<div class="exercise">
+<b>Practice:</b>
+Open a real dataset, identify its source and date,
+and write three questions you could investigate.
+</div>
+</section>
+
+<section class="lesson" id="module9">
+<h2>🧩 Module 9: Logical Reasoning</h2>
+
+<h3>9.1 What Is Logical Reasoning?</h3>
+<p>
+Logical reasoning means using clear relationships
+between information to reach conclusions.
+</p>
+
+<h3>9.2 Deductive Reasoning</h3>
+<p>
+Start with a general rule and apply it
+to a specific situation.
+</p>
+
+<div class="example">
+All students registered for a particular workshop
+receive a confirmation email.<br>
+Riya is registered for that workshop.<br>
+Therefore, according to the stated rule,
+Riya receives a confirmation email.
+</div>
+
+<h3>9.3 Inductive Reasoning</h3>
+<p>
+Use repeated observations to develop
+a possible general conclusion.
+The conclusion may still need testing.
+</p>
+
+<div class="example">
+A website has loaded slowly during several tests
+on one network. This suggests a possible pattern,
+but more testing is needed to identify the cause.
+</div>
+
+<div class="exercise">
+<b>Practice:</b>
+Write two examples of deductive reasoning
+and two examples of inductive reasoning.
+</div>
+</section>
+
+<section class="lesson" id="module10">
+<h2>🤝 Module 10: Team Problem Solving</h2>
+
+<h3>10.1 Why Work Together?</h3>
+<p>
+Different people may contribute different
+knowledge, experiences, and ideas.
+</p>
+
+<h3>10.2 Team Problem-Solving Steps</h3>
+<ol>
+<li>Agree on the problem.</li>
+<li>Listen to each person's observations.</li>
+<li>Collect relevant information.</li>
+<li>Generate possible solutions.</li>
+<li>Assign responsibilities.</li>
+<li>Review results together.</li>
+</ol>
+
+<div class="example">
+<b>Example:</b><br>
+A website team discovers that users cannot submit
+a registration form.
+The frontend developer checks the interface,
+the backend developer reviews server behavior,
+and the tester reproduces the issue.
+</div>
+
+<div class="exercise">
+<b>Assignment:</b>
+Organize a small discussion and solve
+a practical problem together.
+</div>
+</section>
+
+<section class="lesson" id="module11">
+<h2>🛠️ Module 11: Implementing Solutions</h2>
+
+<h3>11.1 Turn Ideas into Action</h3>
+<p>
+A solution becomes useful when it is
+implemented and evaluated.
+</p>
+
+<h3>11.2 Create an Action Plan</h3>
+<ul>
+<li>Define the expected result.</li>
+<li>List the required tasks.</li>
+<li>Assign responsibility.</li>
+<li>Set realistic deadlines.</li>
+<li>Identify possible risks.</li>
+<li>Measure the outcome.</li>
+</ul>
+
+<div class="example">
+<b>Problem:</b> Website images load slowly.<br>
+<b>Action:</b> Optimize image sizes.<br>
+<b>Measurement:</b> Compare loading performance
+before and after the change.
+</div>
+
+<div class="exercise">
+<b>Practice:</b>
+Create a five-step action plan
+for one solution you selected earlier.
+</div>
+</section>
+
+<section class="lesson" id="module12">
+<h2>🔄 Module 12: Testing and Improving Solutions</h2>
+
+<h3>12.1 Why Test Solutions?</h3>
+<p>
+An idea may sound useful but fail
+when applied in a real situation.
+Testing helps you understand the result.
+</p>
+
+<h3>12.2 PDCA Cycle</h3>
+<ul>
+<li><b>Plan:</b> Decide what improvement to test.</li>
+<li><b>Do:</b> Try the change.</li>
+<li><b>Check:</b> Measure what happened.</li>
+<li><b>Act:</b> Keep, adjust, or replace the approach.</li>
+</ul>
+
+<div class="example">
+<b>Example:</b><br>
+You redesign a website navigation menu.
+Test it with users and compare
+how easily they find important pages.
+</div>
+
+<div class="exercise">
+<b>Practice:</b>
+Test a small improvement.
+Record the result and decide what to do next.
+</div>
+</section>
+
+<section class="lesson" id="module13">
+<h2>💻 Module 13: Technical Problem Solving</h2>
+
+<h3>13.1 Solving Coding Problems</h3>
+<p>
+Technical problem solving often involves
+finding errors, testing assumptions,
+and correcting the underlying issue.
+</p>
+
+<h3>13.2 Debugging Process</h3>
+<ol>
+<li>Identify the unexpected behavior.</li>
+<li>Reproduce the problem.</li>
+<li>Read error messages carefully.</li>
+<li>Check the relevant code.</li>
+<li>Test one change at a time.</li>
+<li>Confirm that the issue is resolved.</li>
+</ol>
+
+<div class="example">
+<b>Problem:</b> A website button does nothing.<br>
+<b>Investigation:</b> Check whether the button
+has a working JavaScript event listener.<br>
+<b>Solution:</b> Correct the relevant code
+and test the button again.
+</div>
+
+<div class="exercise">
+<b>Challenge:</b>
+Find and fix one small error
+in a practice HTML or JavaScript project.
+</div>
+</section>
+
+<section class="lesson" id="module14">
+<h2>💼 Module 14: Business and Career Problem Solving</h2>
+
+<h3>14.1 Business Problems</h3>
+<p>
+Businesses solve problems related to customers,
+operations, communication, cost, and quality.
+</p>
+
+<h3>14.2 Example: Low Customer Satisfaction</h3>
+<ol>
+<li>Collect customer feedback.</li>
+<li>Identify common complaints.</li>
+<li>Investigate possible causes.</li>
+<li>Choose practical improvements.</li>
+<li>Measure satisfaction after changes.</li>
+</ol>
+
+<h3>14.3 Career Problem Solving</h3>
+<p>
+Employees and freelancers may need to solve
+deadline problems, communication issues,
+or unexpected project challenges.
+</p>
+
+<div class="example">
+<b>Example:</b><br>
+A freelancer cannot finish a project by the original deadline.
+They review the remaining work,
+communicate with the client,
+and agree on a realistic plan.
+</div>
+
+<div class="exercise">
+<b>Assignment:</b>
+Write a solution plan for a business
+receiving repeated customer complaints.
+</div>
+</section>
+
+<section class="lesson" id="module15">
+<h2>🏆 Module 15: Advanced Problem-Solving Skills</h2>
+
+<h3>15.1 Systems Thinking</h3>
+<p>
+Systems thinking means considering how
+different parts of a situation influence each other.
+</p>
+
+<div class="example">
+<b>Example:</b><br>
+A delivery delay might involve inventory,
+staff scheduling, transportation,
+and communication rather than one isolated issue.
+</div>
+
+<h3>15.2 Risk Analysis</h3>
+<p>
+Before implementing a solution,
+consider what could go wrong and how
+you might reduce the risks.
+</p>
+
+<h3>15.3 Preventing Problems</h3>
+<ul>
+<li>Document recurring issues.</li>
+<li>Identify warning signs.</li>
+<li>Improve processes.</li>
+<li>Review previous mistakes.</li>
+<li>Monitor results over time.</li>
+</ul>
+
+<div class="tip">
+<b>Final Lesson:</b><br>
+Good problem solvers do not simply search
+for quick answers. They understand the situation,
+test their ideas, and learn from results.
+</div>
+
+<div class="exercise">
+<b>Final Assignment:</b>
+Choose a complex problem and prepare
+a complete report explaining its causes,
+possible solutions, risks, and expected outcomes.
+</div>
+</section>
+
+</div>
+
+<section class="practice-panel" id="practice">
+<h2>🧠 Interactive Problem-Solving Practice</h2>
+<p>
+Scenario: Students are struggling to complete
+an online course.
+</p>
+
+<label for="problemAnswer"><b>1. Define the problem</b></label>
+<textarea id="problemAnswer"
+placeholder="Describe the problem clearly..."></textarea>
+
+<label for="causeAnswer"><b>2. Identify possible causes</b></label>
+<textarea id="causeAnswer"
+placeholder="What might be causing this problem?"></textarea>
+
+<label for="solutionAnswer"><b>3. Suggest a solution</b></label>
+<textarea id="solutionAnswer"
+placeholder="How would you solve it?"></textarea>
+
+<label for="testAnswer"><b>4. Explain how you would test it</b></label>
+<textarea id="testAnswer"
+placeholder="What evidence would show improvement?"></textarea>
+
+<button class="action-btn" id="checkPractice">
+Check My Plan
+</button>
+
+<p id="practiceResult" aria-live="polite"></p>
+</section>
+
+<section class="lesson" id="finalProject">
+<h2>🎓 Final Project: Solve a Real-World Problem</h2>
+
+<p>
+Choose one real problem from your school,
+website, business, or community.
+</p>
+
+<h3>Project Steps</h3>
+<ol>
+<li>Write a clear problem statement.</li>
+<li>Collect relevant evidence.</li>
+<li>Investigate possible root causes.</li>
+<li>Generate at least three solutions.</li>
+<li>Compare the advantages and disadvantages.</li>
+<li>Select one realistic solution.</li>
+<li>Plan how to implement it.</li>
+<li>Decide how success will be measured.</li>
+<li>Test the solution if it is safe and practical.</li>
+<li>Document your conclusions.</li>
+</ol>
+
+<div class="tip">
+<b>Suggested Project:</b><br>
+Investigate why visitors leave a website
+without exploring its course pages.
+Use available analytics, feedback,
+and usability testing rather than guessing.
+</div>
+</section>
+
+<section class="quiz" id="quiz">
+<h2>📝 Final Knowledge Quiz</h2>
+<p>Test your understanding of problem-solving concepts.</p>
+
+<div id="quizQuestions"></div>
+
+<button class="action-btn" id="submitQuiz">
+Check My Answers
+</button>
+
+<p id="quizResult" aria-live="polite"></p>
+</section>
+
+<section class="lesson" id="resources">
+<h2>🔗 Real Learning Resources and Data Links</h2>
+
+<p>
+These external websites provide educational explanations,
+problem-solving methods, and public datasets.
+Some additional learning materials may require registration.
+</p>
+
+<h3>1. Problem-Solving Methods</h3>
+<a class="resource-link"
+href="https://asq.org/quality-resources/problem-solving"
+target="_blank" rel="noopener noreferrer">
+ASQ: Problem-Solving Process ↗
+</a>
+
+<h3>2. Five Whys</h3>
+<a class="resource-link"
+href="https://asq.org/quality-resources/five-whys"
+target="_blank" rel="noopener noreferrer">
+ASQ: Five Whys Technique ↗
+</a>
+
+<h3>3. Fishbone Diagram</h3>
+<a class="resource-link"
+href="https://asq.org/quality-resources/fishbone"
+target="_blank" rel="noopener noreferrer">
+ASQ: Cause-and-Effect Analysis ↗
+</a>
+
+<h3>4. Real Global Datasets</h3>
+<a class="resource-link"
+href="https://ourworldindata.org/explorers"
+target="_blank" rel="noopener noreferrer">
+Our World in Data: Data Explorers ↗
+</a>
+
+<h3>5. Indian Government Data</h3>
+<a class="resource-link"
+href="https://www.data.gov.in/"
+target="_blank" rel="noopener noreferrer">
+Open Government Data Platform India ↗
+</a>
+
+<div class="exercise">
+<b>Data Practice Challenge:</b><br>
+Open one public dataset.
+Check its source, units, and reporting period.
+Identify a pattern and write a possible explanation.
+Remember that a pattern alone does not prove its cause.
+</div>
+</section>
+
+<footer class="footer">
+ 🧩 Problem Solving Mastery<br>
+ Understand • Analyze • Solve • Improve
+</footer>
+
+</main>
+</div>
+
+<script>
+const titles=[
+"Introduction to Problem Solving",
+"Identifying the Real Problem",
+"Root Cause Analysis",
+"Fishbone Diagram",
+"Critical Thinking",
+"Creative Problem Solving",
+"Decision Making",
+"Data-Driven Problem Solving",
+"Logical Reasoning",
+"Team Problem Solving",
+"Implementing Solutions",
+"Testing and Improving Solutions",
+"Technical Problem Solving",
+"Business and Career Problem Solving",
+"Advanced Problem-Solving Skills"
+];
+
+const sidebar=document.getElementById("sidebar");
+const nav=document.getElementById("courseNav");
+const lessons=[...document.querySelectorAll(".lesson[id^='module']")];
+
+let completed=new Set();
+
+try{
+ const saved=JSON.parse(
+  localStorage.getItem("problemSolvingCourseProgress")||"[]"
+ );
+ if(Array.isArray(saved)){
+  completed=new Set(
+   saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=15)
+  );
+ }
+}catch(e){
+ completed=new Set();
+}
+
+function updateProgress(){
+ const percent=Math.round(completed.size/15*100);
+
+ document.getElementById("progressText").textContent=percent+"%";
+ document.getElementById("progressFill").style.width=percent+"%";
+
+ lessons.forEach((lesson,i)=>{
+  const btn=lesson.querySelector(".complete");
+  const done=completed.has(i+1);
+
+  if(btn){
+   btn.textContent=done?"✓ Completed":"Mark as Completed";
+   btn.classList.toggle("done",done);
+   btn.setAttribute("aria-pressed",String(done));
+  }
+ });
+
+ document.querySelectorAll(".nav-item[data-module]").forEach(btn=>{
+  const n=Number(btn.dataset.module);
+  btn.textContent=(completed.has(n)?"✓ ":"")+
+   n+". "+titles[n-1];
+ });
+
+ try{
+  localStorage.setItem(
+   "problemSolvingCourseProgress",
+   JSON.stringify([...completed])
+  );
+ }catch(e){}
+}
+
+lessons.forEach((lesson,i)=>{
+ const n=i+1;
+
+ const link=document.createElement("button");
+ link.type="button";
+ link.className="nav-item";
+ link.dataset.module=n;
+ link.textContent=n+". "+titles[i];
+
+ link.addEventListener("click",()=>goTo(lesson.id));
+ nav.appendChild(link);
+
+ const complete=document.createElement("button");
+ complete.type="button";
+ complete.className="complete";
+
+ complete.addEventListener("click",()=>{
+  if(completed.has(n))completed.delete(n);
+  else completed.add(n);
+  updateProgress();
+ });
+
+ lesson.appendChild(complete);
+});
+
+function goTo(id){
+ const target=document.getElementById(id);
+ if(!target)return;
+
+ target.scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+
+ if(window.innerWidth<=750){
+  sidebar.classList.add("closed");
+ }
+}
+
+document.getElementById("menuBtn").addEventListener("click",()=>{
+ sidebar.classList.toggle("closed");
+});
+
+document.getElementById("startBtn").addEventListener("click",()=>{
+ goTo("module1");
+});
+
+const search=document.getElementById("search");
+
+search.addEventListener("input",()=>{
+ const term=search.value.trim().toLowerCase();
+
+ lessons.forEach((lesson,i)=>{
+  const match=
+   titles[i].toLowerCase().includes(term)||
+   lesson.textContent.toLowerCase().includes(term);
+
+  lesson.hidden=!!term&&!match;
+
+  const navBtn=nav.querySelector(
+   `[data-module="${i+1}"]`
+  );
+
+  if(navBtn)navBtn.hidden=!!term&&!match;
+ });
+});
+
+search.addEventListener("keydown",e=>{
+ if(e.key==="Enter"){
+  const first=lessons.find(l=>!l.hidden);
+  if(first)goTo(first.id);
+ }
+});
+
+document.getElementById("checkPractice").addEventListener("click",()=>{
+ const fields=[
+  "problemAnswer",
+  "causeAnswer",
+  "solutionAnswer",
+  "testAnswer"
+ ];
+
+ const answers=fields.map(id=>
+  document.getElementById(id).value.trim()
+ );
+
+ const result=document.getElementById("practiceResult");
+
+ if(answers.some(answer=>answer.length<15)){
+  result.textContent=
+   "Please write a more detailed answer for each step.";
+  return;
+ }
+
+ result.textContent=
+  "Great! You completed all four steps. Now review whether "+
+  "your causes are supported by evidence, your solution is "+
+  "practical, and your test can measure improvement.";
+});
+
+const questions=[
+ {
+  q:"What is the first step in problem solving?",
+  a:["Choose any solution","Define the problem","Ignore the problem"],
+  correct:1
+ },
+ {
+  q:"What is a root cause?",
+  a:["An underlying cause","A random idea","A temporary symptom"],
+  correct:0
+ },
+ {
+  q:"What is the Five Whys technique used for?",
+  a:["Designing websites","Exploring possible causes","Calculating salaries"],
+  correct:1
+ },
+ {
+  q:"What does a fishbone diagram help organize?",
+  a:["Possible causes","Passwords","Calendar events"],
+  correct:0
+ },
+ {
+  q:"What is critical thinking?",
+  a:["Accepting every claim","Avoiding questions","Evaluating information"],
+  correct:2
+ },
+ {
+  q:"What is brainstorming?",
+  a:["Generating ideas","Deleting information","Avoiding alternatives"],
+  correct:0
+ },
+ {
+  q:"What is a decision matrix used for?",
+  a:["Comparing options","Writing emails","Creating passwords"],
+  correct:0
+ },
+ {
+  q:"What is quantitative data?",
+  a:["Personal opinions only","Numerical information","Unverified rumors"],
+  correct:1
+ },
+ {
+  q:"What does PDCA stand for?",
+  a:["Plan, Do, Check, Act","Prepare, Delete, Copy, Add","Plan, Decide, Cancel, Avoid"],
+  correct:0
+ },
+ {
+  q:"Why should solutions be tested?",
+  a:["To avoid learning","To check their effectiveness","To guarantee perfection"],
+  correct:1
+ }
+];
+
+const quizBox=document.getElementById("quizQuestions");
+
+questions.forEach((item,i)=>{
+ const group=document.createElement("fieldset");
+
+ group.style.cssText=
+  "border:0;border-bottom:1px solid #eee;padding:16px 0;margin:0";
+
+ const legend=document.createElement("legend");
+ legend.style.fontWeight="bold";
+ legend.textContent=(i+1)+". "+item.q;
+ group.appendChild(legend);
+
+ item.a.forEach((answer,j)=>{
+  const label=document.createElement("label");
+  const radio=document.createElement("input");
+
+  radio.type="radio";
+  radio.name="question"+i;
+  radio.value=j;
+
+  label.append(
+   radio,
+   document.createTextNode(" "+answer)
+  );
+
+  group.appendChild(label);
+ });
+
+ quizBox.appendChild(group);
+});
+
+document.getElementById("submitQuiz").addEventListener("click",()=>{
+ let score=0;
+ let answered=0;
+
+ questions.forEach((item,i)=>{
+  const checked=document.querySelector(
+   `input[name="question${i}"]:checked`
+  );
+
+  if(checked){
+   answered++;
+   if(Number(checked.value)===item.correct)score++;
+  }
+ });
+
+ const result=document.getElementById("quizResult");
+
+ if(answered<questions.length){
+  result.textContent=
+   `Please answer all ${questions.length} questions. `+
+   `You have answered ${answered}.`;
+  return;
+ }
+
+ result.textContent=
+  `Your Score: ${score}/${questions.length}. `+
+  (score>=8
+   ? "Excellent! You understand the key concepts."
+   :score>=5
+   ? "Good effort! Review the lessons and try again."
+   :"Keep learning! Review the modules and retry.");
+});
+
+if(window.innerWidth<=750){
+ sidebar.classList.add("closed");
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>

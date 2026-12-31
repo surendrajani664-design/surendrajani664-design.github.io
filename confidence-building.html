@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confidence Building | Complete Course</title>
+
+<style>
+:root{
+  --primary:#6c4ce4;
+  --secondary:#8c72f0;
+  --dark:#182033;
+  --muted:#667085;
+  --bg:#f6f7fc;
+  --border:#e5e7ef;
+  --success:#16a56a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+  line-height:1.75;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{
+  outline:3px solid #a99afa;
+  outline-offset:2px;
+}
+.topbar{
+  height:70px;
+  background:white;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:0 25px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-size:21px;
+  font-weight:800;
+  color:var(--primary);
+  white-space:nowrap;
+}
+.menu-btn{
+  background:#f0edff;
+  color:var(--primary);
+  border:0;
+  border-radius:10px;
+  padding:7px 13px;
+  font-size:22px;
+}
+.search{
+  margin-left:auto;
+  width:100%;
+  max-width:330px;
+  padding:11px 15px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  outline:none;
+}
+.layout{display:flex}
+.sidebar{
+  width:280px;
+  flex-shrink:0;
+  background:white;
+  height:calc(100vh - 70px);
+  position:sticky;
+  top:70px;
+  overflow-y:auto;
+  border-right:1px solid var(--border);
+  padding:20px 12px;
+  transition:.25s;
+}
+.sidebar.closed{
+  width:0;
+  padding:0;
+  overflow:hidden;
+}
+.sidebar h3{
+  padding:0 13px;
+  font-size:13px;
+  letter-spacing:1px;
+  color:var(--muted);
+}
+.nav-item{
+  width:100%;
+  display:block;
+  border:0;
+  background:transparent;
+  text-align:left;
+  padding:12px;
+  margin:3px 0;
+  border-radius:9px;
+  color:#475467;
+  font-size:14px;
+}
+.nav-item:hover,.nav-item.active{
+  background:#f0edff;
+  color:var(--primary);
+  font-weight:bold;
+}
+.main{
+  flex:1;
+  min-width:0;
+  max-width:1150px;
+  margin:auto;
+  padding:30px;
+}
+.hero{
+  background:linear-gradient(130deg,#5940c7,#957cf2);
+  color:white;
+  border-radius:24px;
+  padding:50px 42px;
+  position:relative;
+  overflow:hidden;
+}
+.hero h1{
+  font-size:clamp(30px,5vw,47px);
+  line-height:1.2;
+  margin:18px 0;
+}
+.hero p{
+  max-width:680px;
+  color:#f4f0ff;
+  font-size:16px;
+}
+.badge{
+  display:inline-block;
+  background:#ffffff2b;
+  border:1px solid #ffffff40;
+  border-radius:30px;
+  padding:6px 14px;
+  font-size:13px;
+}
+.hero-btn{
+  border:0;
+  background:white;
+  color:var(--primary);
+  padding:13px 22px;
+  font-weight:bold;
+  border-radius:10px;
+  margin-top:12px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin:25px 0;
+}
+.stat{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:23px;
+  text-align:center;
+}
+.stat strong{
+  display:block;
+  font-size:25px;
+  color:var(--primary);
+}
+.progress{
+  height:12px;
+  background:#e6e8f3;
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress-fill{
+  width:0;
+  height:100%;
+  background:var(--success);
+  transition:.3s;
+}
+.section-title{margin:35px 0 18px}
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:23px;
+}
+.card h3{margin-top:0}
+.lesson{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:30px;
+  margin:24px 0;
+  scroll-margin-top:90px;
+}
+.lesson h2{
+  font-size:25px;
+  line-height:1.4;
+  margin-top:0;
+}
+.lesson h3{
+  color:var(--primary);
+  margin-top:26px;
+}
+.example,.exercise,.tip{
+  padding:16px 19px;
+  border-radius:9px;
+  margin:20px 0;
+}
+.example{
+  background:#ecf9f2;
+  border-left:4px solid #20aa72;
+}
+.exercise{
+  background:#fff8e9;
+  border-left:4px solid #eba900;
+}
+.tip{
+  background:#f0efff;
+  border-left:4px solid var(--primary);
+}
+.complete{
+  background:var(--primary);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:11px 18px;
+  margin-top:12px;
+}
+.complete.done{background:var(--success)}
+.quiz{
+  background:white;
+  border:1px solid var(--border);
+  padding:28px;
+  border-radius:17px;
+  margin-top:25px;
+}
+.quiz label{display:block;margin:10px 0}
+.quiz button{
+  background:var(--primary);
+  color:white;
+  border:0;
+  padding:12px 20px;
+  border-radius:9px;
+}
+.footer{
+  text-align:center;
+  padding:35px 0;
+  color:var(--muted);
+}
+[hidden]{display:none!important}
+@media(max-width:750px){
+  .topbar{padding:0 12px;gap:9px}
+  .logo{font-size:16px}
+  .search{max-width:145px;font-size:12px}
+  .sidebar{
+    position:fixed;
+    top:70px;
+    left:0;
+    bottom:0;
+    height:auto;
+    z-index:90;
+    box-shadow:5px 0 20px #0002;
+  }
+  .sidebar.closed{
+    width:280px;
+    padding:20px 12px;
+    transform:translateX(-100%);
+  }
+  .main{padding:15px}
+  .hero{padding:32px 23px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats .stat:last-child{grid-column:1/-1}
+  .lesson{padding:20px}
+  .lesson h2{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle sidebar">☰</button>
+  <div class="logo">🌟 Skill Academy</div>
+  <input class="search" id="search" type="search"
+  placeholder="Search lessons..." aria-label="Search lessons">
+</header>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+  <h3>COURSE CONTENT</h3>
+  <nav id="courseNav"></nav>
+</aside>
+
+<main class="main">
+
+<section class="hero">
+  <span class="badge">Beginner to Advanced • Free Course</span>
+  <h1>Build Unshakable Confidence</h1>
+  <p>
+    Learn how to believe in yourself, overcome self-doubt,
+    communicate confidently, handle criticism, and develop
+    the courage to achieve your personal and professional goals.
+  </p>
+  <button class="hero-btn" id="startBtn">Start Learning →</button>
+</section>
+
+<div class="stats">
+  <div class="stat"><strong>15</strong>Course Modules</div>
+  <div class="stat"><strong>100%</strong>Beginner Friendly</div>
+  <div class="stat"><strong id="progressText">0%</strong>Completed</div>
+</div>
+
+<div class="progress">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<h2 class="section-title">What You Will Learn</h2>
+
+<div class="card-grid">
+  <div class="card">
+    <h3>💪 Self-Belief</h3>
+    <p>Learn to trust your abilities and recognize your strengths.</p>
+  </div>
+  <div class="card">
+    <h3>🧠 Positive Thinking</h3>
+    <p>Replace unhelpful thoughts with realistic and supportive thinking.</p>
+  </div>
+  <div class="card">
+    <h3>🎤 Communication</h3>
+    <p>Express your ideas clearly and speak with greater confidence.</p>
+  </div>
+  <div class="card">
+    <h3>🚀 Personal Growth</h3>
+    <p>Develop courage, learn from mistakes, and take meaningful action.</p>
+  </div>
+</div>
+
+<div id="lessons">
+
+<section class="lesson" id="module1">
+<h2>📘 Module 1: Introduction to Confidence</h2>
+
+<h3>1.1 What Is Confidence?</h3>
+<p>
+Confidence means trusting your ability to learn, make decisions,
+face challenges, and handle different situations.
+</p>
+
+<p>
+Being confident does not mean knowing everything or never feeling afraid.
+It means believing that you can try, learn, and improve.
+</p>
+
+<div class="example">
+<b>Real-Life Example:</b><br>
+A student feels nervous before giving a presentation.
+Instead of avoiding it, the student prepares, practices,
+and gives the presentation.
+That is an example of confident behavior.
+</div>
+
+<h3>1.2 Why Is Confidence Important?</h3>
+<ul>
+<li>Helps you express your opinions.</li>
+<li>Encourages you to try new opportunities.</li>
+<li>Supports better decision-making.</li>
+<li>Helps you respond to challenges.</li>
+<li>Improves your willingness to learn.</li>
+</ul>
+
+<h3>1.3 Confidence vs. Arrogance</h3>
+<p><b>Confidence:</b> I have strengths, and I can continue learning.</p>
+<p><b>Arrogance:</b> I am better than everyone and never need to improve.</p>
+
+<div class="exercise">
+<b>Practice Exercise:</b><br>
+Write five things you can already do well.
+They can be small skills, such as helping someone,
+learning software, or completing responsibilities.
+</div>
+</section>
+
+<section class="lesson" id="module2">
+<h2>🧠 Module 2: Understanding Yourself</h2>
+
+<h3>2.1 What Is Self-Awareness?</h3>
+<p>
+Self-awareness means understanding your thoughts,
+feelings, strengths, weaknesses, and behavior.
+</p>
+
+<h3>2.2 Identify Your Strengths</h3>
+<p>
+Think about activities that you enjoy or perform well.
+Your strengths may include creativity, patience,
+problem-solving, listening, or technical skills.
+</p>
+
+<div class="example">
+<b>Example:</b><br>
+You may feel nervous while speaking in public,
+but you are good at designing websites.
+Recognizing your design skills helps you see
+that you already have useful abilities.
+</div>
+
+<h3>2.3 Accept Areas for Improvement</h3>
+<p>
+Nobody is perfect. A weakness is not a permanent identity.
+It can be an area where you need more learning or practice.
+</p>
+
+<div class="exercise">
+<b>Assignment:</b>
+<ul>
+<li>Write five personal strengths.</li>
+<li>Write three skills you want to improve.</li>
+<li>Choose one skill to practice this week.</li>
+</ul>
+</div>
+</section>
+
+<section class="lesson" id="module3">
+<h2>💭 Module 3: Overcoming Self-Doubt</h2>
+
+<h3>3.1 What Is Self-Doubt?</h3>
+<p>
+Self-doubt happens when you question your abilities
+or worry that you cannot succeed.
+</p>
+
+<h3>3.2 Common Self-Doubting Thoughts</h3>
+<ul>
+<li>I am not good enough.</li>
+<li>Everyone is better than me.</li>
+<li>I will definitely fail.</li>
+<li>People will laugh at me.</li>
+</ul>
+
+<h3>3.3 Challenge Negative Predictions</h3>
+<p>
+Instead of automatically believing every negative thought,
+ask whether you have enough evidence to support it.
+</p>
+
+<div class="example">
+<b>Negative Thought:</b> I cannot learn programming.<br>
+<b>Balanced Thought:</b> Programming is difficult for me right now,
+but I can improve through practice.
+</div>
+
+<div class="tip">
+<b>Remember:</b> Confidence does not require pretending that everything is easy.
+It means responding to difficulties realistically.
+</div>
+
+<div class="exercise">
+<b>Practice:</b><br>
+Write three negative thoughts you sometimes have.
+Rewrite each one as a realistic, encouraging statement.
+</div>
+</section>
+
+<section class="lesson" id="module4">
+<h2>🎯 Module 4: Setting Confidence Goals</h2>
+
+<p>
+Confidence becomes easier to develop when you practice
+specific behaviors instead of only hoping to feel different.
+</p>
+
+<h3>4.1 Start with Small Goals</h3>
+<p>
+Choose activities that are challenging but manageable.
+</p>
+
+<div class="example">
+<b>Example:</b><br>
+Goal: Become comfortable speaking in a group.<br><br>
+Step 1: Speak for one minute alone.<br>
+Step 2: Practice with a trusted friend.<br>
+Step 3: Ask one question during a discussion.<br>
+Step 4: Give a short presentation.
+</div>
+
+<h3>4.2 Use SMART Goals</h3>
+<ul>
+<li><b>Specific:</b> Know what you want to improve.</li>
+<li><b>Measurable:</b> Track your actions.</li>
+<li><b>Achievable:</b> Choose realistic steps.</li>
+<li><b>Relevant:</b> Focus on meaningful growth.</li>
+<li><b>Time-bound:</b> Set a practice period.</li>
+</ul>
+
+<div class="exercise">
+<b>Assignment:</b><br>
+Create three confidence-building goals for the next 30 days.
+</div>
+</section>
+
+<section class="lesson" id="module5">
+<h2>🗣️ Module 5: Confident Communication</h2>
+
+<h3>5.1 Speak Clearly</h3>
+<p>
+Good communication means expressing your message
+in a way that others can understand.
+</p>
+
+<h3>5.2 Practical Communication Habits</h3>
+<ul>
+<li>Speak at a comfortable pace.</li>
+<li>Use simple and clear words.</li>
+<li>Listen without interrupting.</li>
+<li>Ask questions when something is unclear.</li>
+<li>Take a moment to organize your thoughts.</li>
+</ul>
+
+<div class="example">
+<b>Example:</b><br>
+Instead of saying, "Maybe my idea is stupid,"
+try saying, "I have an idea I would like to share."
+</div>
+
+<h3>5.3 Practice Introductions</h3>
+<p>
+Prepare a short introduction containing your name,
+interests, and one skill you are learning.
+</p>
+
+<div class="exercise">
+<b>Practice:</b><br>
+Record a one-minute introduction.
+Listen to it and identify one thing to improve.
+</div>
+</section>
+
+<section class="lesson" id="module6">
+<h2>🎤 Module 6: Public Speaking Confidence</h2>
+
+<p>
+Public speaking can feel uncomfortable,
+especially when you are still learning.
+Preparation and repeated practice can help.
+</p>
+
+<h3>6.1 Prepare Your Message</h3>
+<ol>
+<li>Choose a clear topic.</li>
+<li>Write three important points.</li>
+<li>Prepare a short introduction.</li>
+<li>Practice speaking aloud.</li>
+<li>End with a simple conclusion.</li>
+</ol>
+
+<h3>6.2 Managing Nervousness</h3>
+<ul>
+<li>Take slow, comfortable breaths.</li>
+<li>Practice before your presentation.</li>
+<li>Focus on sharing information rather than being perfect.</li>
+<li>Pause when you need time to think.</li>
+</ul>
+
+<div class="example">
+<b>Example:</b><br>
+Give a two-minute presentation explaining
+what HTML is and why people use it.
+</div>
+
+<div class="exercise">
+<b>Challenge:</b><br>
+Practice a short presentation three times.
+Notice one improvement after each attempt.
+</div>
+</section>
+
+<section class="lesson" id="module7">
+<h2>🤝 Module 7: Social Confidence</h2>
+
+<h3>7.1 Starting Conversations</h3>
+<p>
+You do not need impressive words to begin a conversation.
+A simple greeting or question is enough.
+</p>
+
+<h3>7.2 Easy Conversation Starters</h3>
+<ul>
+<li>Hello, how is your day going?</li>
+<li>What are you currently learning?</li>
+<li>How did you become interested in this topic?</li>
+<li>What do you enjoy doing in your free time?</li>
+</ul>
+
+<h3>7.3 Listening Builds Connection</h3>
+<p>
+Show interest by listening carefully,
+asking relevant questions, and respecting personal boundaries.
+</p>
+
+<div class="exercise">
+<b>Practice:</b><br>
+Start one friendly conversation this week.
+Focus on listening instead of trying to impress.
+</div>
+</section>
+
+<section class="lesson" id="module8">
+<h2>💪 Module 8: Positive Body Language</h2>
+
+<h3>8.1 What Is Body Language?</h3>
+<p>
+Body language includes posture, gestures,
+facial expressions, and eye contact.
+</p>
+
+<h3>8.2 Helpful Body Language Habits</h3>
+<ul>
+<li>Maintain a comfortable posture.</li>
+<li>Use natural gestures.</li>
+<li>Make appropriate eye contact.</li>
+<li>Keep your movements relaxed.</li>
+<li>Respect personal space.</li>
+</ul>
+
+<div class="tip">
+<b>Important:</b> Body language varies across people and cultures.
+There is no single posture or amount of eye contact that proves confidence.
+</div>
+
+<div class="example">
+<b>Example:</b><br>
+During an interview, sit comfortably,
+listen to the question, and answer at a steady pace.
+</div>
+
+<div class="exercise">
+<b>Practice:</b><br>
+Practice introducing yourself in front of a mirror.
+Focus on appearing natural rather than perfect.
+</div>
+</section>
+
+<section class="lesson" id="module9">
+<h2>🚀 Module 9: Facing Fear and Challenges</h2>
+
+<p>
+Confidence often grows when you learn
+that you can handle manageable challenges.
+</p>
+
+<h3>9.1 Understand Your Fear</h3>
+<p>
+Ask yourself what you are afraid might happen.
+Separate realistic concerns from imagined worst-case outcomes.
+</p>
+
+<h3>9.2 Take Gradual Steps</h3>
+<ol>
+<li>Identify a manageable challenge.</li>
+<li>Prepare for it.</li>
+<li>Take one small action.</li>
+<li>Reflect on what happened.</li>
+<li>Increase the challenge gradually.</li>
+</ol>
+
+<div class="example">
+<b>Example:</b><br>
+If speaking in meetings feels difficult,
+begin by preparing one question before the meeting.
+</div>
+
+<div class="exercise">
+<b>Assignment:</b><br>
+Choose one safe activity you have been avoiding
+and create a three-step practice plan.
+</div>
+</section>
+
+<section class="lesson" id="module10">
+<h2>🌱 Module 10: Growth Mindset</h2>
+
+<h3>10.1 What Is a Growth Mindset?</h3>
+<p>
+A growth mindset is the belief that abilities
+can develop through learning, effective strategies,
+feedback, and practice.
+</p>
+
+<h3>10.2 Learn from Mistakes</h3>
+<p>
+Mistakes can provide useful information
+about what needs improvement.
+</p>
+
+<div class="example">
+<b>Fixed Thinking:</b> I failed, so I am bad at this.<br>
+<b>Growth Thinking:</b> My approach did not work.
+What can I change next time?
+</div>
+
+<h3>10.3 Ask for Feedback</h3>
+<p>
+Request specific feedback from someone you trust.
+Use useful suggestions without treating criticism
+as a judgment of your personal worth.
+</p>
+
+<div class="exercise">
+<b>Practice:</b><br>
+Write about one mistake and three things you learned from it.
+</div>
+</section>
+
+<section class="lesson" id="module11">
+<h2>❤️ Module 11: Self-Respect and Self-Compassion</h2>
+
+<h3>11.1 Respect Yourself</h3>
+<p>
+Self-respect means recognizing that your needs,
+values, and boundaries matter.
+</p>
+
+<h3>11.2 Practice Self-Compassion</h3>
+<p>
+Self-compassion means treating yourself with understanding
+when you struggle or make mistakes.
+</p>
+
+<div class="example">
+<b>Harsh Response:</b> I made a mistake. I am useless.<br>
+<b>Compassionate Response:</b> I made a mistake.
+I can take responsibility and learn from it.
+</div>
+
+<h3>11.3 Set Healthy Boundaries</h3>
+<ul>
+<li>Express your needs respectfully.</li>
+<li>Say no when necessary.</li>
+<li>Avoid unnecessary comparisons.</li>
+<li>Make time for rest and personal interests.</li>
+</ul>
+
+<div class="exercise">
+<b>Practice:</b><br>
+Write three supportive statements you can use
+when something does not go as planned.
+</div>
+</section>
+
+<section class="lesson" id="module12">
+<h2>💼 Module 12: Professional Confidence</h2>
+
+<h3>12.1 Confidence at Work</h3>
+<p>
+Professional confidence means trusting your ability
+to contribute, learn, communicate, and handle responsibilities.
+</p>
+
+<h3>12.2 Interview Confidence</h3>
+<ul>
+<li>Research the role.</li>
+<li>Prepare examples of your skills.</li>
+<li>Practice common interview questions.</li>
+<li>Listen carefully before answering.</li>
+<li>Be honest about what you know.</li>
+</ul>
+
+<div class="example">
+<b>Interview Question:</b> Tell me about yourself.<br><br>
+<b>Sample Answer:</b> I am learning web development
+and enjoy creating useful websites.
+I have practiced HTML, CSS, and JavaScript,
+and I am interested in improving my technical skills.
+</div>
+
+<h3>12.3 Handling Feedback</h3>
+<p>
+Listen carefully, ask for clarification,
+and decide which suggestions can improve your work.
+</p>
+
+<div class="exercise">
+<b>Assignment:</b><br>
+Prepare and practice answers to five interview questions.
+</div>
+</section>
+
+<section class="lesson" id="module13">
+<h2>🧩 Module 13: Decision-Making Confidence</h2>
+
+<h3>13.1 Why Decisions Feel Difficult</h3>
+<p>
+You may hesitate because you fear mistakes,
+lack information, or want everyone to approve.
+</p>
+
+<h3>13.2 A Simple Decision Process</h3>
+<ol>
+<li>Define the decision.</li>
+<li>Identify available options.</li>
+<li>Consider the advantages and disadvantages.</li>
+<li>Collect important information.</li>
+<li>Choose a reasonable option.</li>
+<li>Review the outcome.</li>
+</ol>
+
+<div class="example">
+<b>Example:</b><br>
+You want to learn a programming language.
+Compare your goals, learning resources,
+and available time before making a choice.
+</div>
+
+<div class="tip">
+Confidence does not mean making every decision alone.
+Seeking advice can be a wise and confident action.
+</div>
+
+<div class="exercise">
+<b>Practice:</b><br>
+Choose one small decision and write down
+your reasons for selecting an option.
+</div>
+</section>
+
+<section class="lesson" id="module14">
+<h2>📈 Module 14: Building Daily Confidence Habits</h2>
+
+<p>
+Confidence-building is a continuous process.
+Small, repeated actions can help you develop useful skills.
+</p>
+
+<h3>Daily Confidence Routine</h3>
+<ul>
+<li><b>Morning:</b> Choose one achievable challenge.</li>
+<li><b>Afternoon:</b> Practice a useful skill.</li>
+<li><b>Evening:</b> Reflect on what went well.</li>
+<li><b>Before sleep:</b> Plan one small improvement for tomorrow.</li>
+</ul>
+
+<h3>Keep an Achievement Journal</h3>
+<p>
+Write down completed tasks, new skills,
+helpful feedback, and situations you handled well.
+</p>
+
+<div class="example">
+<b>Journal Entry:</b><br>
+Today I asked a question during a class.
+I felt nervous, but I spoke clearly enough
+to communicate my idea.
+</div>
+
+<div class="exercise">
+<b>Assignment:</b><br>
+Maintain a confidence journal for seven days.
+Record one useful action or lesson each day.
+</div>
+</section>
+
+<section class="lesson" id="module15">
+<h2>🏆 Module 15: Long-Term Confidence Development</h2>
+
+<h3>15.1 Confidence Is a Skill You Can Practice</h3>
+<p>
+Confidence may change across situations.
+You might feel confident while coding
+but less comfortable during public speaking.
+That is normal.
+</p>
+
+<h3>15.2 Create a Personal Development Plan</h3>
+<ol>
+<li>Choose two confidence-building skills.</li>
+<li>Set realistic practice goals.</li>
+<li>Schedule regular practice.</li>
+<li>Track meaningful actions.</li>
+<li>Review progress every week.</li>
+</ol>
+
+<h3>15.3 Handle Setbacks</h3>
+<p>
+One difficult experience does not erase your progress.
+Reflect, adjust your approach, and continue learning.
+</p>
+
+<div class="tip">
+<b>Final Lesson:</b><br>
+Confidence is not the absence of fear.
+It is the willingness to act thoughtfully,
+learn from experience, and respect yourself along the way.
+</div>
+
+<div class="exercise">
+<b>Final Assignment:</b><br>
+Write a 30-day confidence development plan
+with specific goals, weekly actions, and a review method.
+</div>
+</section>
+
+</div>
+
+<section class="lesson" id="finalProject">
+<h2>🎓 Final Project: 7-Day Confidence Challenge</h2>
+<p>Apply your learning through seven manageable activities.</p>
+
+<ol>
+<li><b>Day 1:</b> Identify five personal strengths.</li>
+<li><b>Day 2:</b> Challenge three negative thoughts.</li>
+<li><b>Day 3:</b> Practice a one-minute introduction.</li>
+<li><b>Day 4:</b> Start a friendly conversation.</li>
+<li><b>Day 5:</b> Complete one manageable challenge.</li>
+<li><b>Day 6:</b> Ask someone for constructive feedback.</li>
+<li><b>Day 7:</b> Review your progress and plan your next steps.</li>
+</ol>
+
+<div class="tip">
+<b>Project Goal:</b>
+Develop practical confidence through small actions,
+reflection, and consistent learning.
+</div>
+</section>
+
+<section class="quiz" id="quiz">
+<h2>📝 Final Knowledge Quiz</h2>
+<p>Test what you learned from the course.</p>
+<div id="quizQuestions"></div>
+<button id="submitQuiz">Check My Answers</button>
+<p id="quizResult" aria-live="polite"></p>
+</section>
+
+<footer class="footer">
+  🌟 Confidence Building Mastery<br>
+  Believe in Yourself • Keep Learning • Take Action
+</footer>
+
+</main>
+</div>
+
+<script>
+const titles=[
+"Introduction to Confidence",
+"Understanding Yourself",
+"Overcoming Self-Doubt",
+"Setting Confidence Goals",
+"Confident Communication",
+"Public Speaking Confidence",
+"Social Confidence",
+"Positive Body Language",
+"Facing Fear and Challenges",
+"Growth Mindset",
+"Self-Respect and Self-Compassion",
+"Professional Confidence",
+"Decision-Making Confidence",
+"Daily Confidence Habits",
+"Long-Term Confidence Development"
+];
+
+const sidebar=document.getElementById("sidebar");
+const nav=document.getElementById("courseNav");
+const lessons=[...document.querySelectorAll(".lesson[id^='module']")];
+
+let completed=new Set();
+
+try{
+ const saved=JSON.parse(localStorage.getItem("confidenceCourseProgress")||"[]");
+ if(Array.isArray(saved)){
+   completed=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=15));
+ }
+}catch(e){
+ completed=new Set();
+}
+
+function updateProgress(){
+ const percent=Math.round(completed.size/15*100);
+
+ document.getElementById("progressText").textContent=percent+"%";
+ document.getElementById("progressFill").style.width=percent+"%";
+
+ lessons.forEach((lesson,i)=>{
+   const btn=lesson.querySelector(".complete");
+   const done=completed.has(i+1);
+
+   if(btn){
+     btn.textContent=done?"✓ Completed":"Mark as Completed";
+     btn.classList.toggle("done",done);
+     btn.setAttribute("aria-pressed",String(done));
+   }
+ });
+
+ document.querySelectorAll(".nav-item[data-module]").forEach(btn=>{
+   const n=Number(btn.dataset.module);
+   btn.textContent=(completed.has(n)?"✓ ":"")+n+". "+titles[n-1];
+ });
+
+ try{
+   localStorage.setItem("confidenceCourseProgress",JSON.stringify([...completed]));
+ }catch(e){}
+}
+
+lessons.forEach((lesson,i)=>{
+ const n=i+1;
+
+ const link=document.createElement("button");
+ link.type="button";
+ link.className="nav-item";
+ link.dataset.module=n;
+ link.textContent=n+". "+titles[i];
+
+ link.addEventListener("click",()=>goTo(lesson.id));
+ nav.appendChild(link);
+
+ const complete=document.createElement("button");
+ complete.type="button";
+ complete.className="complete";
+
+ complete.addEventListener("click",()=>{
+   if(completed.has(n))completed.delete(n);
+   else completed.add(n);
+   updateProgress();
+ });
+
+ lesson.appendChild(complete);
+});
+
+function goTo(id){
+ const target=document.getElementById(id);
+ if(!target)return;
+
+ target.scrollIntoView({
+   behavior:"smooth",
+   block:"start"
+ });
+
+ if(window.innerWidth<=750){
+   sidebar.classList.add("closed");
+ }
+}
+
+document.getElementById("menuBtn").addEventListener("click",()=>{
+ sidebar.classList.toggle("closed");
+});
+
+document.getElementById("startBtn").addEventListener("click",()=>{
+ goTo("module1");
+});
+
+const search=document.getElementById("search");
+
+search.addEventListener("input",()=>{
+ const term=search.value.trim().toLowerCase();
+
+ lessons.forEach((lesson,i)=>{
+   const match=
+     titles[i].toLowerCase().includes(term)||
+     lesson.textContent.toLowerCase().includes(term);
+
+   lesson.hidden=!!term&&!match;
+
+   const navBtn=nav.querySelector(`[data-module="${i+1}"]`);
+   if(navBtn)navBtn.hidden=!!term&&!match;
+ });
+});
+
+search.addEventListener("keydown",e=>{
+ if(e.key==="Enter"){
+   const first=lessons.find(l=>!l.hidden);
+   if(first)goTo(first.id);
+ }
+});
+
+const questions=[
+ {
+  q:"What does confidence mean?",
+  a:["Knowing everything","Trusting your ability to learn and act","Never feeling nervous"],
+  correct:1
+ },
+ {
+  q:"What is self-awareness?",
+  a:["Understanding yourself","Ignoring weaknesses","Comparing yourself constantly"],
+  correct:0
+ },
+ {
+  q:"What can help reduce self-doubt?",
+  a:["Believing every negative thought","Avoiding challenges","Questioning unhelpful thoughts"],
+  correct:2
+ },
+ {
+  q:"What does the S in SMART mean?",
+  a:["Simple","Specific","Successful"],
+  correct:1
+ },
+ {
+  q:"Which habit supports good communication?",
+  a:["Listening carefully","Interrupting others","Speaking as quickly as possible"],
+  correct:0
+ },
+ {
+  q:"What is a useful public speaking strategy?",
+  a:["Avoid preparation","Practice your message","Memorize every possible question"],
+  correct:1
+ },
+ {
+  q:"What is a growth mindset?",
+  a:["Believing improvement is possible","Believing abilities never change","Avoiding feedback"],
+  correct:0
+ },
+ {
+  q:"How should you respond to a mistake?",
+  a:["Give up immediately","Treat it as proof of failure","Learn and adjust"],
+  correct:2
+ },
+ {
+  q:"What supports professional confidence?",
+  a:["Pretending to know everything","Preparation and honest communication","Ignoring feedback"],
+  correct:1
+ },
+ {
+  q:"What helps develop long-term confidence?",
+  a:["Consistent practice","Avoiding all challenges","Waiting until fear disappears"],
+  correct:0
+ }
+];
+
+const quizBox=document.getElementById("quizQuestions");
+
+questions.forEach((item,i)=>{
+ const group=document.createElement("fieldset");
+ group.style.cssText=
+ "border:0;border-bottom:1px solid #eee;padding:16px 0;margin:0";
+
+ const legend=document.createElement("legend");
+ legend.style.fontWeight="bold";
+ legend.textContent=(i+1)+". "+item.q;
+ group.appendChild(legend);
+
+ item.a.forEach((answer,j)=>{
+   const label=document.createElement("label");
+   const radio=document.createElement("input");
+
+   radio.type="radio";
+   radio.name="question"+i;
+   radio.value=j;
+
+   label.append(radio,document.createTextNode(" "+answer));
+   group.appendChild(label);
+ });
+
+ quizBox.appendChild(group);
+});
+
+document.getElementById("submitQuiz").addEventListener("click",()=>{
+ let score=0;
+ let answered=0;
+
+ questions.forEach((item,i)=>{
+   const checked=document.querySelector(
+     `input[name="question${i}"]:checked`
+   );
+
+   if(checked){
+     answered++;
+     if(Number(checked.value)===item.correct)score++;
+   }
+ });
+
+ const result=document.getElementById("quizResult");
+
+ if(answered<questions.length){
+   result.textContent=
+   `Please answer all ${questions.length} questions. You have answered ${answered}.`;
+   return;
+ }
+
+ result.textContent=
+ `Your Score: ${score}/${questions.length}. `+
+ (score>=8
+ ? "Excellent! You understand the key confidence-building concepts."
+ : score>=5
+ ? "Good effort! Review the lessons and try again."
+ : "Keep learning! Review the modules and retry.");
+});
+
+if(window.innerWidth<=750){
+ sidebar.classList.add("closed");
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>

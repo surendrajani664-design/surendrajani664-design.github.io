@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Goal Setting Mastery | Bilingual Course</title>
+<style>
+:root{
+ --p:#6250df;--p2:#9180ef;--ink:#19233b;
+ --muted:#64748b;--bg:#f5f7fc;--line:#e4e7f0;
+ --good:#16865e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--ink);
+ font:15px/1.75 Arial,"Noto Sans Devanagari",sans-serif
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,
+textarea:focus-visible,a:focus-visible{
+ outline:3px solid #aaa0fa;outline-offset:2px
+}
+.top{
+ height:70px;background:white;border-bottom:1px solid var(--line);
+ position:sticky;top:0;z-index:50;display:flex;
+ align-items:center;gap:12px;padding:0 20px
+}
+.brand{
+ font-size:19px;font-weight:800;color:var(--p);
+ white-space:nowrap
+}
+.icon{
+ border:0;background:#eeebff;color:var(--p);
+ padding:8px 13px;border-radius:9px
+}
+.search{
+ margin-left:auto;min-width:0;width:240px;padding:10px;
+ border:1px solid var(--line);border-radius:9px
+}
+.lang{
+ display:flex;gap:4px;background:#f0effa;
+ border-radius:10px;padding:4px
+}
+.lang button{
+ border:0;background:transparent;border-radius:7px;
+ padding:6px 9px;color:#514b76
+}
+.lang button.active{background:var(--p);color:white}
+.layout{display:flex}
+.side{
+ width:275px;flex-shrink:0;height:calc(100vh - 70px);
+ overflow:auto;position:sticky;top:70px;background:white;
+ border-right:1px solid var(--line);padding:18px 12px;
+ transition:.2s
+}
+.side.closed{width:0;padding:0;overflow:hidden}
+.side h3{
+ font-size:12px;letter-spacing:1px;
+ color:var(--muted);padding:0 12px
+}
+.nav{
+ display:block;width:100%;text-align:left;border:0;
+ background:transparent;padding:11px;border-radius:9px;
+ color:#475467
+}
+.nav:hover,.nav.active{
+ background:#eeebff;color:var(--p)
+}
+main{
+ flex:1;min-width:0;max-width:1120px;
+ margin:auto;padding:28px
+}
+.hero{
+ background:linear-gradient(125deg,#4939bf,#9380f1);
+ border-radius:23px;color:white;padding:45px 38px
+}
+.hero h1{
+ font-size:clamp(30px,5vw,46px);
+ line-height:1.2;margin:15px 0
+}
+.hero p{max-width:650px;color:#f3efff}
+.badge{
+ display:inline-block;background:#ffffff27;
+ border:1px solid #ffffff35;border-radius:30px;
+ padding:5px 13px
+}
+.hero button{
+ background:white;color:var(--p);border:0;
+ padding:12px 20px;border-radius:9px;font-weight:bold
+}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:14px;margin:23px 0
+}
+.stat,.card,.lesson,.project,.builder,.resources{
+ background:white;border:1px solid var(--line);
+ border-radius:16px;padding:24px
+}
+.stat{text-align:center}
+.stat strong{
+ display:block;color:var(--p);font-size:25px
+}
+.bar{
+ height:11px;background:#e4e7f2;
+ border-radius:20px;overflow:hidden
+}
+.fill{
+ height:100%;width:0;background:#20aa7b;
+ transition:.3s
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:15px
+}
+.card h3{margin-top:0}
+.lesson{margin:22px 0;scroll-margin-top:88px}
+.lesson h2{
+ font-size:24px;line-height:1.35;margin-top:0
+}
+.lesson h3{color:var(--p);margin-top:23px}
+.example,.task,.tip{
+ padding:15px 18px;margin:18px 0;border-radius:8px
+}
+.example{
+ background:#ebf8f1;border-left:4px solid #20a879
+}
+.task{
+ background:#fff8e8;border-left:4px solid #e5a500
+}
+.tip{
+ background:#f0efff;border-left:4px solid var(--p)
+}
+.donebtn,.primary{
+ border:0;background:var(--p);color:white;
+ border-radius:9px;padding:10px 17px;margin-top:12px
+}
+.donebtn.done{background:var(--good)}
+.builder,.project,.resources{
+ margin:23px 0;scroll-margin-top:88px
+}
+.field{margin:15px 0}
+.field label{display:block;font-weight:bold;margin-bottom:6px}
+.field input,.field textarea{
+ width:100%;padding:12px;border:1px solid var(--line);
+ border-radius:9px;background:white
+}
+.field textarea{min-height:85px;resize:vertical}
+.output{
+ background:#f0efff;padding:18px;border-radius:10px;
+ margin-top:18px;white-space:pre-wrap
+}
+a{color:var(--p);overflow-wrap:anywhere}
+footer{text-align:center;color:var(--muted);padding:28px}
+[hidden]{display:none!important}
+@media(max-width:760px){
+ .top{padding:0 9px;gap:6px}
+ .brand{font-size:14px}
+ .search{width:95px;font-size:12px}
+ .lang button{padding:5px 6px;font-size:12px}
+ .side{
+  position:fixed;left:0;top:70px;bottom:0;height:auto;
+  z-index:40;box-shadow:4px 0 20px #0002
+ }
+ .side.closed{
+  width:275px;padding:18px 12px;
+  transform:translateX(-100%)
+ }
+ main{padding:14px}
+ .hero{padding:30px 21px}
+ .stats{grid-template-columns:1fr 1fr}
+ .stats .stat:last-child{grid-column:1/-1}
+ .lesson{padding:19px}
+}
+</style>
+</head>
+
+<body>
+<header class="top">
+<button class="icon" id="menu" aria-label="Toggle menu">☰</button>
+<div class="brand">🎯 Skill Academy</div>
+<input class="search" id="search" type="search"
+placeholder="Search..." aria-label="Search course">
+<div class="lang" aria-label="Course language">
+<button id="enBtn" class="active" type="button">EN</button>
+<button id="hiBtn" type="button">हिंदी</button>
+</div>
+</header>
+
+<div class="layout">
+<aside class="side" id="side">
+<h3 id="navHeading">COURSE CONTENT</h3>
+<nav id="nav"></nav>
+</aside>
+
+<main>
+<section class="hero">
+<span class="badge" id="badge">
+Beginner to Advanced • Free Course
+</span>
+<h1 id="heroTitle">Master Goal Setting</h1>
+<p id="heroText">
+Learn how to set clear goals, build action plans,
+stay motivated and achieve meaningful results.
+</p>
+<button id="start">Start Learning →</button>
+</section>
+
+<div class="stats">
+<div class="stat">
+<strong>15</strong><span id="statModules">Modules</span>
+</div>
+<div class="stat">
+<strong>2</strong><span id="statLanguages">Languages</span>
+</div>
+<div class="stat">
+<strong id="percent">0%</strong>
+<span id="statComplete">Completed</span>
+</div>
+</div>
+
+<div class="bar"><div class="fill" id="fill"></div></div>
+
+<h2 id="learnTitle">What You Will Learn</h2>
+<div class="grid" id="cards"></div>
+
+<div id="lessons"></div>
+
+<section class="builder" id="builder">
+<h2 id="builderTitle"></h2>
+<p id="builderIntro"></p>
+
+<div class="field">
+<label id="goalLabel" for="goalInput"></label>
+<textarea id="goalInput"></textarea>
+</div>
+
+<div class="field">
+<label id="measureLabel" for="measureInput"></label>
+<input id="measureInput" type="text">
+</div>
+
+<div class="field">
+<label id="actionLabel" for="actionInput"></label>
+<textarea id="actionInput"></textarea>
+</div>
+
+<div class="field">
+<label id="reasonLabel" for="reasonInput"></label>
+<textarea id="reasonInput"></textarea>
+</div>
+
+<div class="field">
+<label id="dateLabel" for="dateInput"></label>
+<input id="dateInput" type="date">
+</div>
+
+<button class="primary" id="generateGoal"></button>
+<div class="output" id="goalOutput" aria-live="polite"></div>
+</section>
+
+<section class="project" id="project">
+<h2 id="projectTitle"></h2>
+<p id="projectIntro"></p>
+<ol id="projectSteps"></ol>
+</section>
+
+<section class="resources" id="resources">
+<h2 id="resourceTitle"></h2>
+<p id="resourceIntro"></p>
+<div id="resourceList"></div>
+</section>
+
+<footer id="footer"></footer>
+</main>
+</div>
+
+<script>
+const ui={
+en:{
+nav:"COURSE CONTENT",
+badge:"Beginner to Advanced • Free Course",
+hero:"Master Goal Setting",
+intro:"Learn how to set clear goals, build action plans, stay motivated and achieve meaningful results.",
+start:"Start Learning →",
+modules:"Modules",
+languages:"Languages",
+completed:"Completed",
+learn:"What You Will Learn",
+mark:"Mark as Completed",
+done:"✓ Completed",
+search:"Search lessons...",
+cards:[
+["🎯 Clear Goals","Understand what you want to achieve."],
+["📅 Action Planning","Turn large goals into smaller steps."],
+["🚀 Motivation","Build consistent habits and overcome obstacles."],
+["📊 Progress","Track results and improve your strategy."]
+],
+builder:"🛠️ Interactive SMART Goal Builder",
+builderIntro:"Create your own SMART goal using the fields below.",
+goalLabel:"Specific: What exactly do you want to achieve?",
+measureLabel:"Measurable: How will you measure success?",
+actionLabel:"Achievable: What practical steps will you take?",
+reasonLabel:"Relevant: Why is this goal important?",
+dateLabel:"Time-bound: When will you complete it?",
+generate:"Generate My SMART Goal",
+missing:"Please complete every field.",
+output:"Your SMART Goal",
+project:"🎓 Final Project: My 30-Day Goal Plan",
+projectIntro:"Choose one meaningful goal and prepare a practical plan.",
+steps:[
+"Write one clear SMART goal.",
+"Explain why this goal matters.",
+"Divide the goal into weekly milestones.",
+"Identify the resources and skills you need.",
+"Create a daily or weekly action schedule.",
+"Identify possible obstacles and backup plans.",
+"Track your progress.",
+"Review the results and plan improvements."
+],
+resources:"🔗 Real Learning and Research Resources",
+resourceIntro:"Explore these external learning and research websites. Some materials may require registration.",
+footer:"🎯 Goal Setting Mastery • Dream • Plan • Act • Achieve"
+},
+hi:{
+nav:"कोर्स के अध्याय",
+badge:"शुरुआत से एडवांस • फ्री कोर्स",
+hero:"लक्ष्य बनाना और हासिल करना सीखें",
+intro:"आसान हिंदी में लक्ष्य तय करना, योजना बनाना, प्रेरित रहना और अपनी प्रगति मापना सीखें।",
+start:"सीखना शुरू करें →",
+modules:"मॉड्यूल",
+languages:"भाषाएँ",
+completed:"पूरा हुआ",
+learn:"आप क्या सीखेंगे",
+mark:"अध्याय पूरा करें",
+done:"✓ पूरा हुआ",
+search:"अध्याय खोजें...",
+cards:[
+["🎯 स्पष्ट लक्ष्य","समझें कि आप क्या हासिल करना चाहते हैं।"],
+["📅 कार्य योजना","बड़े लक्ष्य को छोटे कामों में बाँटें।"],
+["🚀 प्रेरणा","अच्छी आदतें बनाएँ और बाधाओं से निपटें।"],
+["📊 प्रगति","नतीजे देखें और अपनी योजना सुधारें।"]
+],
+builder:"🛠️ अपना SMART लक्ष्य बनाएँ",
+builderIntro:"नीचे दी गई जानकारी भरकर अपना SMART लक्ष्य तैयार करें।",
+goalLabel:"Specific: आप क्या हासिल करना चाहते हैं?",
+measureLabel:"Measurable: सफलता कैसे मापेंगे?",
+actionLabel:"Achievable: कौन-से काम करेंगे?",
+reasonLabel:"Relevant: यह लक्ष्य क्यों जरूरी है?",
+dateLabel:"Time-bound: कब तक पूरा करेंगे?",
+generate:"मेरा SMART लक्ष्य बनाएँ",
+missing:"कृपया सभी जानकारी भरें।",
+output:"आपका SMART लक्ष्य",
+project:"🎓 अंतिम प्रोजेक्ट: मेरी 30 दिन की लक्ष्य योजना",
+projectIntro:"एक महत्वपूर्ण लक्ष्य चुनें और उसे पूरा करने की योजना बनाएँ।",
+steps:[
+"एक स्पष्ट SMART लक्ष्य लिखें।",
+"बताएँ कि यह लक्ष्य क्यों जरूरी है।",
+"लक्ष्य को साप्ताहिक चरणों में बाँटें।",
+"जरूरी संसाधन और कौशल पहचानें।",
+"रोजाना या साप्ताहिक कार्य योजना बनाएँ।",
+"संभावित बाधाएँ और दूसरी योजना सोचें।",
+"अपनी प्रगति दर्ज करें।",
+"परिणाम देखकर सुधार की योजना बनाएँ।"
+],
+resources:"🔗 असली लर्निंग और रिसर्च लिंक",
+resourceIntro:"इन वेबसाइटों पर अतिरिक्त जानकारी और सीखने की सामग्री मिलेगी। कुछ सामग्री के लिए लॉगिन जरूरी हो सकता है।",
+footer:"🎯 गोल सेटिंग मास्टरी • सोचें • योजना बनाएँ • काम करें • हासिल करें"
+}
+};
+
+const modules=[
+{
+en:[
+"Introduction to Goal Setting",
+"Goal setting means deciding what you want to achieve and creating a plan to reach it. A goal gives direction to your actions.",
+"Why Goals Matter",
+"Clear goals help you decide what deserves your time and attention. They also make it easier to notice progress.",
+"A student wants to become a web developer. Instead of only wishing, they decide to complete an HTML course and build a project.",
+"Write three things you want to achieve in the next year."
+],
+hi:[
+"लक्ष्य बनाने का परिचय",
+"गोल सेटिंग का मतलब है तय करना कि आप क्या हासिल करना चाहते हैं और उसके लिए योजना बनाना।",
+"लक्ष्य क्यों जरूरी हैं?",
+"स्पष्ट लक्ष्य बताते हैं कि समय और मेहनत कहाँ लगानी चाहिए। इससे प्रगति देखना भी आसान होता है।",
+"एक छात्र वेब डेवलपर बनना चाहता है। वह सिर्फ सोचने के बजाय HTML सीखने और प्रोजेक्ट बनाने का लक्ष्य रखता है।",
+"अगले एक साल में हासिल करने वाले तीन लक्ष्य लिखें।"
+]
+},
+{
+en:[
+"Understanding Different Types of Goals",
+"Goals can be personal, educational, professional, financial or related to health and relationships.",
+"Short-Term and Long-Term Goals",
+"Short-term goals focus on near-term results. Long-term goals describe larger achievements that may require several stages.",
+"Short-term: complete five lessons this week. Long-term: become capable of building complete websites.",
+"Write two short-term goals and two long-term goals."
+],
+hi:[
+"लक्ष्यों के प्रकार",
+"लक्ष्य पढ़ाई, करियर, पैसे, स्वास्थ्य, रिश्तों या व्यक्तिगत विकास से जुड़े हो सकते हैं।",
+"छोटे और बड़े लक्ष्य",
+"छोटे लक्ष्य जल्दी पूरे किए जाने वाले काम हैं। बड़े लक्ष्य हासिल करने के लिए कई चरणों की जरूरत हो सकती है।",
+"छोटा लक्ष्य: इस हफ्ते पाँच पाठ पूरे करना। बड़ा लक्ष्य: पूरी वेबसाइट बनाना सीखना।",
+"दो छोटे और दो लंबे समय के लक्ष्य लिखें।"
+]
+},
+{
+en:[
+"SMART Goal Setting",
+"SMART is a useful framework for making goals clear and actionable.",
+"The Five SMART Elements",
+"Specific means clear. Measurable means trackable. Achievable means realistic. Relevant means meaningful. Time-bound means having a deadline.",
+"Weak goal: Learn coding. SMART goal: Complete 20 HTML lessons and build one practice webpage within 30 days.",
+"Convert three vague goals into SMART goals."
+],
+hi:[
+"SMART लक्ष्य बनाना",
+"SMART एक आसान तरीका है जिससे लक्ष्य स्पष्ट और काम करने योग्य बनते हैं।",
+"SMART के पाँच भाग",
+"Specific: स्पष्ट। Measurable: मापने योग्य। Achievable: संभव। Relevant: महत्वपूर्ण। Time-bound: समय-सीमा वाला।",
+"कमजोर लक्ष्य: कोडिंग सीखना। SMART लक्ष्य: 30 दिनों में 20 HTML पाठ और एक प्रैक्टिस वेबपेज पूरा करना।",
+"तीन सामान्य लक्ष्यों को SMART लक्ष्य में बदलें।"
+]
+},
+{
+en:[
+"Self-Assessment and Personal Values",
+"Before choosing goals, understand your interests, abilities, available time and personal priorities.",
+"Choose Meaningful Goals",
+"A goal should matter to you rather than existing only because other people expect it.",
+"If you enjoy teaching, creating an educational website may be more meaningful than copying someone else's career plan.",
+"List five strengths, three interests and your top three priorities."
+],
+hi:[
+"खुद को समझना और अपनी प्राथमिकताएँ",
+"लक्ष्य चुनने से पहले अपनी रुचि, क्षमता, समय और जरूरतों को समझें।",
+"महत्वपूर्ण लक्ष्य चुनें",
+"लक्ष्य आपके लिए मायने रखना चाहिए, सिर्फ दूसरों को खुश करने के लिए नहीं।",
+"अगर आपको पढ़ाना पसंद है, तो शैक्षिक वेबसाइट बनाना आपके लिए महत्वपूर्ण लक्ष्य हो सकता है।",
+"पाँच ताकत, तीन रुचियाँ और तीन प्राथमिकताएँ लिखें।"
+]
+},
+{
+en:[
+"Creating a Clear Vision",
+"A vision describes the future you want to build. It helps connect individual goals to a larger purpose.",
+"Vision to Action",
+"Write your desired future, identify the skills needed and choose one practical next step.",
+"Vision: help beginners learn digital skills. Action: publish one beginner-friendly course page each week.",
+"Write a personal vision statement in two sentences."
+],
+hi:[
+"स्पष्ट विज़न बनाना",
+"विज़न बताता है कि आप भविष्य में क्या बनना या बनाना चाहते हैं।",
+"विज़न से काम तक",
+"अपना भविष्य लिखें, जरूरी कौशल पहचानें और पहला व्यावहारिक कदम चुनें।",
+"विज़न: शुरुआती छात्रों को डिजिटल स्किल सिखाना। काम: हर हफ्ते एक आसान कोर्स पेज बनाना।",
+"दो वाक्यों में अपना व्यक्तिगत विज़न लिखें।"
+]
+},
+{
+en:[
+"Breaking Big Goals into Small Steps",
+"Large goals may feel difficult. Breaking them into manageable tasks makes it easier to begin.",
+"Use Milestones",
+"Milestones are checkpoints that help you see whether your project is moving forward.",
+"Goal: launch a website. Steps: plan pages, write HTML, add CSS, test on mobile and publish.",
+"Break one large goal into at least five smaller tasks."
+],
+hi:[
+"बड़े लक्ष्य को छोटे कामों में बाँटना",
+"बड़े लक्ष्य मुश्किल लग सकते हैं। छोटे चरणों में बाँटने से शुरुआत आसान होती है।",
+"माइलस्टोन का उपयोग",
+"माइलस्टोन ऐसे पड़ाव हैं जिनसे पता चलता है कि काम आगे बढ़ रहा है या नहीं।",
+"लक्ष्य: वेबसाइट लॉन्च करना। चरण: पेज की योजना, HTML, CSS, मोबाइल टेस्ट और पब्लिश करना।",
+"एक बड़े लक्ष्य को कम से कम पाँच छोटे कामों में बाँटें।"
+]
+},
+{
+en:[
+"Prioritization",
+"Not every task has equal importance. Prioritization means deciding which activities deserve attention first.",
+"Important vs. Urgent",
+"Important tasks contribute to your goals. Urgent tasks need attention soon. Some tasks are both.",
+"If your website has a broken login form, fixing it may be more important than changing decorative colors.",
+"List ten tasks and identify the three most important."
+],
+hi:[
+"काम की प्राथमिकता तय करना",
+"हर काम बराबर जरूरी नहीं होता। प्राथमिकता तय करने का मतलब है पहले महत्वपूर्ण काम चुनना।",
+"जरूरी और तुरंत करने वाले काम",
+"महत्वपूर्ण काम लक्ष्य में मदद करते हैं। तुरंत वाले काम जल्दी ध्यान माँगते हैं। कुछ काम दोनों होते हैं।",
+"अगर वेबसाइट का लॉगिन खराब है, तो रंग बदलने से पहले उसे ठीक करना ज्यादा जरूरी हो सकता है।",
+"दस काम लिखें और तीन सबसे महत्वपूर्ण काम चुनें।"
+]
+},
+{
+en:[
+"Time Management for Goals",
+"A realistic schedule reserves time for important actions while leaving room for rest and unexpected events.",
+"Time Blocking",
+"Choose specific periods for studying, practice, projects and reviews.",
+"9:00–10:00 AM: learn JavaScript. 10:15–11:00 AM: practice examples.",
+"Create a daily schedule with two focused work sessions."
+],
+hi:[
+"लक्ष्य के लिए समय का प्रबंधन",
+"अच्छी समय-सारणी महत्वपूर्ण कामों के लिए समय रखती है और आराम की जगह भी छोड़ती है।",
+"टाइम ब्लॉकिंग",
+"पढ़ाई, अभ्यास, प्रोजेक्ट और समीक्षा के लिए अलग समय तय करें।",
+"सुबह 9 से 10: JavaScript सीखना। 10:15 से 11: उदाहरणों का अभ्यास।",
+"दो फोकस सेशन वाली दैनिक समय-सारणी बनाएँ।"
+]
+},
+{
+en:[
+"Building Productive Habits",
+"Habits are repeated actions. Small habits can support long-term goals when they are realistic and consistent.",
+"Start Small",
+"Connect a new habit to an existing routine and make it easy to repeat.",
+"After breakfast, spend 15 minutes practicing coding before checking social media.",
+"Choose one small habit to practice for seven days."
+],
+hi:[
+"अच्छी आदतें बनाना",
+"आदतें बार-बार किए जाने वाले काम हैं। छोटी और नियमित आदतें बड़े लक्ष्यों में मदद कर सकती हैं।",
+"छोटी शुरुआत करें",
+"नई आदत को अपनी पुरानी दिनचर्या से जोड़ें ताकि उसे दोहराना आसान हो।",
+"नाश्ते के बाद सोशल मीडिया देखने से पहले 15 मिनट कोडिंग करें।",
+"सात दिनों तक अभ्यास करने के लिए एक छोटी आदत चुनें।"
+]
+},
+{
+en:[
+"Overcoming Procrastination",
+"Procrastination means delaying a task even when completing it would be beneficial.",
+"Make Starting Easier",
+"Break difficult tasks into small actions, remove distractions and begin with a manageable step.",
+"Instead of 'Build the whole website today,' start with 'Create the homepage heading.'",
+"Identify one task you have delayed and complete its first step."
+],
+hi:[
+"टालमटोल से बचना",
+"प्रोक्रैस्टिनेशन का मतलब है जरूरी काम को बार-बार बाद के लिए टालना।",
+"शुरुआत आसान बनाएँ",
+"मुश्किल काम को छोटे चरणों में बाँटें, ध्यान भटकाने वाली चीजें हटाएँ और पहला कदम उठाएँ।",
+"'आज पूरी वेबसाइट बनानी है' के बजाय 'होमपेज का शीर्षक बनाना है' से शुरू करें।",
+"एक टाला हुआ काम चुनें और उसका पहला चरण पूरा करें।"
+]
+},
+{
+en:[
+"Motivation and Discipline",
+"Motivation may change from day to day. A practical routine can help you continue even when enthusiasm is low.",
+"Build Consistency",
+"Remember your reason, reduce unnecessary obstacles and recognize useful progress.",
+"You may not feel excited to study every day, but a manageable 20-minute session can keep you moving.",
+"Write your main reason for pursuing a goal and three ways to stay consistent."
+],
+hi:[
+"प्रेरणा और अनुशासन",
+"हर दिन एक जैसी प्रेरणा नहीं होती। व्यावहारिक दिनचर्या कम उत्साह में भी काम जारी रखने में मदद करती है।",
+"नियमितता बनाएँ",
+"अपना उद्देश्य याद रखें, बाधाएँ कम करें और छोटी प्रगति की सराहना करें।",
+"हर दिन पढ़ने का मन नहीं होगा, लेकिन 20 मिनट का आसान सेशन आपको आगे बढ़ा सकता है।",
+"लक्ष्य का मुख्य कारण और नियमित रहने के तीन तरीके लिखें।"
+]
+},
+{
+en:[
+"Tracking Progress",
+"Tracking means recording what you planned and what you actually completed.",
+"Measure Results",
+"Use milestones, completed tasks, practice hours or quality checks depending on your goal.",
+"If your target is 20 lessons and you finish 12, you have completed 60% of that lesson target.",
+"Create a weekly tracker with tasks, targets and actual results."
+],
+hi:[
+"अपनी प्रगति मापना",
+"प्रगति मापने का मतलब है योजना और पूरे हुए काम का रिकॉर्ड रखना।",
+"परिणाम देखें",
+"लक्ष्य के अनुसार माइलस्टोन, पूरे हुए काम, अभ्यास का समय या गुणवत्ता जाँचें।",
+"अगर लक्ष्य 20 पाठ का है और 12 पूरे हुए, तो पाठों का 60% लक्ष्य पूरा हुआ।",
+"काम, लक्ष्य और वास्तविक परिणाम वाला साप्ताहिक ट्रैकर बनाएँ।"
+]
+},
+{
+en:[
+"Handling Obstacles and Failure",
+"Unexpected problems are normal. A setback is information that can help you improve your approach.",
+"Prepare a Backup Plan",
+"Identify likely obstacles, decide what you can control and choose alternative actions.",
+"If internet access fails, use downloaded notes or practice offline until you can reconnect.",
+"Write three possible obstacles and one backup action for each."
+],
+hi:[
+"बाधाओं और असफलता से निपटना",
+"अचानक समस्याएँ आ सकती हैं। असफलता से आप अपनी योजना सुधारने के बारे में सीख सकते हैं।",
+"दूसरी योजना तैयार रखें",
+"संभावित बाधाएँ पहचानें, अपने नियंत्रण वाली चीजें देखें और वैकल्पिक काम तय करें।",
+"इंटरनेट बंद होने पर डाउनलोड किए नोट्स पढ़ें या ऑफलाइन अभ्यास करें।",
+"तीन बाधाएँ और हर बाधा के लिए एक दूसरी योजना लिखें।"
+]
+},
+{
+en:[
+"Reviewing and Adjusting Goals",
+"Goals should be reviewed when circumstances, resources or priorities change.",
+"Weekly Review",
+"Ask what worked, what did not work, what changed and what your next action should be.",
+"If a course is taking longer than expected, adjust the schedule rather than abandoning the entire goal.",
+"Review one current goal and write two improvements."
+],
+hi:[
+"लक्ष्यों की समीक्षा और सुधार",
+"परिस्थिति, संसाधन या प्राथमिकताएँ बदलने पर लक्ष्य की समीक्षा करना उपयोगी है।",
+"साप्ताहिक समीक्षा",
+"पूछें कि क्या अच्छा हुआ, क्या नहीं हुआ, क्या बदला और अगला कदम क्या है।",
+"अगर कोर्स उम्मीद से ज्यादा समय ले रहा है, तो पूरा लक्ष्य छोड़ने के बजाय समय-सारणी सुधारें।",
+"एक मौजूदा लक्ष्य की समीक्षा करें और दो सुधार लिखें।"
+]
+},
+{
+en:[
+"Advanced Goal Setting and Personal Growth",
+"Advanced goal setting connects long-term direction with short-term action, reflection and continuous learning.",
+"Create Your Personal System",
+"Choose meaningful goals, plan milestones, protect time, monitor results and revise your approach when needed.",
+"Yearly vision: become a skilled developer. Monthly milestone: finish a project. Weekly action: practice and test features.",
+"Create a 90-day plan with three monthly milestones and weekly actions."
+],
+hi:[
+"एडवांस गोल सेटिंग और व्यक्तिगत विकास",
+"एडवांस गोल सेटिंग में बड़े उद्देश्य को छोटे काम, समीक्षा और लगातार सीखने से जोड़ा जाता है।",
+"अपना लक्ष्य सिस्टम बनाएँ",
+"महत्वपूर्ण लक्ष्य चुनें, चरण बनाएँ, समय दें, परिणाम देखें और जरूरत पर योजना बदलें।",
+"साल का विज़न: अच्छा डेवलपर बनना। महीने का लक्ष्य: प्रोजेक्ट पूरा करना। हफ्ते का काम: अभ्यास और टेस्टिंग।",
+"तीन मासिक माइलस्टोन और साप्ताहिक कामों के साथ 90 दिन की योजना बनाएँ।"
+]
+}
+];
+
+const resources=[
+["MindTools: SMART Goals",
+"https://www.mindtools.com/a4wo118/smart-goals/"],
+["OpenLearn: Free Learning Resources",
+"https://www.open.edu/openlearn/"],
+["Our World in Data: Data Explorers",
+"https://ourworldindata.org/explorers"],
+["Open Government Data India",
+"https://www.data.gov.in/"]
+];
+
+let language="en";
+let completed=new Set();
+
+try{
+ const saved=JSON.parse(
+  localStorage.getItem("goalSettingProgressV1")||"[]"
+ );
+ if(Array.isArray(saved)){
+  completed=new Set(
+   saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=15)
+  );
+ }
+}catch(e){}
+
+const $=id=>document.getElementById(id);
+const side=$("side");
+
+function save(){
+ try{
+  localStorage.setItem(
+   "goalSettingProgressV1",
+   JSON.stringify([...completed])
+  );
+ }catch(e){}
+}
+
+function go(id){
+ const el=$(id);
+ if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+ if(innerWidth<=760)side.classList.add("closed");
+}
+
+function render(){
+ const t=ui[language];
+ document.documentElement.lang=language;
+
+ $("navHeading").textContent=t.nav;
+ $("badge").textContent=t.badge;
+ $("heroTitle").textContent=t.hero;
+ $("heroText").textContent=t.intro;
+ $("start").textContent=t.start;
+ $("statModules").textContent=t.modules;
+ $("statLanguages").textContent=t.languages;
+ $("statComplete").textContent=t.completed;
+ $("learnTitle").textContent=t.learn;
+ $("search").placeholder=t.search;
+
+ $("enBtn").classList.toggle("active",language==="en");
+ $("hiBtn").classList.toggle("active",language==="hi");
+
+ $("cards").replaceChildren();
+
+ t.cards.forEach(([title,text])=>{
+  const card=document.createElement("div");
+  card.className="card";
+
+  const h=document.createElement("h3");
+  h.textContent=title;
+
+  const p=document.createElement("p");
+  p.textContent=text;
+
+  card.append(h,p);
+  $("cards").append(card);
+ });
+
+ $("nav").replaceChildren();
+ $("lessons").replaceChildren();
+
+ modules.forEach((item,i)=>{
+  const [title,intro,sub,detail,example,task]=item[language];
+  const n=i+1;
+
+  const nav=document.createElement("button");
+  nav.type="button";
+  nav.className="nav";
+  nav.dataset.index=n;
+  nav.textContent=n+". "+title;
+  nav.addEventListener("click",()=>go("module"+n));
+  $("nav").append(nav);
+
+  const section=document.createElement("section");
+  section.className="lesson";
+  section.id="module"+n;
+
+  section.dataset.search=(
+   item.en.join(" ")+" "+item.hi.join(" ")
+  ).toLowerCase();
+
+  function element(tag,text){
+   const el=document.createElement(tag);
+   el.textContent=text;
+   return el;
+  }
+
+  section.append(
+   element("h2",
+    (language==="hi"?"मॉड्यूल ":"Module ")+n+": "+title
+   ),
+   element("p",intro),
+   element("h3",sub),
+   element("p",detail)
+  );
+
+  const ex=element(
+   "div",
+   (language==="hi"?"उदाहरण: ":"Example: ")+example
+  );
+  ex.className="example";
+
+  const practice=element(
+   "div",
+   (language==="hi"?"अभ्यास: ":"Practice: ")+task
+  );
+  practice.className="task";
+
+  const btn=element(
+   "button",
+   completed.has(n)?t.done:t.mark
+  );
+  btn.className="donebtn";
+  btn.type="button";
+
+  btn.addEventListener("click",()=>{
+   if(completed.has(n))completed.delete(n);
+   else completed.add(n);
+
+   save();
+   updateProgress();
+  });
+
+  section.append(ex,practice,btn);
+  $("lessons").append(section);
+ });
+
+ $("builderTitle").textContent=t.builder;
+ $("builderIntro").textContent=t.builderIntro;
+ $("goalLabel").textContent=t.goalLabel;
+ $("measureLabel").textContent=t.measureLabel;
+ $("actionLabel").textContent=t.actionLabel;
+ $("reasonLabel").textContent=t.reasonLabel;
+ $("dateLabel").textContent=t.dateLabel;
+ $("generateGoal").textContent=t.generate;
+
+ $("projectTitle").textContent=t.project;
+ $("projectIntro").textContent=t.projectIntro;
+
+ $("projectSteps").replaceChildren();
+
+ t.steps.forEach(s=>{
+  const li=document.createElement("li");
+  li.textContent=s;
+  $("projectSteps").append(li);
+ });
+
+ $("resourceTitle").textContent=t.resources;
+ $("resourceIntro").textContent=t.resourceIntro;
+
+ $("resourceList").replaceChildren();
+
+ resources.forEach(([name,url])=>{
+  const p=document.createElement("p");
+  const a=document.createElement("a");
+
+  a.href=url;
+  a.target="_blank";
+  a.rel="noopener noreferrer";
+  a.textContent=name+" ↗";
+
+  p.append(a);
+  $("resourceList").append(p);
+ });
+
+ $("footer").textContent=t.footer;
+
+ updateProgress();
+ filterLessons();
+}
+
+function updateProgress(){
+ const pct=Math.round(completed.size/15*100);
+
+ $("percent").textContent=pct+"%";
+ $("fill").style.width=pct+"%";
+
+ document.querySelectorAll(
+  ".lesson[id^='module']"
+ ).forEach((section,i)=>{
+  const n=i+1;
+  const done=completed.has(n);
+
+  const btn=section.querySelector(".donebtn");
+  btn.textContent=done
+   ?ui[language].done
+   :ui[language].mark;
+
+  btn.classList.toggle("done",done);
+  btn.setAttribute("aria-pressed",String(done));
+
+  const nav=document.querySelector(
+   `.nav[data-index="${n}"]`
+  );
+
+  nav.textContent=(done?"✓ ":"")+
+   n+". "+modules[i][language][0];
+ });
+}
+
+function filterLessons(){
+ const q=$("search").value.trim().toLowerCase();
+
+ document.querySelectorAll(
+  ".lesson[id^='module']"
+ ).forEach((section,i)=>{
+  const match=!q||section.dataset.search.includes(q);
+
+  section.hidden=!match;
+
+  document.querySelector(
+   `.nav[data-index="${i+1}"]`
+  ).hidden=!match;
+ });
+}
+
+$("search").addEventListener("input",filterLessons);
+
+$("search").addEventListener("keydown",e=>{
+ if(e.key==="Enter"){
+  const first=[
+   ...document.querySelectorAll(".lesson[id^='module']")
+  ].find(x=>!x.hidden);
+
+  if(first)go(first.id);
+ }
+});
+
+$("menu").addEventListener("click",()=>{
+ side.classList.toggle("closed");
+});
+
+$("start").addEventListener("click",()=>{
+ go("module1");
+});
+
+$("enBtn").addEventListener("click",()=>{
+ language="en";
+ render();
+});
+
+$("hiBtn").addEventListener("click",()=>{
+ language="hi";
+ render();
+});
+
+$("generateGoal").addEventListener("click",()=>{
+ const values=[
+  $("goalInput").value.trim(),
+  $("measureInput").value.trim(),
+  $("actionInput").value.trim(),
+  $("reasonInput").value.trim(),
+  $("dateInput").value
+ ];
+
+ const t=ui[language];
+
+ if(values.some(v=>!v)){
+  $("goalOutput").textContent=t.missing;
+  return;
+ }
+
+ const labels=language==="hi"
+ ?["लक्ष्य","सफलता का माप","कार्य योजना","महत्व","समय-सीमा"]
+ :["Goal","Success Measure","Action Plan","Why It Matters","Deadline"];
+
+ const lines=values.map(
+  (v,i)=>labels[i]+": "+v
+ );
+
+ $("goalOutput").textContent=
+  t.output+"\n\n"+lines.join("\n\n");
+});
+
+if(innerWidth<=760){
+ side.classList.add("closed");
+}
+
+render();
+</script>
+</body>
+</html>

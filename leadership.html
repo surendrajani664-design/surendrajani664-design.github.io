@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leadership Mastery | Bilingual Course</title>
+<style>
+:root{
+ --p:#6250df;--p2:#9180ef;--ink:#19233b;
+ --muted:#64748b;--bg:#f5f7fc;--line:#e4e7f0;
+ --good:#16865e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 Arial,"Noto Sans Devanagari",sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #aaa0fa;outline-offset:2px}
+.top{height:70px;background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:0 20px}
+.brand{font-size:19px;font-weight:800;color:var(--p);white-space:nowrap}
+.icon{border:0;background:#eeebff;color:var(--p);padding:8px 13px;border-radius:9px}
+.search{margin-left:auto;min-width:0;width:240px;padding:10px;border:1px solid var(--line);border-radius:9px}
+.lang{display:flex;gap:4px;background:#f0effa;border-radius:10px;padding:4px}
+.lang button{border:0;background:transparent;border-radius:7px;padding:6px 9px;color:#514b76}
+.lang button.active{background:var(--p);color:white}
+.layout{display:flex}
+.side{width:275px;flex-shrink:0;height:calc(100vh - 70px);overflow:auto;position:sticky;top:70px;background:white;border-right:1px solid var(--line);padding:18px 12px;transition:.2s}
+.side.closed{width:0;padding:0;overflow:hidden}
+.side h3{font-size:12px;letter-spacing:1px;color:var(--muted);padding:0 12px}
+.nav{display:block;width:100%;text-align:left;border:0;background:transparent;padding:11px;border-radius:9px;color:#475467}
+.nav:hover,.nav.active{background:#eeebff;color:var(--p)}
+main{flex:1;min-width:0;max-width:1120px;margin:auto;padding:28px}
+.hero{background:linear-gradient(125deg,#4939bf,#9380f1);border-radius:23px;color:white;padding:45px 38px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.2;margin:15px 0}
+.hero p{max-width:650px;color:#f3efff}
+.badge{display:inline-block;background:#ffffff27;border:1px solid #ffffff35;border-radius:30px;padding:5px 13px}
+.hero button{background:white;color:var(--p);border:0;padding:12px 20px;border-radius:9px;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:23px 0}
+.stat,.card,.lesson,.quiz,.project,.resources{background:white;border:1px solid var(--line);border-radius:16px;padding:24px}
+.stat{text-align:center}
+.stat strong{display:block;color:var(--p);font-size:25px}
+.bar{height:11px;background:#e4e7f2;border-radius:20px;overflow:hidden}
+.fill{height:100%;width:0;background:#20aa7b;transition:.3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card h3{margin-top:0}
+.lesson{margin:22px 0;scroll-margin-top:88px}
+.lesson h2{font-size:24px;line-height:1.35;margin-top:0}
+.lesson h3{color:var(--p);margin-top:23px}
+.example,.task,.tip{padding:15px 18px;margin:18px 0;border-radius:8px}
+.example{background:#ebf8f1;border-left:4px solid #20a879}
+.task{background:#fff8e8;border-left:4px solid #e5a500}
+.tip{background:#f0efff;border-left:4px solid var(--p)}
+.donebtn,.primary{border:0;background:var(--p);color:white;border-radius:9px;padding:10px 17px;margin-top:12px}
+.donebtn.done{background:var(--good)}
+a{color:var(--p);overflow-wrap:anywhere}
+.quiz,.project,.resources{margin:23px 0;scroll-margin-top:88px}
+.quiz fieldset{border:0;border-bottom:1px solid var(--line);padding:15px 0}
+.quiz legend{font-weight:bold}
+.quiz label{display:block;margin:8px 0}
+footer{text-align:center;color:var(--muted);padding:28px}
+[hidden]{display:none!important}
+@media(max-width:760px){
+ .top{padding:0 9px;gap:6px}
+ .brand{font-size:14px}
+ .search{width:95px;font-size:12px}
+ .lang button{padding:5px 6px;font-size:12px}
+ .side{position:fixed;left:0;top:70px;bottom:0;height:auto;z-index:40;box-shadow:4px 0 20px #0002}
+ .side.closed{width:275px;padding:18px 12px;transform:translateX(-100%)}
+ main{padding:14px}
+ .hero{padding:30px 21px}
+ .stats{grid-template-columns:1fr 1fr}
+ .stats .stat:last-child{grid-column:1/-1}
+ .lesson{padding:19px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+<button class="icon" id="menu" aria-label="Toggle menu">☰</button>
+<div class="brand">👑 Skill Academy</div>
+<input class="search" id="search" type="search" placeholder="Search..." aria-label="Search course">
+<div class="lang" aria-label="Course language">
+<button id="enBtn" class="active" type="button">EN</button>
+<button id="hiBtn" type="button">हिंदी</button>
+</div>
+</header>
+
+<div class="layout">
+<aside class="side" id="side">
+<h3 id="navHeading">COURSE CONTENT</h3>
+<nav id="nav"></nav>
+</aside>
+<main>
+<section class="hero">
+<span class="badge" id="badge">Beginner to Advanced • Free Course</span>
+<h1 id="heroTitle">Become a Better Leader</h1>
+<p id="heroText">Learn leadership step by step through simple explanations, practical examples, teamwork activities and real learning resources.</p>
+<button id="start">Start Learning →</button>
+</section>
+
+<div class="stats">
+<div class="stat"><strong>15</strong><span id="statModules">Modules</span></div>
+<div class="stat"><strong>2</strong><span id="statLanguages">Languages</span></div>
+<div class="stat"><strong id="percent">0%</strong><span id="statComplete">Completed</span></div>
+</div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+
+<h2 id="learnTitle">What You Will Learn</h2>
+<div class="grid" id="cards"></div>
+<div id="lessons"></div>
+
+<section class="project" id="project">
+<h2 id="projectTitle"></h2>
+<p id="projectIntro"></p>
+<ol id="projectSteps"></ol>
+</section>
+
+<section class="quiz" id="quiz">
+<h2 id="quizTitle"></h2>
+<p id="quizIntro"></p>
+<div id="questions"></div>
+<button class="primary" id="checkQuiz"></button>
+<p id="quizResult" aria-live="polite"></p>
+</section>
+
+<section class="resources" id="resources">
+<h2 id="resourceTitle"></h2>
+<p id="resourceIntro"></p>
+<div id="resourceList"></div>
+</section>
+<footer id="footer"></footer>
+</main>
+</div>
+
+<script>
+const ui={
+en:{
+nav:"COURSE CONTENT",badge:"Beginner to Advanced • Free Course",
+hero:"Become a Better Leader",
+intro:"Learn leadership step by step through simple explanations, practical examples, teamwork activities and real learning resources.",
+start:"Start Learning →",modules:"Modules",languages:"Languages",completed:"Completed",
+learn:"What You Will Learn",mark:"Mark as Completed",done:"✓ Completed",
+cards:[
+["🎯 Vision","Set clear goals and explain why they matter."],
+["🤝 Teamwork","Help people collaborate respectfully."],
+["🧠 Decisions","Make thoughtful choices using evidence."],
+["🌱 Growth","Support learning and continuous improvement."]
+],
+project:"🎓 Final Project: Lead a Small Team",
+projectIntro:"Imagine you are leading a team that must create a useful educational website. Prepare a simple leadership plan.",
+steps:[
+"Write a clear goal for the website.",
+"Identify the skills needed and divide responsibilities fairly.",
+"Create a realistic timeline and communication plan.",
+"Describe how you will handle disagreements.",
+"Choose three ways to measure progress.",
+"Collect team feedback and write improvements."
+],
+quiz:"📝 Leadership Knowledge Quiz",
+quizIntro:"Answer all questions and check your understanding.",
+check:"Check My Answers",unanswered:"Please answer all questions.",
+score:"Your score",great:"Excellent work!",review:"Review the lessons and try again.",
+resources:"🔗 Real Learning and Research Links",
+resourceIntro:"These links open genuine external learning and research websites. Some courses or reports may require sign-in.",
+footer:"👑 Leadership Mastery • Learn • Lead • Improve",
+search:"Search lessons..."
+},
+hi:{
+nav:"कोर्स के अध्याय",badge:"शुरुआत से एडवांस • फ्री कोर्स",
+hero:"एक बेहतर लीडर बनें",
+intro:"आसान हिंदी में नेतृत्व सीखें। उदाहरण, टीमवर्क अभ्यास और असली शैक्षिक स्रोतों की मदद से अपनी नेतृत्व क्षमता बढ़ाएँ।",
+start:"सीखना शुरू करें →",modules:"मॉड्यूल",languages:"भाषाएँ",completed:"पूरा हुआ",
+learn:"आप क्या सीखेंगे",mark:"अध्याय पूरा करें",done:"✓ पूरा हुआ",
+cards:[
+["🎯 लक्ष्य","स्पष्ट लक्ष्य बनाना और उनका महत्व समझाना।"],
+["🤝 टीमवर्क","लोगों को मिलकर काम करने में मदद करना।"],
+["🧠 निर्णय","तथ्यों के आधार पर सोच-समझकर फैसला लेना।"],
+["🌱 विकास","सीखने और सुधार करने में दूसरों की मदद करना।"]
+],
+project:"🎓 अंतिम प्रोजेक्ट: एक छोटी टीम का नेतृत्व",
+projectIntro:"कल्पना करें कि आपकी टीम को एक शैक्षिक वेबसाइट बनानी है। उसके लिए नेतृत्व की योजना तैयार करें।",
+steps:[
+"वेबसाइट का एक स्पष्ट लक्ष्य लिखें।",
+"ज़रूरी कौशल पहचानें और जिम्मेदारियाँ निष्पक्ष तरीके से बाँटें।",
+"समय-सीमा और बातचीत की योजना बनाएँ।",
+"मतभेद होने पर समाधान कैसे करेंगे, लिखें।",
+"प्रगति मापने के तीन तरीके चुनें।",
+"टीम से फीडबैक लें और सुधार लिखें।"
+],
+quiz:"📝 लीडरशिप क्विज़",
+quizIntro:"सभी सवालों के जवाब देकर अपनी समझ जाँचें।",
+check:"जवाब जाँचें",unanswered:"कृपया सभी सवालों के जवाब दें।",
+score:"आपका स्कोर",great:"बहुत बढ़िया!",review:"अध्याय दोबारा पढ़कर कोशिश करें।",
+resources:"🔗 असली लर्निंग और रिसर्च लिंक",
+resourceIntro:"ये लिंक वास्तविक शैक्षिक और रिसर्च वेबसाइटों पर ले जाते हैं। कुछ सामग्री के लिए लॉगिन ज़रूरी हो सकता है।",
+footer:"👑 लीडरशिप मास्टरी • सीखें • नेतृत्व करें • सुधारें",
+search:"अध्याय खोजें..."
+}
+};
+
+const modules=[
+{
+en:["Introduction to Leadership",
+"Leadership means helping people work toward a shared goal. A leader guides, listens, supports and takes responsibility.",
+"Leadership vs. Management","Management organizes tasks and resources. Leadership helps people understand direction and work together. One person can do both.",
+"A class leader asks classmates what they need, organizes a study group and makes sure everyone can participate.",
+"Write three qualities you admire in a leader and explain why."],
+hi:["नेतृत्व का परिचय",
+"लीडरशिप का मतलब है लोगों को एक साझा लक्ष्य की ओर साथ लेकर चलना। अच्छा लीडर मार्गदर्शन करता है, सुनता है, मदद करता है और जिम्मेदारी लेता है।",
+"लीडरशिप और मैनेजमेंट","मैनेजमेंट काम और संसाधनों को व्यवस्थित करता है। लीडरशिप लोगों को दिशा समझाकर साथ काम करने में मदद करती है। एक व्यक्ति दोनों कर सकता है।",
+"क्लास लीडर सबकी जरूरत सुनकर स्टडी ग्रुप बनाता है और सभी को भाग लेने का मौका देता है।",
+"एक अच्छे लीडर के तीन गुण लिखें और बताएँ वे क्यों ज़रूरी हैं।"]
+},
+{
+en:["Leadership Styles",
+"Different situations need different leadership approaches. No single style is always best.",
+"Common Styles","Democratic: involve the team in decisions. Directive: give clear instructions when needed. Coaching: help people develop skills. Delegative: allow capable members independence.",
+"A new learner may need clear instructions, while an experienced developer may work better with more independence.",
+"Choose two situations and explain which leadership style you would use."],
+hi:["लीडरशिप की शैलियाँ",
+"अलग परिस्थितियों में नेतृत्व करने के तरीके भी अलग हो सकते हैं। कोई एक तरीका हमेशा सबसे अच्छा नहीं होता।",
+"मुख्य शैलियाँ","लोकतांत्रिक: फैसले में टीम की राय लेना। निर्देशात्मक: जरूरत पर स्पष्ट निर्देश देना। कोचिंग: लोगों को सीखने में मदद करना। डेलीगेटिव: अनुभवी लोगों को स्वतंत्रता देना।",
+"नए विद्यार्थी को स्पष्ट निर्देश चाहिए हो सकते हैं, जबकि अनुभवी डेवलपर को अधिक स्वतंत्रता उपयोगी लग सकती है।",
+"दो परिस्थितियाँ चुनें और बताएँ कि कौन-सी नेतृत्व शैली अपनाएँगे।"]
+},
+{
+en:["Self-Awareness and Values",
+"Before leading others, understand your strengths, weaknesses, values and habits.",
+"Lead by Example","Keep promises, admit mistakes and behave the way you expect others to behave.",
+"If you expect punctuality, attend your own team meetings on time.",
+"List three strengths, two areas to improve and three personal values."],
+hi:["खुद को समझना और मूल्य",
+"दूसरों का नेतृत्व करने से पहले अपनी ताकत, कमियाँ, मूल्य और आदतें समझें।",
+"उदाहरण बनकर नेतृत्व करें","वादे पूरे करें, गलती मानें और दूसरों से जिस व्यवहार की उम्मीद करते हैं, वैसा खुद करें।",
+"अगर आप टीम से समय पर आने को कहते हैं, तो खुद भी मीटिंग में समय पर पहुँचें।",
+"तीन ताकत, सुधार के दो क्षेत्र और अपने तीन मूल्य लिखें।"]
+},
+{
+en:["Vision and Goal Setting",
+"A vision describes the future you want to create. Goals turn that vision into practical actions.",
+"SMART Goals","Make goals specific, measurable, achievable, relevant and time-bound.",
+"Vision: make learning accessible. Goal: publish five beginner-friendly lessons this month.",
+"Write one team vision and two SMART goals."],
+hi:["विज़न और लक्ष्य बनाना",
+"विज़न बताता है कि आप भविष्य में क्या बनाना चाहते हैं। लक्ष्य उस सोच को वास्तविक काम में बदलते हैं।",
+"SMART लक्ष्य","लक्ष्य स्पष्ट, मापने योग्य, संभव, प्रासंगिक और समय-सीमा वाले बनाएँ।",
+"विज़न: पढ़ाई आसान बनाना। लक्ष्य: इस महीने शुरुआती छात्रों के लिए पाँच पाठ प्रकाशित करना।",
+"टीम का एक विज़न और दो SMART लक्ष्य लिखें।"]
+},
+{
+en:["Communication Skills",
+"A leader explains expectations clearly and checks whether everyone understands.",
+"Active Listening","Let others finish, ask questions, summarize what you heard and avoid unnecessary interruptions.",
+"A teammate says a deadline is difficult. Instead of blaming them, ask which task is blocking progress.",
+"Practice a two-minute conversation in which you listen and summarize the other person's concern."],
+hi:["बातचीत करने की कला",
+"लीडर को काम की उम्मीदें स्पष्ट बतानी चाहिए और देखना चाहिए कि सब समझ रहे हैं या नहीं।",
+"ध्यान से सुनना","दूसरे की बात पूरी सुनें, सवाल पूछें, सुनी हुई बात दोहराकर पुष्टि करें और बीच में न टोकें।",
+"टीम का सदस्य कहता है कि डेडलाइन मुश्किल है। डाँटने के बजाय पूछें कि कौन-सा काम अटका है।",
+"दो मिनट की बातचीत करें और सामने वाले की परेशानी अपने शब्दों में समझाएँ।"]
+},
+{
+en:["Emotional Intelligence",
+"Emotional intelligence includes noticing emotions, managing your reactions and responding thoughtfully to others.",
+"Stay Calm Under Pressure","Pause before reacting, ask for facts and choose respectful words.",
+"A project fails a test. Instead of shouting, the leader asks what happened and what can be improved.",
+"Recall a stressful moment and write a calmer response you could use next time."],
+hi:["भावनात्मक समझ",
+"इमोशनल इंटेलिजेंस का मतलब अपनी और दूसरों की भावनाओं को पहचानना और सोच-समझकर प्रतिक्रिया देना है।",
+"दबाव में शांत रहना","तुरंत प्रतिक्रिया देने से पहले रुकें, तथ्य पूछें और सम्मानजनक शब्द चुनें।",
+"प्रोजेक्ट टेस्ट में फेल होता है। लीडर चिल्लाने के बजाय कारण और सुधार पूछता है।",
+"किसी तनावपूर्ण स्थिति को याद करें और अगली बार बेहतर प्रतिक्रिया लिखें।"]
+},
+{
+en:["Team Building and Trust",
+"Trust develops when people experience honesty, fairness, reliability and respect.",
+"Create a Healthy Team","Agree on responsibilities, invite ideas, recognize contributions and address problems openly.",
+"A leader gives every team member a chance to share ideas during a planning meeting.",
+"Design three simple team rules that encourage trust and inclusion."],
+hi:["टीम बनाना और भरोसा",
+"ईमानदारी, निष्पक्षता, भरोसेमंद व्यवहार और सम्मान से टीम में विश्वास बन सकता है।",
+"अच्छी टीम का माहौल","जिम्मेदारियाँ स्पष्ट करें, विचार सुनें, योगदान की सराहना करें और समस्याओं पर खुलकर बात करें।",
+"लीडर योजना बनाते समय टीम के हर सदस्य को अपनी राय रखने का मौका देता है।",
+"भरोसा और सहभागिता बढ़ाने वाले टीम के तीन नियम बनाएँ।"]
+},
+{
+en:["Decision Making",
+"Leaders often choose between several possible actions. Good decisions consider evidence, risks and people affected.",
+"A Simple Decision Process","Define the issue, collect facts, compare options, decide, communicate and review.",
+"Before choosing a website feature, compare user needs, development effort and accessibility.",
+"Compare two solutions to one team problem and explain your choice."],
+hi:["फैसला लेना",
+"लीडर को कई विकल्पों में से चुनना पड़ता है। अच्छे फैसले में तथ्य, जोखिम और प्रभावित लोगों का ध्यान रखा जाता है।",
+"फैसले के आसान चरण","समस्या समझें, तथ्य जुटाएँ, विकल्प तुलना करें, निर्णय लें, बताएँ और परिणाम देखें।",
+"वेबसाइट फीचर चुनने से पहले यूज़र की जरूरत, मेहनत और एक्सेसिबिलिटी की तुलना करें।",
+"टीम की एक समस्या के दो समाधान तुलना करके अपना फैसला समझाएँ।"]
+},
+{
+en:["Delegation and Accountability",
+"Delegation means assigning suitable responsibilities while keeping expectations and support clear.",
+"How to Delegate","Explain the outcome, choose the right person, agree on deadlines, provide resources and review progress.",
+"A designer handles the course layout while a developer implements the search feature.",
+"Divide a small project into four tasks and assign imaginary roles."],
+hi:["काम बाँटना और जवाबदेही",
+"डेलीगेशन का मतलब सही व्यक्ति को काम देना और लक्ष्य, मदद तथा अपेक्षाएँ स्पष्ट रखना है।",
+"काम कैसे बाँटें","नतीजा समझाएँ, सही व्यक्ति चुनें, समय तय करें, संसाधन दें और प्रगति देखें।",
+"डिज़ाइनर कोर्स लेआउट बनाता है और डेवलपर सर्च फीचर तैयार करता है।",
+"एक छोटे प्रोजेक्ट को चार कामों में बाँटकर भूमिकाएँ तय करें।"]
+},
+{
+en:["Motivation and Feedback",
+"Leaders can support motivation by making goals meaningful, recognizing effort and giving useful feedback.",
+"Helpful Feedback","Describe the specific behavior, explain its effect and suggest a next step without insulting the person.",
+"Instead of 'Your work is bad,' say 'The mobile menu overlaps the title. Let's adjust its spacing.'",
+"Write one appreciative message and one constructive feedback message."],
+hi:["प्रेरणा और फीडबैक",
+"लीडर स्पष्ट उद्देश्य, प्रयास की सराहना और उपयोगी फीडबैक से टीम को प्रेरित कर सकता है।",
+"अच्छा फीडबैक","खास व्यवहार बताएँ, उसका असर समझाएँ और व्यक्ति का अपमान किए बिना अगला कदम सुझाएँ।",
+"'तुम्हारा काम खराब है' के बजाय कहें 'मोबाइल मेन्यू शीर्षक पर आ रहा है। इसकी स्पेसिंग ठीक करें।'",
+"एक प्रशंसा संदेश और एक सुधार वाला फीडबैक संदेश लिखें।"]
+},
+{
+en:["Conflict Resolution",
+"Conflict happens when people disagree about goals, methods or responsibilities. Address the issue without attacking people.",
+"Resolve Disagreements","Listen to each side, identify shared interests, agree on a fair action and follow up.",
+"Two members disagree on colors. Compare accessibility and user feedback rather than arguing personally.",
+"Write a respectful response to a disagreement between two teammates."],
+hi:["मतभेद सुलझाना",
+"लक्ष्य, तरीका या जिम्मेदारी को लेकर लोगों में मतभेद हो सकते हैं। व्यक्ति पर हमला किए बिना मुद्दा सुलझाएँ।",
+"विवाद कैसे सुलझाएँ","दोनों पक्ष सुनें, साझा उद्देश्य पहचानें, निष्पक्ष समाधान तय करें और बाद में परिणाम देखें।",
+"दो सदस्य रंगों पर असहमत हैं। व्यक्तिगत बहस के बजाय एक्सेसिबिलिटी और यूज़र फीडबैक देखें।",
+"दो साथियों के मतभेद के लिए सम्मानजनक जवाब लिखें।"]
+},
+{
+en:["Ethical and Inclusive Leadership",
+"Ethical leadership means making honest, fair and responsible choices. Inclusive leadership makes space for different perspectives.",
+"Practical Habits","Avoid favoritism, protect private information, explain decisions and consider accessibility.",
+"A leader checks whether a course website works for learners using a keyboard or screen reader.",
+"Write a short code of conduct for a student team."],
+hi:["नैतिक और समावेशी नेतृत्व",
+"नैतिक नेतृत्व में ईमानदार, निष्पक्ष और जिम्मेदार फैसले शामिल हैं। समावेशी नेतृत्व में अलग-अलग लोगों की बात सुनी जाती है।",
+"व्यावहारिक आदतें","पक्षपात न करें, निजी जानकारी सुरक्षित रखें, फैसले समझाएँ और एक्सेसिबिलिटी का ध्यान रखें।",
+"लीडर जाँचता है कि वेबसाइट कीबोर्ड या स्क्रीन रीडर इस्तेमाल करने वाले छात्रों के लिए भी उपयोगी है।",
+"छात्रों की टीम के लिए छोटा आचार-संहिता लिखें।"]
+},
+{
+en:["Leading Change and Innovation",
+"Change can create uncertainty. Leaders should explain the reason for change and invite questions.",
+"Introduce Change Carefully","Explain the need, test on a small scale, provide support, gather feedback and improve.",
+"A team introduces a new chat system. The leader explains its purpose, tests it and gathers user feedback.",
+"Plan how you would introduce one new feature to your website team."],
+hi:["बदलाव और नए विचारों का नेतृत्व",
+"बदलाव से अनिश्चितता हो सकती है। लीडर को बदलाव का कारण बताना और सवाल सुनना चाहिए।",
+"बदलाव कैसे लाएँ","जरूरत समझाएँ, छोटे स्तर पर टेस्ट करें, मदद दें, फीडबैक लें और सुधार करें।",
+"टीम नया चैट सिस्टम जोड़ती है। लीडर उसका उद्देश्य बताता है, टेस्ट करता है और यूज़र फीडबैक लेता है।",
+"अपनी वेबसाइट टीम में नया फीचर लाने की योजना बनाएँ।"]
+},
+{
+en:["Leading Projects and Measuring Results",
+"Leadership includes coordinating tasks and checking whether the team is moving toward its goal.",
+"Measure Meaningful Progress","Track completed milestones, quality, user feedback and unresolved issues rather than activity alone.",
+"A course team checks whether lessons are published, links work and students can navigate on mobile.",
+"Create a weekly project checklist with five measurable outcomes."],
+hi:["प्रोजेक्ट का नेतृत्व और परिणाम मापना",
+"लीडरशिप में काम व्यवस्थित करना और देखना शामिल है कि टीम लक्ष्य की ओर बढ़ रही है या नहीं।",
+"सही प्रगति मापें","सिर्फ व्यस्तता नहीं, पूरे हुए चरण, गुणवत्ता, यूज़र फीडबैक और बाकी समस्याएँ देखें।",
+"कोर्स टीम जाँचती है कि पाठ प्रकाशित हैं, लिंक चलते हैं और मोबाइल पर नेविगेशन आसान है।",
+"पाँच मापने योग्य परिणामों वाली साप्ताहिक प्रोजेक्ट चेकलिस्ट बनाएँ।"]
+},
+{
+en:["Personal Leadership Development",
+"Leadership develops through practice, feedback, reflection and adapting to new situations.",
+"Your 30-Day Plan","Choose one skill, practice it weekly, ask for feedback and review what changed.",
+"Week 1: listening. Week 2: clear goals. Week 3: delegation. Week 4: feedback and reflection.",
+"Create a 30-day leadership improvement plan with weekly actions."],
+hi:["अपनी लीडरशिप का विकास",
+"अभ्यास, फीडबैक, आत्मचिंतन और नई परिस्थितियों से सीखकर नेतृत्व कौशल विकसित किया जा सकता है।",
+"आपकी 30 दिन की योजना","एक कौशल चुनें, हर हफ्ते अभ्यास करें, फीडबैक लें और बदलाव देखें।",
+"हफ्ता 1: सुनना। हफ्ता 2: लक्ष्य। हफ्ता 3: काम बाँटना। हफ्ता 4: फीडबैक और समीक्षा।",
+"साप्ताहिक गतिविधियों के साथ 30 दिन की नेतृत्व सुधार योजना बनाएँ।"]
+}
+];
+
+const resources=[
+["The Leadership Challenge: Five Practices","https://www.leadershipchallenge.com/five-practices"],
+["CIPD: Leadership Research and Guides","https://www.cipd.org/uk/topics/leadership/"],
+["CIPD: Performance Management","https://www.cipd.org/uk/knowledge/factsheets/performance-factsheet/"],
+["Open University: Leadership and Followership","https://www.open.edu/openlearn/education-development/learning/leadership-and-followership/"],
+["Open Government Data India","https://www.data.gov.in/"]
+];
+
+const quizData=[
+{
+en:["What is a leader's main responsibility?",["Control every detail","Help people reach shared goals","Avoid feedback"],1],
+hi:["लीडर की मुख्य जिम्मेदारी क्या है?",["हर चीज नियंत्रित करना","लोगों को साझा लक्ष्य तक पहुँचने में मदद करना","फीडबैक से बचना"],1]
+},
+{
+en:["Which action builds trust?",["Keeping promises","Hiding mistakes","Showing favoritism"],0],
+hi:["किस काम से भरोसा बनता है?",["वादे पूरे करना","गलतियाँ छिपाना","पक्षपात करना"],0]
+},
+{
+en:["What is active listening?",["Interrupting quickly","Only waiting to speak","Understanding the other person's message"],2],
+hi:["ध्यान से सुनने का क्या मतलब है?",["बीच में टोकना","सिर्फ अपनी बारी का इंतजार","सामने वाले की बात समझना"],2]
+},
+{
+en:["What is delegation?",["Assigning responsibilities clearly","Avoiding all responsibility","Giving tasks without guidance"],0],
+hi:["डेलीगेशन क्या है?",["जिम्मेदारियाँ स्पष्ट रूप से बाँटना","हर जिम्मेदारी से बचना","बिना मार्गदर्शन काम देना"],0]
+},
+{
+en:["What makes feedback useful?",["Personal insults","Specific and respectful suggestions","Unclear criticism"],1],
+hi:["कौन-सा फीडबैक उपयोगी है?",["व्यक्तिगत अपमान","स्पष्ट और सम्मानजनक सुझाव","अस्पष्ट आलोचना"],1]
+}
+];
+
+let language="en";
+let completed=new Set();
+try{
+ const saved=JSON.parse(localStorage.getItem("leadershipProgressV1")||"[]");
+ if(Array.isArray(saved))completed=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=15));
+}catch(e){}
+
+const $=id=>document.getElementById(id);
+const side=$("side");
+
+function save(){
+ try{localStorage.setItem("leadershipProgressV1",JSON.stringify([...completed]));}catch(e){}
+}
+function go(id){
+ const el=$(id);
+ if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+ if(innerWidth<=760)side.classList.add("closed");
+}
+function render(){
+ const t=ui[language];
+ document.documentElement.lang=language;
+ $("navHeading").textContent=t.nav;
+ $("badge").textContent=t.badge;
+ $("heroTitle").textContent=t.hero;
+ $("heroText").textContent=t.intro;
+ $("start").textContent=t.start;
+ $("statModules").textContent=t.modules;
+ $("statLanguages").textContent=t.languages;
+ $("statComplete").textContent=t.completed;
+ $("learnTitle").textContent=t.learn;
+ $("search").placeholder=t.search;
+ $("enBtn").classList.toggle("active",language==="en");
+ $("hiBtn").classList.toggle("active",language==="hi");
+
+ $("cards").replaceChildren();
+ t.cards.forEach(([title,text])=>{
+  const c=document.createElement("div");c.className="card";
+  const h=document.createElement("h3");h.textContent=title;
+  const p=document.createElement("p");p.textContent=text;
+  c.append(h,p);$("cards").append(c);
+ });
+
+ $("nav").replaceChildren();
+ $("lessons").replaceChildren();
+ modules.forEach((item,i)=>{
+  const [title,intro,sub,detail,example,task]=item[language];
+  const n=i+1;
+  const nav=document.createElement("button");
+  nav.type="button";nav.className="nav";
+  nav.dataset.index=n;
+  nav.textContent=(completed.has(n)?"✓ ":"")+n+". "+title;
+  nav.addEventListener("click",()=>go("module"+n));
+  $("nav").append(nav);
+
+  const section=document.createElement("section");
+  section.className="lesson";section.id="module"+n;
+  section.dataset.search=(item.en.join(" ")+" "+item.hi.join(" ")).toLowerCase();
+
+  function element(tag,text){
+   const el=document.createElement(tag);el.textContent=text;return el;
+  }
+  section.append(
+   element("h2",(language==="hi"?"मॉड्यूल ":"Module ")+n+": "+title),
+   element("p",intro),
+   element("h3",sub),
+   element("p",detail)
+  );
+  const ex=element("div",(language==="hi"?"उदाहरण: ":"Example: ")+example);
+  ex.className="example";
+  const practice=element("div",(language==="hi"?"अभ्यास: ":"Practice: ")+task);
+  practice.className="task";
+  const btn=element("button",completed.has(n)?t.done:t.mark);
+  btn.className="donebtn"+(completed.has(n)?" done":"");
+  btn.type="button";
+  btn.setAttribute("aria-pressed",String(completed.has(n)));
+  btn.addEventListener("click",()=>{
+   if(completed.has(n))completed.delete(n);else completed.add(n);
+   save();updateProgress();
+  });
+  section.append(ex,practice,btn);
+  $("lessons").append(section);
+ });
+
+ $("projectTitle").textContent=t.project;
+ $("projectIntro").textContent=t.projectIntro;
+ $("projectSteps").replaceChildren();
+ t.steps.forEach(s=>{
+  const li=document.createElement("li");li.textContent=s;$("projectSteps").append(li);
+ });
+
+ $("quizTitle").textContent=t.quiz;
+ $("quizIntro").textContent=t.quizIntro;
+ $("checkQuiz").textContent=t.check;
+ $("quizResult").textContent="";
+ $("questions").replaceChildren();
+ quizData.forEach((q,i)=>{
+  const [question,options]=q[language];
+  const field=document.createElement("fieldset");
+  const legend=document.createElement("legend");legend.textContent=(i+1)+". "+question;
+  field.append(legend);
+  options.forEach((option,j)=>{
+   const label=document.createElement("label");
+   const input=document.createElement("input");
+   input.type="radio";input.name="q"+i;input.value=j;
+   label.append(input,document.createTextNode(" "+option));
+   field.append(label);
+  });
+  $("questions").append(field);
+ });
+
+ $("resourceTitle").textContent=t.resources;
+ $("resourceIntro").textContent=t.resourceIntro;
+ $("resourceList").replaceChildren();
+ resources.forEach(([name,url])=>{
+  const p=document.createElement("p");
+  const a=document.createElement("a");
+  a.href=url;a.target="_blank";a.rel="noopener noreferrer";
+  a.textContent=name+" ↗";
+  p.append(a);$("resourceList").append(p);
+ });
+ $("footer").textContent=t.footer;
+ updateProgress();
+ filterLessons();
+}
+function updateProgress(){
+ const pct=Math.round(completed.size/15*100);
+ $("percent").textContent=pct+"%";
+ $("fill").style.width=pct+"%";
+ document.querySelectorAll(".lesson[id^='module']").forEach((s,i)=>{
+  const n=i+1,done=completed.has(n);
+  const btn=s.querySelector(".donebtn");
+  btn.textContent=done?ui[language].done:ui[language].mark;
+  btn.classList.toggle("done",done);
+  btn.setAttribute("aria-pressed",String(done));
+  const nav=document.querySelector(`.nav[data-index="${n}"]`);
+  nav.textContent=(done?"✓ ":"")+n+". "+modules[i][language][0];
+ });
+}
+function filterLessons(){
+ const q=$("search").value.trim().toLowerCase();
+ document.querySelectorAll(".lesson[id^='module']").forEach((s,i)=>{
+  const match=!q||s.dataset.search.includes(q);
+  s.hidden=!match;
+  document.querySelector(`.nav[data-index="${i+1}"]`).hidden=!match;
+ });
+}
+$("search").addEventListener("input",filterLessons);
+$("search").addEventListener("keydown",e=>{
+ if(e.key==="Enter"){
+  const first=[...document.querySelectorAll(".lesson[id^='module']")].find(x=>!x.hidden);
+  if(first)go(first.id);
+ }
+});
+$("menu").addEventListener("click",()=>side.classList.toggle("closed"));
+$("start").addEventListener("click",()=>go("module1"));
+$("enBtn").addEventListener("click",()=>{language="en";render();});
+$("hiBtn").addEventListener("click",()=>{language="hi";render();});
+$("checkQuiz").addEventListener("click",()=>{
+ let score=0,answered=0;
+ quizData.forEach((q,i)=>{
+  const chosen=document.querySelector(`input[name="q${i}"]:checked`);
+  if(chosen){
+   answered++;
+   if(Number(chosen.value)===q[language][2])score++;
+  }
+ });
+ const t=ui[language];
+ $("quizResult").textContent=answered<quizData.length
+  ?t.unanswered
+  :`${t.score}: ${score}/${quizData.length}. ${score>=4?t.great:t.review}`;
+});
+if(innerWidth<=760)side.classList.add("closed");
+render();
+</script>
+</body>
+</html>
