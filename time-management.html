@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Time Management | Complete Course</title>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
 <style>
 :root {
   --primary:#5b4bdb;
@@ -21,6 +22,8 @@ button{cursor:pointer}
 .logo{font-size:21px;font-weight:800;color:var(--primary)}
 .menu-btn{border:0;background:#eeeaff;color:var(--primary);padding:8px 13px;border-radius:9px;font-size:20px}
 .search{margin-left:auto;max-width:320px;width:100%;padding:11px 15px;border:1px solid var(--border);border-radius:10px}
+.language-select{min-height:42px;padding:8px 28px 8px 10px;border:1px solid var(--border);border-radius:10px;background:white;color:var(--dark);max-width:110px}
+#google_translate_element,.skiptranslate iframe{display:none!important}
 .layout{display:flex}
 .sidebar{width:270px;flex-shrink:0;background:white;height:calc(100vh - 68px);position:sticky;top:68px;overflow:auto;border-right:1px solid var(--border);padding:22px 14px;transition:.25s}
 .sidebar h3{padding:0 12px;font-size:15px;color:var(--muted)}
@@ -69,6 +72,35 @@ th{background:#f1efff}
  .stat:last-child{grid-column:1/-1}
  .lesson{padding:19px}
  .lesson h2{font-size:22px}
+ table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}
+ th,td{min-width:125px}
+ .hero h1{overflow-wrap:anywhere}
+ .card-grid{grid-template-columns:1fr}
+ .quiz fieldset{min-width:0}
+ .quiz label{padding:8px 0}
+ .quiz input{margin-right:7px}
+ .complete,.quiz button{min-height:44px}
+}
+@media(max-width:480px){
+ .topbar{height:64px}
+ .logo{max-width:70px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .search{min-width:0;max-width:none;padding:9px 10px}
+ .language-select{min-width:68px;max-width:68px;padding:8px 4px;font-size:12px}
+ .sidebar{top:64px;width:82vw;max-width:270px}
+ .sidebar.closed{width:82vw;max-width:270px}
+ .main{padding:12px}
+ .hero{padding:26px 18px;border-radius:16px}
+ .hero p{font-size:15px}
+ .stats{gap:10px}
+ .stat,.card,.lesson,.quiz{padding:17px}
+ .lesson h2{font-size:20px}
+ .lesson h3{font-size:17px}
+ .example,.exercise,.tip{padding:12px 14px}
+ .card-grid{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *{transition:none!important}
 }
 </style>
 </head>
@@ -78,6 +110,11 @@ th{background:#f1efff}
   <button class="menu-btn" id="menuBtn" aria-label="Toggle course menu">☰</button>
   <div class="logo">⏰ Skill Academy</div>
   <input class="search" id="search" type="search" placeholder="Search lessons..." aria-label="Search lessons">
+  <select class="language-select notranslate" id="languageSelect" aria-label="Choose course language">
+    <option value="en">English</option>
+    <option value="hi">Hindi</option>
+    <option value="or">Odia</option>
+  </select>
 </header>
 
 <div class="layout">
@@ -300,7 +337,56 @@ th{background:#f1efff}
 </main>
 </div>
 
+<div id="google_translate_element" aria-hidden="true"></div>
+
 <script>
+const languageSelect=document.getElementById("languageSelect");
+const supportedLanguages=["en","hi","or"];
+const savedLanguage=localStorage.getItem("courseLanguage");
+
+function googleTranslateElementInit(){
+  if(!window.google||!google.translate)return;
+  new google.translate.TranslateElement({
+    pageLanguage:"en",
+    includedLanguages:"en,hi,or",
+    autoDisplay:false
+  }, "google_translate_element");
+  applySavedLanguage();
+}
+
+function setGoogleTranslateCookie(language){
+  document.cookie="googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+  if(language==="en")return;
+  document.cookie="googtrans=/en/"+language+"; path=/;";
+}
+
+function applySavedLanguage(retries=20){
+  const language=supportedLanguages.includes(localStorage.getItem("courseLanguage"))
+    ?localStorage.getItem("courseLanguage")
+    :"en";
+  const translator=document.querySelector(".goog-te-combo");
+  if(!translator){
+    if(retries>0)setTimeout(()=>applySavedLanguage(retries-1),250);
+    return;
+  }
+  translator.value=language;
+  translator.dispatchEvent(new Event("change"));
+  document.documentElement.lang=language;
+}
+
+if(supportedLanguages.includes(savedLanguage)){
+  languageSelect.value=savedLanguage;
+  setGoogleTranslateCookie(savedLanguage);
+}
+
+languageSelect.addEventListener("change",()=>{
+  const language=languageSelect.value;
+  localStorage.setItem("courseLanguage",language);
+  setGoogleTranslateCookie(language);
+  document.documentElement.lang=language;
+  applySavedLanguage();
+});
+
 const titles=[
 "Introduction to Time Management",
 "Goal Setting",
@@ -323,6 +409,8 @@ const sidebar=document.getElementById("sidebar");
 const nav=document.getElementById("courseNav");
 const lessons=[...document.querySelectorAll(".lesson[id^='module']")];
 let completed=new Set();
+
+if(window.innerWidth<=750)sidebar.classList.add("closed");
 
 try{
   const saved=JSON.parse(localStorage.getItem("timeCourseProgress")||"[]");
@@ -453,6 +541,11 @@ document.getElementById("submitQuiz").addEventListener("click",()=>{
     (score>=8?"Excellent work!":score>=5?"Good effort! Review the lessons and try again.":"Keep learning! Review the modules and retry.");
 });
 updateProgress();
+
+window.addEventListener("load",()=>{
+  setTimeout(applySavedLanguage,1000);
+  setTimeout(applySavedLanguage,3000);
+});
 </script>
 </body>
 </html>
