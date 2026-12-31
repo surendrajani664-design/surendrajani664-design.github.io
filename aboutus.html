@@ -4,292 +4,350 @@
     <script src="/analytics.js"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8742971701886365"
      crossorigin="anonymous"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About Us</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about our mission to make practical digital, creative, business and personal-development skills accessible to everyone.">
+    <title>About Us | My Website</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f172a;
+            --surface: #1e293b;
+            --surface-light: #f8fafc;
+            --text: #f8fafc;
+            --muted: #cbd5e1;
+            --primary: #2563eb;
+            --accent: #06b6d4;
+        }
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body{
-    background:#0f172a;
-    color:white;
-}
+        body {
+            background: var(--surface-light);
+            color: #172033;
+            font-family: "Poppins", sans-serif;
+            line-height: 1.7;
+        }
 
-/* Hero Section */
-.hero{
-    min-height:70vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    padding:50px 10%;
-    background:linear-gradient(135deg,#2563eb,#7c3aed);
-}
+        a {
+            color: inherit;
+        }
 
-.hero-content h1{
-    font-size:60px;
-    margin-bottom:20px;
-}
+        .hero {
+            min-height: 520px;
+            display: grid;
+            place-items: center;
+            padding: 90px 8%;
+            text-align: center;
+            color: white;
+            background:
+                linear-gradient(rgba(15, 23, 42, .78), rgba(15, 23, 42, .78)),
+                url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1600") center/cover;
+        }
 
-.hero-content p{
-    font-size:18px;
-    max-width:700px;
-    margin:auto;
-    opacity:0.9;
-}
+        .hero-content {
+            max-width: 820px;
+        }
 
-/* About */
-.about{
-    padding:80px 10%;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:50px;
-    align-items:center;
-}
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 18px;
+            color: #67e8f9;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
 
-.about img{
-    width:100%;
-    border-radius:20px;
-}
+        .hero h1 {
+            margin-bottom: 22px;
+            font-size: clamp(42px, 7vw, 68px);
+            line-height: 1.12;
+        }
 
-.about-text h2{
-    font-size:42px;
-    margin-bottom:20px;
-}
+        .hero p {
+            max-width: 760px;
+            margin: auto;
+            color: #e2e8f0;
+            font-size: 18px;
+        }
 
-.about-text p{
-    line-height:1.8;
-    color:#cbd5e1;
-}
+        .section {
+            padding: 90px 8%;
+        }
 
-/* Stats */
-.stats{
-    padding:80px 10%;
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:25px;
-}
+        .container {
+            max-width: 1180px;
+            margin: auto;
+        }
 
-.card{
-    background:#1e293b;
-    padding:30px;
-    border-radius:20px;
-    text-align:center;
-    transition:.3s;
-}
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
 
-.card:hover{
-    transform:translateY(-10px);
-    background:#2563eb;
-}
+        .about-image {
+            min-height: 420px;
+            border-radius: 24px;
+            background:
+                linear-gradient(rgba(37, 99, 235, .12), rgba(6, 182, 212, .12)),
+                url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200") center/cover;
+            box-shadow: 0 24px 70px rgba(15, 23, 42, .16);
+        }
 
-.card h3{
-    font-size:40px;
-}
+        h2 {
+            margin-bottom: 22px;
+            color: #0f172a;
+            font-size: clamp(32px, 5vw, 46px);
+            line-height: 1.2;
+        }
 
-.card p{
-    color:#ddd;
-}
+        .about-text p,
+        .intro p {
+            color: #475569;
+        }
 
-/* Team */
-.team{
-    padding:80px 10%;
-    text-align:center;
-}
+        .about-text p + p {
+            margin-top: 18px;
+        }
 
-.team h2{
-    font-size:42px;
-    margin-bottom:50px;
-}
+        .values {
+            background: #eef2ff;
+        }
 
-.team-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:30px;
-}
+        .section-heading {
+            max-width: 720px;
+            margin: 0 auto 48px;
+            text-align: center;
+        }
 
-.member{
-    background:#1e293b;
-    padding:25px;
-    border-radius:20px;
-}
+        .section-heading p {
+            color: #64748b;
+        }
 
-.member img{
-    width:120px;
-    height:120px;
-    border-radius:50%;
-    object-fit:cover;
-    margin-bottom:15px;
-}
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
 
-.member h3{
-    margin-bottom:5px;
-}
+        .value-card {
+            padding: 34px;
+            border: 1px solid #dbeafe;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 12px 35px rgba(15, 23, 42, .06);
+        }
 
-.member p{
-    color:#94a3b8;
-}
+        .value-card .icon {
+            display: grid;
+            width: 52px;
+            height: 52px;
+            margin-bottom: 18px;
+            place-items: center;
+            border-radius: 14px;
+            background: #dbeafe;
+            color: var(--primary);
+            font-size: 24px;
+        }
 
-/* CTA */
-.cta{
-    text-align:center;
-    padding:100px 10%;
-}
+        .value-card h3 {
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
 
-.cta h2{
-    font-size:42px;
-    margin-bottom:20px;
-}
+        .value-card p {
+            color: #64748b;
+        }
 
-.cta a{
-    display:inline-block;
-    margin-top:20px;
-    padding:15px 35px;
-    background:#2563eb;
-    color:white;
-    text-decoration:none;
-    border-radius:50px;
-    transition:.3s;
-}
+        .audience {
+            color: white;
+            background: var(--navy);
+        }
 
-.cta a:hover{
-    background:#1d4ed8;
-}
+        .audience h2 {
+            color: white;
+        }
 
-/* Footer */
-footer{
-    text-align:center;
-    padding:30px;
-    background:#020617;
-}
+        .audience-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
 
-/* Responsive */
-@media(max-width:768px){
+        .audience p {
+            color: var(--muted);
+        }
 
-.hero-content h1{
-font-size:40px;
-}
+        .audience-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            list-style: none;
+        }
 
-.about{
-grid-template-columns:1fr;
-}
+        .audience-list li {
+            padding: 14px 16px;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            background: #1e293b;
+        }
 
-.stats{
-grid
-}
-}
-</style>
+        .cta {
+            text-align: center;
+            background: white;
+        }
 
+        .cta p {
+            max-width: 680px;
+            margin: 0 auto 28px;
+            color: #64748b;
+        }
+
+        .cta a {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 999px;
+            color: white;
+            background: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform .2s, background .2s;
+        }
+
+        .cta a:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            padding: 28px 8%;
+            text-align: center;
+            color: #94a3b8;
+            background: #020617;
+        }
+
+        footer a {
+            margin: 0 8px;
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 820px) {
+            .about,
+            .audience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .value-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                min-height: 320px;
+            }
+
+            .audience-list {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 70px 6%;
+            }
+        }
+    </style>
 </head>
 <body>
+    <section class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">About us</span>
+            <h1>Practical Skills. Real Opportunities.</h1>
+            <p>We help people learn useful digital, creative, business and personal-development skills that can support their careers, projects and everyday lives.</p>
+        </div>
+    </section>
 
-<section class="hero">
-<div class="hero-content">
-<h1>About Our Platform</h1>
-<p>
-Connecting Clients & Professional Video Editors Worldwide.
-Upload projects, collaborate with editors, review work, and complete payments securely.
-</p>
-</div>
-</section>
+    <section class="section">
+        <div class="container about">
+            <div class="about-image" role="img" aria-label="People learning and collaborating"></div>
 
-<section class="about">
-<img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?w=1000" alt="About">
+            <div class="about-text">
+                <span class="eyebrow" style="color:#2563eb">Who we are</span>
+                <h2>Learning that moves you forward</h2>
+                <p>We are a learning-focused platform created for students, freelancers, creators, professionals and entrepreneurs. Our goal is to make practical knowledge easier to understand and apply.</p>
+                <p>We share resources across technology, digital marketing, design, communication, business, productivity and personal growth. Every topic is designed to help learners build confidence, improve their skills and explore new opportunities.</p>
+            </div>
+        </div>
+    </section>
 
-<div class="about-text">
-<h2>Who We Are</h2>
+    <section class="section values">
+        <div class="container">
+            <div class="section-heading">
+                <span class="eyebrow" style="color:#2563eb">What guides us</span>
+                <h2>Our values</h2>
+                <p>Our platform is built around accessible learning, useful knowledge and continuous improvement.</p>
+            </div>
 
-<p>
-We are building a professional marketplace where clients can upload video projects and talented editors can take projects, communicate with clients, receive payments, and deliver high-quality work efficiently.
-</p>
+            <div class="value-grid">
+                <article class="value-card">
+                    <div class="icon">🎯</div>
+                    <h3>Practical Learning</h3>
+                    <p>We focus on skills and information that learners can use in real projects, careers and businesses.</p>
+                </article>
 
-<br>
+                <article class="value-card">
+                    <div class="icon">🌍</div>
+                    <h3>Accessible Opportunities</h3>
+                    <p>We believe knowledge should help more people participate in the changing digital economy.</p>
+                </article>
 
-<p>
-Our mission is to connect creative professionals with clients through a secure and easy-to-use platform.
-</p>
+                <article class="value-card">
+                    <div class="icon">🚀</div>
+                    <h3>Growth with Confidence</h3>
+                    <p>We encourage curiosity, consistent practice and the confidence to keep learning and improving.</p>
+                </article>
+            </div>
+        </div>
+    </section>
 
-</div>
-</section>
+    <section class="section audience">
+        <div class="container audience-grid">
+            <div>
+                <span class="eyebrow">Who we serve</span>
+                <h2>Created for ambitious learners</h2>
+                <p>Whether you are starting your journey or developing an existing skill, our resources are designed to support your next step.</p>
+            </div>
 
-<section class="stats">
+            <ul class="audience-list">
+                <li>Students and job seekers</li>
+                <li>Freelancers and creators</li>
+                <li>Small business owners</li>
+                <li>Professionals and entrepreneurs</li>
+            </ul>
+        </div>
+    </section>
 
-<div class="card">
-<h3>500+</h3>
-<p>Projects</p>
-</div>
+    <section class="section cta">
+        <div class="container">
+            <h2>Start learning, building and growing</h2>
+            <p>Explore our courses and resources to find practical skills for your goals.</p>
+            <a href="index.html">Explore the Platform</a>
+        </div>
+    </section>
 
-<div class="card">
-<h3>200+</h3>
-<p>Editors</p>
-</div>
-
-<div class="card">
-<h3>100+</h3>
-<p>Clients</p>
-</div>
-
-<div class="card">
-<h3>24/7</h3>
-<p>Support</p>
-</div>
-
-</section>
-
-<section class="team">
-
-<h2>Meet Our Team</h2>
-
-<div class="team-grid">
-
-<div class="member">
-<img src="https://randomuser.me/api/portraits/men/32.jpg">
-<h3>SURENDRA</h3>
-<p>Founder & CEO</p>
-</div>
-
-<div class="member">
-<img src="https://randomuser.me/api/portraits/women/44.jpg">
-<h3>RAJENDRA</h3>
-<p>Project Manager</p>
-</div>
-
-<div class="member">
-<img src="https://randomuser.me/api/portraits/men/50.jpg">
-<h3>ANIL DISARI</h3>
-<p>Lead Developer</p>
-</div>
-
-</div>
-
-</section>
-
-<section class="cta">
-
-<h2>Let's Create Amazing Content Together</h2>
-
-<p>Join our growing community of clients and video editors.</p>
-
-<a href="contact.html">Contact Us</a>
-
-</section>
-
-<footer>
-<p>© 2026 Video Editor Marketplace. All Rights Reserved.</p>
-<footer>
-  <a href="privacy-policy.html">Privacy Policy</a>
-  <a href="terms.html">Terms & Conditions</a>
-  <a href="disclaimer.html">Disclaimer</a>
-</footer>
-</footer>
-
+    <footer>
+        <p>© 2026 My Website. All Rights Reserved.</p>
+        <p>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms & Conditions</a>
+            <a href="disclaimer.html">Disclaimer</a>
+        </p>
+    </footer>
 </body>
 </html>
