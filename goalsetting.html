@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Goal Setting Mastery | Bilingual Course</title>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
 <style>
 :root{
  --p:#6250df;--p2:#9180ef;--ink:#19233b;
@@ -48,6 +49,7 @@ textarea:focus-visible,a:focus-visible{
  padding:6px 9px;color:#514b76
 }
 .lang button.active{background:var(--p);color:white}
+#google_translate_element,.skiptranslate iframe{display:none!important}
 .layout{display:flex}
 .side{
  width:275px;flex-shrink:0;height:calc(100vh - 70px);
@@ -156,23 +158,28 @@ a{color:var(--p);overflow-wrap:anywhere}
 footer{text-align:center;color:var(--muted);padding:28px}
 [hidden]{display:none!important}
 @media(max-width:760px){
- .top{padding:0 9px;gap:6px}
- .brand{font-size:14px}
- .search{width:95px;font-size:12px}
- .lang button{padding:5px 6px;font-size:12px}
+ .top{height:auto;min-height:64px;padding:8px 9px;gap:6px;flex-wrap:wrap;max-width:100vw}
+ .brand{font-size:14px;max-width:95px;overflow:hidden;text-overflow:ellipsis}
+ .search{flex:1 1 120px;width:auto;margin-left:0;font-size:12px}
+ .lang{flex:0 0 auto}
+ .lang button{padding:5px 6px;font-size:11px}
  .side{
-  position:fixed;left:0;top:70px;bottom:0;height:auto;
-  z-index:40;box-shadow:4px 0 20px #0002
+  position:fixed;left:0;top:64px;bottom:0;height:auto;
+  z-index:40;max-width:82vw;box-shadow:4px 0 20px #0002
  }
  .side.closed{
-  width:275px;padding:18px 12px;
+  width:275px;max-width:82vw;padding:18px 12px;
   transform:translateX(-100%)
  }
- main{padding:14px}
+ .layout{width:100%;min-width:0;overflow-x:hidden}
+ main{width:100%;max-width:100%;flex-basis:100%;padding:14px}
  .hero{padding:30px 21px}
  .stats{grid-template-columns:1fr 1fr}
  .stats .stat:last-child{grid-column:1/-1}
  .lesson{padding:19px}
+ .grid{grid-template-columns:1fr}
+ .field input,.field textarea{max-width:100%}
+ .hero h1{overflow-wrap:anywhere}
 }
 </style>
 </head>
@@ -186,6 +193,7 @@ placeholder="Search..." aria-label="Search course">
 <div class="lang" aria-label="Course language">
 <button id="enBtn" class="active" type="button">EN</button>
 <button id="hiBtn" type="button">हिंदी</button>
+<button id="orBtn" type="button">ଓଡ଼ିଆ</button>
 </div>
 </header>
 
@@ -277,7 +285,18 @@ stay motivated and achieve meaningful results.
 </main>
 </div>
 
+<div id="google_translate_element" aria-hidden="true"></div>
+
 <script>
+function googleTranslateElementInit(){
+ if(!window.google||!google.translate)return;
+ new google.translate.TranslateElement({
+  pageLanguage:"en",
+  includedLanguages:"en,hi,or",
+  autoDisplay:false
+ }, "google_translate_element");
+}
+
 const ui={
 en:{
 nav:"COURSE CONTENT",
@@ -658,6 +677,23 @@ const resources=[
 let language="en";
 let completed=new Set();
 
+function setGoogleLanguage(code){
+ document.cookie="googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+ document.cookie="googtrans=/en/"+code+"; path=/;";
+ const combo=document.querySelector(".goog-te-combo");
+ if(combo){
+  combo.value=code;
+  combo.dispatchEvent(new Event("change"));
+ }
+}
+
+function applyOdia(){
+ setGoogleLanguage("or");
+ document.documentElement.lang="or";
+ setTimeout(()=>setGoogleLanguage("or"),500);
+ setTimeout(()=>setGoogleLanguage("or"),1500);
+}
+
 try{
  const saved=JSON.parse(
   localStorage.getItem("goalSettingProgressV1")||"[]"
@@ -688,7 +724,8 @@ function go(id){
 }
 
 function render(){
- const t=ui[language];
+ const sourceLanguage=language==="or"?"en":language;
+ const t=ui[sourceLanguage];
  document.documentElement.lang=language;
 
  $("navHeading").textContent=t.nav;
@@ -704,6 +741,7 @@ function render(){
 
  $("enBtn").classList.toggle("active",language==="en");
  $("hiBtn").classList.toggle("active",language==="hi");
+ $("orBtn").classList.toggle("active",language==="or");
 
  $("cards").replaceChildren();
 
@@ -725,7 +763,7 @@ function render(){
  $("lessons").replaceChildren();
 
  modules.forEach((item,i)=>{
-  const [title,intro,sub,detail,example,task]=item[language];
+  const [title,intro,sub,detail,example,task]=item[sourceLanguage];
   const n=i+1;
 
   const nav=document.createElement("button");
@@ -752,7 +790,7 @@ function render(){
 
   section.append(
    element("h2",
-    (language==="hi"?"मॉड्यूल ":"Module ")+n+": "+title
+    (sourceLanguage==="hi"?"मॉड्यूल ":"Module ")+n+": "+title
    ),
    element("p",intro),
    element("h3",sub),
@@ -761,13 +799,13 @@ function render(){
 
   const ex=element(
    "div",
-   (language==="hi"?"उदाहरण: ":"Example: ")+example
+   (sourceLanguage==="hi"?"उदाहरण: ":"Example: ")+example
   );
   ex.className="example";
 
   const practice=element(
    "div",
-   (language==="hi"?"अभ्यास: ":"Practice: ")+task
+   (sourceLanguage==="hi"?"अभ्यास: ":"Practice: ")+task
   );
   practice.className="task";
 
@@ -836,6 +874,7 @@ function render(){
 
 function updateProgress(){
  const pct=Math.round(completed.size/15*100);
+ const sourceLanguage=language==="or"?"en":language;
 
  $("percent").textContent=pct+"%";
  $("fill").style.width=pct+"%";
@@ -848,8 +887,8 @@ function updateProgress(){
 
   const btn=section.querySelector(".donebtn");
   btn.textContent=done
-   ?ui[language].done
-   :ui[language].mark;
+   ?ui[sourceLanguage].done
+   :ui[sourceLanguage].mark
 
   btn.classList.toggle("done",done);
   btn.setAttribute("aria-pressed",String(done));
@@ -859,7 +898,7 @@ function updateProgress(){
   );
 
   nav.textContent=(done?"✓ ":"")+
-   n+". "+modules[i][language][0];
+   n+". "+modules[i][sourceLanguage][0];
  });
 }
 
@@ -902,11 +941,19 @@ $("start").addEventListener("click",()=>{
 $("enBtn").addEventListener("click",()=>{
  language="en";
  render();
+ setGoogleLanguage("en");
 });
 
 $("hiBtn").addEventListener("click",()=>{
  language="hi";
  render();
+ setGoogleLanguage("hi");
+});
+
+$("orBtn").addEventListener("click",()=>{
+ language="or";
+ render();
+ applyOdia();
 });
 
 $("generateGoal").addEventListener("click",()=>{
@@ -918,7 +965,7 @@ $("generateGoal").addEventListener("click",()=>{
   $("dateInput").value
  ];
 
- const t=ui[language];
+ const t=ui[language==="or"?"en":language];
 
  if(values.some(v=>!v)){
   $("goalOutput").textContent=t.missing;
