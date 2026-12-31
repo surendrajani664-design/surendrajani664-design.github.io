@@ -1,1991 +1,440 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <script src="/analytics.js"></script>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8742971701886365"
-     crossorigin="anonymous"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1224">
-<meta name="description" content="Discover digital skills, creative opportunities and learning resources with My Website.">
-
-<title>Home | My Website</title>
-
-<style>
-/* =========================================
-   01. DESIGN SYSTEM
-========================================= */
-
-:root {
-    --primary: #8b5cf6;
-    --primary-dark: #6d28d9;
-    --secondary: #22d3ee;
-    --accent: #f472b6;
-
-    --bg: #070914;
-    --surface: #111827;
-    --surface-alt: #0d1324;
-
-    --text: #f8fafc;
-    --muted: #9ca3af;
-    --border: #263248;
-
-    --dark: #070914;
-    --radius: 22px;
-
-    --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
-}
-
-body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-    overflow-x: hidden;
-}
-
-body.light-mode {
-    --bg: #f8faff;
-    --surface: #ffffff;
-    --surface-alt: #eef2ff;
-    --text: #172033;
-    --muted: #64748b;
-    --border: #dbe4f0;
-    --shadow: 0 15px 45px rgba(15, 23, 42, 0.07);
-}
-
-a {
-    text-decoration: none;
-}
-
-button {
-    font: inherit;
-    cursor: pointer;
-}
-
-button:focus-visible,
-a:focus-visible {
-    outline: 3px solid #22d3ee;
-    outline-offset: 4px;
-}
-
-.container {
-    width: min(1200px, 90%);
-    margin: auto;
-}
-
-.section {
-    padding: 100px 0;
-}
-
-.section-heading {
-    max-width: 700px;
-    margin: 0 auto 55px;
-    text-align: center;
-}
-
-.section-label {
-    display: inline-block;
-    padding: 7px 17px;
-    background: #e0e7ff;
-    color: #4338ca;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    margin-bottom: 18px;
-}
-
-.section-heading h2 {
-    font-size: clamp(30px, 4vw, 44px);
-    line-height: 1.2;
-    margin-bottom: 18px;
-}
-
-.section-heading p {
-    color: var(--muted);
-}
-
-/* =========================================
-   02. NAVIGATION
-========================================= */
-
-.navbar {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: rgba(7, 9, 20, 0.88);
-    backdrop-filter: blur(22px);
-    border-bottom: 1px solid rgba(139,92,246,0.22);
-}
-
-.nav-container {
-    width: min(1200px, 90%);
-    margin: auto;
-    min-height: 78px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.logo {
-    color: white;
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: -1px;
-    white-space: nowrap;
-}
-
-.logo span {
-    color: #67e8f9;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    list-style: none;
-}
-
-.nav-links a {
-    color: #cbd5e1;
-    font-size: 14px;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: 0.3s;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: #67e8f9;
-}
-
-.nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.theme-btn,
-.menu-btn {
-    border: 1px solid rgba(255,255,255,0.15);
-    background: rgba(255,255,255,0.08);
-    color: white;
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    font-size: 20px;
-}
-
-.menu-btn {
-    display: none;
-}
-
-/* =========================================
-   03. BUTTONS
-========================================= */
-
-.btn {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 27px;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: 700;
-    transition: 0.3s;
-}
-
-.btn-primary {
-    background: linear-gradient(135deg, #6366f1, #2563eb);
-    color: white;
-    box-shadow: 0 10px 25px rgba(79,70,229,0.2);
-}
-
-.btn-primary:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 15px 30px rgba(79,70,229,0.3);
-}
-
-.btn-outline {
-    border: 1px solid rgba(255,255,255,0.35);
-    color: white;
-    background: rgba(255,255,255,0.05);
-}
-
-.btn-outline:hover {
-    background: rgba(255,255,255,0.15);
-}
-
-/* =========================================
-   04. HERO
-========================================= */
-
-.hero {
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 82% 18%, rgba(139,92,246,0.28), transparent 32%),
-        radial-gradient(circle at 12% 82%, rgba(34,211,238,0.12), transparent 30%),
-        linear-gradient(135deg, #070914 0%, #0d1324 55%, #111827 100%);
-    color: white;
-    padding: 115px 0 130px;
-}
-
-.hero-grid {
-    display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-    align-items: center;
-    gap: 65px;
-}
-
-.hero-content {
-    animation: fadeUp 0.9s ease both;
-}
-
-.hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    background: rgba(139,92,246,0.12);
-    border: 1px solid rgba(139,92,246,0.35);
-    color: #c4b5fd;
-    padding: 9px 17px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 28px;
-}
-
-.hero h1 {
-    font-size: clamp(42px, 5.3vw, 72px);
-    line-height: 1.13;
-    letter-spacing: -2px;
-    margin-bottom: 25px;
-}
-
-.gradient-text {
-    background: linear-gradient(90deg, #22d3ee, #c4b5fd, #f472b6);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.hero p {
-    max-width: 550px;
-    color: #cbd5e1;
-    font-size: 17px;
-    margin-bottom: 35px;
-}
-
-.hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.hero-highlights {
-    display: flex;
-    gap: 25px;
-    flex-wrap: wrap;
-    margin-top: 38px;
-    color: #cbd5e1;
-    font-size: 13px;
-}
-
-.hero-highlights span {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-/* HERO VISUAL */
-
-.hero-visual {
-    position: relative;
-    min-width: 0;
-    animation: float 6s ease-in-out infinite;
-}
-
-.chat-btn {
-  display: inline-block;
-  padding: 8px 14px;
-  background: linear-gradient(135deg, #6c63ff, #2196f3);
-  color: white;
-  border-radius: 999px;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: 0.3s;
-}
-
-.chat-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(108,99,255,0.35);
-}
-
-
-.dashboard {
-    width: min(100%, 380px);
-    margin-left: auto;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(139,92,246,0.28);
-    backdrop-filter: blur(20px);
-    border-radius: 22px;
-    padding: 14px;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.32);
-}
-
-.dashboard-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-}
-
-.dashboard-top h3 {
-    font-size: 14px;
-}
-
-.dashboard-dots {
-    display: flex;
-    gap: 6px;
-}
-
-.dashboard-dots span {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #64748b;
-}
-
-.dashboard-dots span:first-child {
-    background: #fb7185;
-}
-
-.dashboard-dots span:nth-child(2) {
-    background: #fbbf24;
-}
-
-.dashboard-dots span:last-child {
-    background: #34d399;
-}
-
-.dashboard-main {
-    background: linear-gradient(135deg, #312e81, #4f46e5 48%, #0891b2);
-    border-radius: 18px;
-    padding: 14px 16px;
-    margin-bottom: 11px;
-}
-
-.dashboard-main small {
-    color: #e0e7ff;
-}
-
-.dashboard-main h2 {
-    font-size: 22px;
-    margin: 6px 0;
-}
-
-.dashboard-main p {
-    margin: 0;
-    font-size: 12px;
-}
-
-.progress-bar {
-    height: 8px;
-    background: rgba(255,255,255,0.25);
-    border-radius: 20px;
-    overflow: hidden;
-    margin-top: 12px;
-}
-
-.progress-fill {
-    width: 72%;
-    height: 100%;
-    background: #67e8f9;
-    border-radius: 20px;
-}
-
-.dashboard-cards {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-}
-
-.mini-card {
-    min-width: 0;
-    padding: 11px 12px;
-    background: rgba(255,255,255,0.055);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 15px;
-}
-
-.mini-card .icon {
-    font-size: 18px;
-    margin-bottom: 5px;
-}
-
-.mini-card h4 {
-    font-size: 12px;
-    line-height: 1.35;
-    overflow-wrap: anywhere;
-}
-
-.mini-card p {
-    font-size: 10px;
-    line-height: 1.35;
-    margin: 3px 0 0;
-}
-
-/* =========================================
-   05. FEATURES
-========================================= */
-
-.features-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.feature-card {
-    background: var(--surface);
-    padding: 35px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    transition: 0.35s;
-}
-
-.feature-card:hover {
-    transform: translateY(-9px);
-    border-color: #a5b4fc;
-}
-
-.feature-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 65px;
-    height: 65px;
-    border-radius: 18px;
-    background: #e0e7ff;
-    font-size: 30px;
-    margin-bottom: 25px;
-}
-
-.feature-card h3 {
-    font-size: 21px;
-    margin-bottom: 12px;
-}
-
-.feature-card p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.feature-card a {
-    display: inline-block;
-    color: #6366f1;
-    margin-top: 20px;
-    font-weight: 700;
-    font-size: 14px;
-}
-
-/* =========================================
-   06. ABOUT
-========================================= */
-
-.about-section {
-    background: var(--surface-alt);
-}
-
-.about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 75px;
-}
-
-.about-art {
-    min-height: 370px;
-    background: linear-gradient(135deg, #312e81, #2563eb, #06b6d4);
-    border-radius: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 30px;
-}
-
-.about-art-inner {
-    text-align: center;
-    padding: 40px;
-    border-radius: 25px;
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.25);
-    backdrop-filter: blur(15px);
-    color: white;
-}
-
-.about-art-inner .large-icon {
-    font-size: 70px;
-}
-
-.about-art-inner h3 {
-    font-size: 25px;
-    margin: 15px 0;
-}
-
-.about-content h2 {
-    font-size: clamp(30px, 4vw, 43px);
-    line-height: 1.2;
-    margin-bottom: 22px;
-}
-
-.about-content p {
-    color: var(--muted);
-    margin-bottom: 18px;
-}
-
-.about-list {
-    list-style: none;
-    margin: 25px 0;
-}
-
-.about-list li {
-    margin-bottom: 12px;
-    font-weight: 600;
-}
-
-/* =========================================
-   07. SERVICES
-========================================= */
-
-.services-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-}
-
-.service-card {
-    background: linear-gradient(145deg, rgba(17,24,39,.98), rgba(13,19,36,.92));
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 30px 23px;
-    transition: 0.3s;
-}
-
-.service-card:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow);
-}
-
-.service-card .service-icon {
-    font-size: 40px;
-    margin-bottom: 20px;
-}
-
-.service-card h3 {
-    font-size: 19px;
-    margin-bottom: 12px;
-}
-
-.service-card p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* =========================================
-   08. LANGUAGES
-========================================= */
-
-.language-section {
-    background: var(--surface-alt);
-}
-
-.language-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-}
-
-.language-card {
-    background: linear-gradient(145deg, rgba(17,24,39,.98), rgba(13,19,36,.92));
-    border: 1px solid var(--border);
-    padding: 30px 20px;
-    border-radius: 18px;
-    text-align: center;
-    transition: 0.3s;
-}
-
-.language-card:hover {
-    transform: translateY(-7px);
-    border-color: #818cf8;
-}
-
-.language-card h3 {
-    font-size: 24px;
-    margin-bottom: 7px;
-}
-
-.language-card p {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-/* =========================================
-   09. MISSION
-========================================= */
-
-.mission {
-    background:
-        radial-gradient(circle at 20% 20%, rgba(6,182,212,0.15), transparent 40%),
-        linear-gradient(135deg, #0b1224, #1e1b4b);
-    padding: 100px 20px;
-    text-align: center;
-    color: white;
-}
-
-.mission-content {
-    max-width: 780px;
-    margin: auto;
-}
-
-.mission h2 {
-    font-size: clamp(32px, 4vw, 46px);
-    margin-bottom: 25px;
-}
-
-.mission p {
-    color: #cbd5e1;
-    margin-bottom: 35px;
-    font-size: 16px;
-}
-
-/* =========================================
-   10. FOOTER
-========================================= */
-
-.footer {
-    background: #080e1c;
-    color: white;
-    padding: 75px 0 25px;
-}
-
-.footer-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 60px;
-    margin-bottom: 55px;
-}
-
-.footer-brand p {
-    color: #94a3b8;
-    margin-top: 18px;
-    max-width: 350px;
-    font-size: 14px;
-}
-
-.footer h3 {
-    margin-bottom: 22px;
-    font-size: 16px;
-}
-
-.footer-links {
-    list-style: none;
-}
-
-.footer-links li {
-    margin-bottom: 12px;
-}
-
-.footer-links a {
-    color: #94a3b8;
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-.footer-links a:hover {
-    color: #67e8f9;
-}
-
-.footer-bottom {
-    border-top: 1px solid #263247;
-    padding-top: 25px;
-    text-align: center;
-    color: #94a3b8;
-    font-size: 13px;
-}
-
-/* =========================================
-   11. BACK TO TOP
-========================================= */
-
-.back-to-top {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-    width: 48px;
-    height: 48px;
-    border: none;
-    border-radius: 14px;
-    background: #4f46e5;
-    color: white;
-    font-size: 23px;
-    box-shadow: 0 10px 25px rgba(79,70,229,0.3);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(15px);
-    transition: 0.3s;
-    z-index: 999;
-}
-
-.back-to-top.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-/* =========================================
-   12. ANIMATIONS
-========================================= */
-
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-12px);
-    }
-}
-
-.reveal {
-    opacity: 1;
-}
-
-.js-ready .reveal {
-    opacity: 0;
-    transform: translateY(25px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.js-ready .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* =========================================
-   13. TABLET
-========================================= */
-
-@media (max-width: 1050px) {
-
-    .nav-links {
-        gap: 13px;
-    }
-
-    .nav-links a {
-        font-size: 13px;
-    }
-
-    .hero-grid {
-        gap: 35px;
-    }
-
-    .services-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .features-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .language-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* =========================================
-   14. MOBILE
-========================================= */
-
-@media (max-width: 768px) {
-
-    .nav-container {
-        min-height: 70px;
-    }
-
-    .menu-btn {
-        display: block;
-    }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: #0b1224;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 15px 5% 25px;
-        gap: 0;
-        border-top: 1px solid #263247;
-        box-shadow: 0 20px 30px rgba(0,0,0,0.2);
-    }
-
-    .nav-links.active {
-        display: flex;
-    }
-
-    .nav-links li {
-        width: 100%;
-    }
-
-    .nav-links a {
-        display: block;
-        padding: 13px 10px;
-    }
-
-    .hero {
-        padding: 75px 0;
-    }
-
-    .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 50px;
-    }
-
-    .hero h1 {
-        letter-spacing: -1px;
-    }
-
-    .hero-visual {
-        max-width: 500px;
-        width: 100%;
-        margin: auto;
-    }
-
-    .dashboard {
-        width: 100%;
-        margin: 0 auto;
-    }
-
-    .section {
-        padding: 70px 0;
-    }
-
-    .features-grid,
-    .services-grid,
-    .language-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .about-grid {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
-
-    .about-art {
-        min-height: 290px;
-    }
-
-    .footer-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 35px;
-    }
-
-    .footer-brand {
-        grid-column: 1 / -1;
-    }
-}
-
-@media (max-width: 420px) {
-
-    .hero-buttons {
-        flex-direction: column;
-    }
-
-    .hero-buttons .btn {
-        width: 100%;
-    }
-
-    .hero-highlights {
-        gap: 12px;
-    }
-
-    .dashboard {
-        padding: 12px;
-        border-radius: 18px;
-    }
-
-    .dashboard-main {
-        padding: 13px 14px;
-    }
-
-    .dashboard-main h2 {
-        font-size: 21px;
-    }
-
-    .mini-card {
-        padding: 10px;
-    }
-
-    .footer-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .footer-brand {
-        grid-column: auto;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition-duration: 0.01ms !important;
-    }
-
-    .js-ready .reveal {
-        opacity: 1;
-        transform: none;
-    }
-}
-</style>
-</head>
-
-<body><!-- =====================================
-     GLOBAL COURSE SEARCH
-===================================== -->
-
-<style>
-/* Navigation Search Button */
-.course-search-btn {
-    width: 42px;
-    height: 42px;
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 10px;
-    background: rgba(255,255,255,0.08);
-    color: white;
-    font-size: 18px;
-    cursor: pointer;
-    transition: background .2s, transform .2s;
-}
-
-.course-search-btn:hover {
-    background: rgba(255,255,255,0.16);
-    transform: translateY(-1px);
-}
-
-/* Search Window */
-.course-search-modal {
-    position: fixed;
-    inset: 0;
-    background: rgba(10,15,35,.65);
-    backdrop-filter: blur(7px);
-    display: none;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 10vh 15px 20px;
-    z-index: 9999;
-}
-
-.course-search-modal.open {
-    display: flex;
-}
-
-.course-search-box {
-    width: 100%;
-    max-width: 650px;
-    max-height: 80vh;
-    background: white;
-    border-radius: 20px;
-    box-shadow: 0 20px 60px rgba(0,0,0,.2);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Search Header */
-.course-search-header {
-    padding: 20px;
-    border-bottom: 1px solid #e8eaf2;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.course-search-header input {
-    flex: 1;
-    min-width: 0;
-    padding: 13px;
-    border: none;
-    outline: none;
-    font-size: 17px;
-    color: #20243a;
-}
-
-.course-search-close {
-    background: #f1f2f8;
-    border: none;
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    font-size: 20px;
-    cursor: pointer;
-}
-
-/* Search Results */
-.course-search-results {
-    padding: 12px;
-    overflow-y: auto;
-}
-
-.course-search-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 15px;
-    text-decoration: none;
-    color: #20243a;
-    border-radius: 12px;
-    transition: .2s;
-}
-
-.course-search-item:hover,
-.course-search-item:focus {
-    background: #f1edff;
-}
-
-.course-search-icon {
-    display: grid;
-    place-items: center;
-    width: 45px;
-    height: 45px;
-    border-radius: 12px;
-    background: #eeeaff;
-    font-size: 22px;
-    flex-shrink: 0;
-}
-
-.course-search-item h4 {
-    margin: 0;
-    font-size: 15px;
-}
-
-.course-search-item p {
-    margin: 3px 0 0;
-    font-size: 12px;
-    color: #64748b;
-}
-
-.course-search-empty {
-    padding: 25px;
-    text-align: center;
-    color: #64748b;
-}
-
-.course-search-hint {
-    padding: 12px 20px;
-    border-top: 1px solid #e8eaf2;
-    font-size: 12px;
-    color: #64748b;
-    text-align: center;
-}
-
-/* Mobile */
-@media(max-width:600px) {
-    .course-search-btn {
-        width: 42px;
-        height: 42px;
-    }
-
-    .course-search-modal {
-        padding: 15px;
-        align-items: center;
-    }
-
-    .course-search-box {
-        max-height: 85dvh;
-        border-radius: 16px;
-    }
-
-    .course-search-header {
-        padding: 12px;
-    }
-
-    .course-search-header input {
-        font-size: 15px;
-    }
-
-    .course-search-item {
-        padding: 12px;
-    }
-}
-</style>
-
-<!-- Search Modal -->
-<div
-    class="course-search-modal"
-    id="courseSearchModal"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Search all courses"
->
-    <div class="course-search-box">
-
-        <div class="course-search-header">
-            <span>🔍</span>
-
-            <input
-                type="search"
-                id="globalCourseSearch"
-                placeholder="Search any course..."
-                aria-label="Search courses"
-                autocomplete="off"
-            >
-
-            <button
-                class="course-search-close"
-                id="closeCourseSearch"
-                type="button"
-                aria-label="Close search"
-            >
-                ✕
-            </button>
-        </div>
-
-        <div
-            class="course-search-results"
-            id="courseSearchResults"
-            aria-live="polite"
-        ></div>
-
-        <div class="course-search-hint">
-            Search courses by name or topic • Press ESC to close
-        </div>
-
-    </div>
-</div>
-
-<script>
-/* =====================================
-   ALL WEBSITE COURSES
-===================================== */
-
-const allCourses = [
-    {
-        title: "HTML & CSS Full Course",
-        category: "Web Development",
-        icon: "🌐",
-        url: "HTML & CSS.html",
-        keywords: "html css website frontend web design"
-    },
-    {
-        title: "JavaScript Full Course",
-        category: "Programming",
-        icon: "💻",
-        url: "javascript.html",
-        keywords: "javascript js coding web development"
-    },
-    {
-        title: "React JS Full Course",
-        category: "Web Development",
-        icon: "⚛️",
-        url: "reactjs.html",
-        keywords: "react reactjs frontend components"
-    },
-    {
-        title: "Node.js Full Course",
-        category: "Backend Development",
-        icon: "🟢",
-        url: "nodejsfullcourse.html",
-        keywords: "nodejs node backend server javascript"
-    },
-    {
-        title: "MySQL Full Course",
-        category: "Database",
-        icon: "🗄️",
-        url: "mysqlpage.html",
-        keywords: "mysql sql database"
-    },
-    {
-        title: "Python Full Course",
-        category: "Programming",
-        icon: "🐍",
-        url: "python.html",
-        keywords: "python coding programming automation"
-    },
-    {
-        title: "AI Tools Full Course",
-        category: "Artificial Intelligence",
-        icon: "🤖",
-        url: "AI-TOOLS-COURSE.html",
-        keywords: "ai artificial intelligence tools"
-    },
-    {
-        title: "Cybersecurity Full Course",
-        category: "Technology",
-        icon: "🔐",
-        url: "cybersecurity.html",
-        keywords: "cybersecurity security online safety"
-    },
-    {
-        title: "Digital Branding Full Course",
-        category: "Marketing",
-        icon: "📢",
-        url: "digitalbrand.html",
-        keywords: "digital marketing online advertising"
-    },
-    {
-        title: "Social Media Marketing",
-        category: "Marketing",
-        icon: "📱",
-        url: "social-media-marketing.html",
-        keywords: "social media instagram facebook marketing"
-    },
-    {
-        title: "SEO Full Course",
-        category: "Marketing",
-        icon: "📈",
-        url: "seo.html",
-        keywords: "seo search engine optimization google"
-    },
-    {
-        title: "Digital Branding",
-        category: "Business",
-        icon: "🎨",
-        url: "digital-branding.html",
-        keywords: "branding brand identity business"
-    },
-    {
-        title: "Public Speaking",
-        category: "Soft Skills",
-        icon: "🎤",
-        url: "public-speaking.html",
-        keywords: "public speaking confidence speech presentation"
-    },
-    {
-        title: "Communication Skills",
-        category: "Soft Skills",
-        icon: "💬",
-        url: "communication.html",
-        keywords: "communication speaking listening conversation"
-    },
-    {
-        title: "Professional Networking",
-        category: "Career Skills",
-        icon: "🤝",
-        url: "networking.html",
-        keywords: "networking career business linkedin"
-    },
-    {
-        title: "Interview Skills",
-        category: "Career Skills",
-        icon: "💼",
-        url: "interview-skills.html",
-        keywords: "interview hr job questions answers"
-    },
-    {
-        title: "Professional Writing",
-        category: "Career Skills",
-        icon: "✍️",
-        url: "professionalwriting.html",
-        keywords: "writing email resume cv cover letter report"
-    }
-];
-
-/* =====================================
-   SEARCH ELEMENTS
-===================================== */
-
-const searchModal = document.getElementById("courseSearchModal");
-const searchInput = document.getElementById("globalCourseSearch");
-const searchResults = document.getElementById("courseSearchResults");
-const openSearchBtn = document.getElementById("openCourseSearch");
-const closeSearchBtn = document.getElementById("closeCourseSearch");
-
-let previousFocus = null;
-
-/* =====================================
-   RENDER SEARCH RESULTS
-===================================== */
-
-function renderCourseResults() {
-    const query = searchInput.value.toLowerCase().trim();
-
-    const filteredCourses = allCourses.filter(course => {
-        const text = (
-            course.title + " " +
-            course.category + " " +
-            course.keywords
-        ).toLowerCase();
-
-        return text.includes(query);
-    });
-
-    searchResults.replaceChildren();
-
-    if (filteredCourses.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "course-search-empty";
-        empty.textContent = "No courses found. Try another keyword.";
-        searchResults.appendChild(empty);
-        return;
-    }
-
-    filteredCourses.forEach(course => {
-        const link = document.createElement("a");
-        link.className = "course-search-item";
-        link.href = course.url;
-
-        const icon = document.createElement("span");
-        icon.className = "course-search-icon";
-        icon.textContent = course.icon;
-
-        const info = document.createElement("div");
-
-        const title = document.createElement("h4");
-        title.textContent = course.title;
-
-        const category = document.createElement("p");
-        category.textContent = course.category;
-
-        info.append(title, category);
-        link.append(icon, info);
-
-        searchResults.appendChild(link);
-    });
-}
-
-/* =====================================
-   OPEN SEARCH
-===================================== */
-
-function openCourseSearch() {
-    previousFocus = document.activeElement;
-    searchModal.classList.add("open");
-    document.body.style.overflow = "hidden";
-    searchInput.value = "";
-    renderCourseResults();
-    searchInput.focus();
-}
-
-/* =====================================
-   CLOSE SEARCH
-===================================== */
-
-function closeCourseSearch() {
-    searchModal.classList.remove("open");
-    document.body.style.overflow = "";
-    if (previousFocus && previousFocus.focus) {
-        previousFocus.focus();
-    }
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    const openSearchButton = document.getElementById("openCourseSearch");
-
-    if (openSearchButton) {
-        openSearchButton.addEventListener("click", openCourseSearch);
-    }
-    if (closeSearchBtn) {
-        closeSearchBtn.addEventListener("click", closeCourseSearch);
-    }
-    if (searchInput) {
-        searchInput.addEventListener("input", renderCourseResults);
-    }
-});
-
-/* Close when clicking outside the search box */
-searchModal.addEventListener("click", event => {
-    if (event.target === searchModal) {
-        closeCourseSearch();
-    }
-});
-
-/* Keyboard support */
-document.addEventListener("keydown", event => {
-    if (!searchModal.classList.contains("open")) return;
-
-    if (event.key === "Escape") {
-        closeCourseSearch();
-    }
-
-    if (event.key === "Tab") {
-        const focusable = Array.from(
-            searchModal.querySelectorAll(
-                'input, button, a[href]'
-            )
-        ).filter(el => el.getClientRects().length > 0);
-
-        if (!focusable.length) return;
-
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-
-        if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07111f">
+    <meta name="description" content="Learn practical digital, creative, technology and career skills with My Website.">
+    <title>Home | My Website</title>
+    <style>
+        :root {
+            --bg: #07111f;
+            --surface: #0d1b2d;
+            --surface-2: #13263d;
+            --text: #f7fafc;
+            --muted: #a9b8c9;
+            --line: #26394e;
+            --primary: #38bdf8;
+            --accent: #a78bfa;
+            --success: #34d399;
+            --radius: 22px;
         }
-    }
-});
-</script>
 
-<!-- =====================================
-     NAVIGATION
-===================================== -->
-
-<header class="navbar">
-    <nav class="nav-container" aria-label="Main navigation">
-
-        <a href="home.html" class="logo">
-            My<span>Website.</span>
-        </a>
-        <a href="connect.html" class="chat-btn">
-            💬 Live Chat
-        </a>
-
-        <ul class="nav-links" id="navLinks">
-            <li><a href="home.html" class="active" aria-current="page">Home</a></li>
-            <li><a href="aboutus.html">About</a></li>
-            <li><a href="service.html">Services</a></li>
-            <li><a href="language.html">Languages</a></li>
-            <li><a href="ourmission.html">Our Mission</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-
-        <div class="nav-actions">
-
-            <button
-                class="course-search-btn"
-                id="openCourseSearch"
-                type="button"
-                aria-label="Search all courses">
-                🔍
-            </button>
-
-            <button class="theme-btn"
-                    id="themeBtn"
-                    type="button"
-                    aria-label="Enable dark mode"
-                    aria-pressed="false">
-                ☾
-            </button>
-
-            <button class="menu-btn"
-                    id="menuBtn"
-                    type="button"
-                    aria-label="Open navigation menu"
-                    aria-expanded="false"
-                    aria-controls="navLinks">
-                ☰
-            </button>
-
-        </div>
-
-    </nav>
-</header>
-
-<main>
-
-<!-- =====================================
-     HERO SECTION
-===================================== -->
-
-<section class="hero" id="home">
-
-    <div class="container hero-grid">
-
-        <div class="hero-content">
-
-            <div class="hero-badge">
-                ✨ Explore • Learn • Create • Grow
-            </div>
-
-            <h1>
-                Empowering Your
-                <span class="gradient-text">
-                    Digital Future.
-                </span>
-            </h1>
-
-            <p>
-                Discover valuable digital skills, unlock your
-                creativity, and explore new opportunities
-                through modern learning experiences.
-            </p>
-            <div class="hero-buttons">
-
-                <a href="service.html" class="btn btn-primary">
-                    Explore Services →
-                </a>
-
-                <a href="ourmission.html" class="btn btn-outline">
-                    Our Mission
-                </a>
-
-            </div>
-
-            <div class="hero-highlights">
-                <span>✓ Beginner Friendly</span>
-                <span>✓ Creative Learning</span>
-                <span>✓ Digital Skills</span>
-            </div>
-
-        </div>
-
-        <!-- Dashboard illustration -->
-
-        <div class="hero-visual" aria-label="Illustration of a digital learning dashboard">
-
-            <div class="dashboard">
-
-                <div class="dashboard-top">
-
-                    <h3>Learning Dashboard</h3>
-
-                    <div class="dashboard-dots" aria-hidden="true">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-
-                </div>
-
-                <div class="dashboard-main">
-
-                    <small>YOUR LEARNING JOURNEY</small>
-
-                    <h2>Keep Growing 🚀</h2>
-
-                    <p>
-                        Every new skill brings
-                        a new opportunity.
-                    </p>
-
-                    <div class="progress-bar"
-                         role="img"
-                         aria-label="Illustrative progress bar showing 72 percent">
-                        <div class="progress-fill"></div>
-                    </div>
-
-                </div>
-
-                <div class="dashboard-cards">
-
-                    <div class="mini-card">
-                        <div class="icon">💻</div>
-                        <h4>Web Development</h4>
-                        <p>Build modern websites</p>
-                    </div>
-
-                    <div class="mini-card">
-                        <div class="icon">🎨</div>
-                        <h4>Graphic Design</h4>
-                        <p>Create visual designs</p>
-                    </div>
-
-                    <div class="mini-card">
-                        <div class="icon">🎬</div>
-                        <h4>Video Editing</h4>
-                        <p>Tell creative stories</p>
-                    </div>
-
-                    <div class="mini-card">
-                        <div class="icon">📈</div>
-                        <h4>Digital Marketing</h4>
-                        <p>Grow your digital skills</p>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- =====================================
-     SERVICES
-===================================== -->
-
-<section class="section" id="services">
-
-    <div class="container">
-
-        <div class="section-heading reveal">
-
-            <span class="section-label">EXPLORE SKILLS</span>
-
-            <h2>Discover Our Digital Services</h2>
-
-            <p>
-                Explore creative and technical skills
-                that can support your personal growth.
-            </p>
-
-        </div>
-
-        <div class="services-grid">
-
-            <article class="service-card reveal">
-                <div class="service-icon">💻</div>
-                <h3>Web Development</h3>
-                <p>
-                    Learn HTML, CSS, JavaScript
-                    and responsive website design.
-                </p>
-            </article>
-
-            <article class="service-card reveal">
-                <div class="service-icon">🎨</div>
-                <h3>Graphic Design</h3>
-                <p>
-                    Explore visual creativity,
-                    branding and design principles.
-                </p>
-            </article>
-
-            <article class="service-card reveal">
-                <div class="service-icon">🎬</div>
-                <h3>Video Editing</h3>
-                <p>
-                    Discover editing techniques,
-                    storytelling and content creation.
-                </p>
-            </article>
-
-            <article class="service-card reveal">
-                <div class="service-icon">📈</div>
-                <h3>Digital Marketing</h3>
-                <p>
-                    Explore SEO, social media
-                    marketing and digital branding.
-                </p>
-            </article>
-
-        </div>
-
-        <div style="text-align:center; margin-top:40px;">
-
-            <a href="service.html" class="btn btn-primary">
-                View All Services →
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- =====================================
-     LANGUAGE SECTION
-===================================== -->
-
-<section class="section language-section" id="languages">
-
-    <div class="container">
-
-        <div class="section-heading reveal">
-
-            <span class="section-label">LANGUAGE OPTIONS</span>
-
-            <h2>Explore Languages</h2>
-
-            <p>
-                Discover language options that help
-                make digital experiences more inclusive.
-            </p>
-
-        </div>
-
-        <div class="language-grid">
-
-            <div class="language-card reveal">
-                <h3>English</h3>
-                <p>English Language</p>
-            </div>
-
-            <div class="language-card reveal">
-                <h3>हिन्दी</h3>
-                <p>Hindi Language</p>
-            </div>
-
-            <div class="language-card reveal">
-                <h3>Kui</h3>
-                <p>Kui Language</p>
-            </div>
-
-            <div class="language-card reveal">
-                <h3>ଓଡ଼ିଆ</h3>
-                <p>Odia Language</p>
-            </div>
-
-        </div>
-
-        <div style="text-align:center; margin-top:40px;">
-
-            <a href="language.html" class="btn btn-primary">
-                View Languages →
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-</main>
-
-<!-- =====================================
-     FOOTER
-===================================== -->
-
-<footer class="footer">
-
-    <div class="container">
-
-        <div class="footer-grid">
-
-            <div class="footer-brand">
-
-                <a href="home.html" class="logo">
-                    My<span>Website.</span>
-                </a>
-
-                <p>
-                    Helping people discover digital skills,
-                    explore creativity and build
-                    a better future through learning.
-                </p>
-
-            </div>
-
-            <div>
-
-                <h3>Quick Links</h3>
-
-                <ul class="footer-links">
-                    <li><a href="home.html">Home</a></li>
-                    <li><a href="aboutus.html">About Us</a></li>
-                    <li><a href="service.html">Services</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
-                    <li></li><a href="terms.html">Terms & Conditions</a></li>
-                    <li><a href="disclaimer.html">Disclaimer</a></li>
-                </ul>
-
-            </div>
-
-            <div>
-
-                <h3>Explore</h3>
-
-                <ul class="footer-links">
-                    <li><a href="language.html">Languages</a></li>
-                    <li><a href="ourmission.html">Our Mission</a></li>
-                    <li><a href="#services">Digital Skills</a></li>
-                </ul>
-
-            </div>
-
-        </div>
-
-        <div class="footer-bottom">
-
-            <p>
-                © <span id="year">2026</span> My Website.
-                All Rights Reserved.
-            </p>
-
-        </div>
-
-    </div>
-
-</footer>
-
-<!-- BACK TO TOP -->
-
-<button class="back-to-top"
-        id="backToTop"
-        type="button"
-        aria-label="Back to top">
-    ↑
-</button>
-
-<!-- =====================================
-     JAVASCRIPT
-===================================== -->
-
-<script>
-"use strict";
-
-/* ELEMENTS */
-
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-const themeBtn = document.getElementById("themeBtn");
-const backToTop = document.getElementById("backToTop");
-const year = document.getElementById("year");
-
-/* MOBILE MENU */
-
-function closeMenu() {
-    navLinks.classList.remove("active");
-    menuBtn.setAttribute("aria-expanded", "false");
-    menuBtn.setAttribute("aria-label", "Open navigation menu");
-    menuBtn.textContent = "☰";
-}
-
-menuBtn.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("active");
-
-    menuBtn.setAttribute("aria-expanded", String(isOpen));
-    menuBtn.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-    );
-
-    menuBtn.textContent = isOpen ? "✕" : "☰";
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", closeMenu);
-});
-
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-        closeMenu();
-    }
-});
-
-document.addEventListener("click", event => {
-    if (
-        !navLinks.contains(event.target) &&
-        !menuBtn.contains(event.target)
-    ) {
-        closeMenu();
-    }
-});
-
-window.addEventListener("resize", () => {
-    if (window.innerWidth > 768) {
-        closeMenu();
-    }
-});
-
-/* DARK / LIGHT MODE */
-
-function updateThemeButton() {
-    const isLight = document.body.classList.contains("light-mode");
-
-    themeBtn.textContent = isLight ? "☾" : "☀";
-    themeBtn.setAttribute(
-        "aria-label",
-        isLight ? "Enable dark mode" : "Enable light mode"
-    );
-    themeBtn.setAttribute("aria-pressed", String(isLight));
-}
-
-themeBtn.addEventListener("click", () => {
-    document.body.classList.toggle("light-mode");
-    updateThemeButton();
-});
-
-updateThemeButton();
-
-/* SCROLL REVEAL */
-
-const revealElements = document.querySelectorAll(".reveal");
-const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-).matches;
-
-if ("IntersectionObserver" in window && !reducedMotion) {
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                observer.unobserve(entry.target);
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        body.light {
+            --bg: #f4f8fc;
+            --surface: #ffffff;
+            --surface-2: #eaf1f8;
+            --text: #102033;
+            --muted: #5f7185;
+            --line: #d7e1ec;
+        }
+        a { color: inherit; text-decoration: none; }
+        button, input { font: inherit; }
+        button { cursor: pointer; }
+        .container { width: min(1180px, calc(100% - 40px)); margin: auto; }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--line);
+            background: color-mix(in srgb, var(--bg) 88%, transparent);
+            backdrop-filter: blur(18px);
+        }
+        .nav-inner {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+        }
+        .brand { font-size: 22px; font-weight: 800; letter-spacing: -.6px; }
+        .brand span { color: var(--primary); }
+        .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+        .nav-links a { color: var(--muted); font-size: 14px; font-weight: 650; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .nav-actions { display: flex; gap: 9px; }
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--surface);
+            color: var(--text);
+        }
+        .menu-btn { display: none; }
+
+        .hero {
+            position: relative;
+            padding: 92px 0 78px;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 520px;
+            height: 520px;
+            right: -160px;
+            top: -220px;
+            border-radius: 50%;
+            background: rgba(56,189,248,.16);
+            filter: blur(90px);
+        }
+        .hero-grid {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 70px;
+            align-items: center;
+        }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 22px;
+            padding: 7px 12px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--primary);
+            background: var(--surface);
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .hero h1 {
+            max-width: 720px;
+            font-size: clamp(42px, 6vw, 72px);
+            line-height: 1.08;
+            letter-spacing: -3px;
+        }
+        .hero h1 span { color: var(--primary); }
+        .hero-copy {
+            max-width: 620px;
+            margin: 24px 0 30px;
+            color: var(--muted);
+            font-size: 18px;
+        }
+        .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 48px;
+            padding: 0 22px;
+            border: 1px solid transparent;
+            border-radius: 13px;
+            font-weight: 750;
+        }
+        .btn-primary { background: var(--primary); color: #062036; }
+        .btn-secondary { border-color: var(--line); background: var(--surface); color: var(--text); }
+        .hero-proof { display: flex; gap: 22px; margin-top: 28px; color: var(--muted); font-size: 13px; }
+        .hero-proof span::before { content: "✓"; color: var(--success); margin-right: 7px; }
+
+        .dashboard {
+            padding: 18px;
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            background: var(--surface);
+            box-shadow: 0 28px 80px rgba(0,0,0,.22);
+        }
+        .dashboard-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .dashboard-head h2 { font-size: 16px; }
+        .dots { display: flex; gap: 6px; }
+        .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+        .dots i:first-child { background: #fb7185; }
+        .dots i:nth-child(2) { background: #fbbf24; }
+        .dots i:last-child { background: #34d399; }
+        .journey {
+            padding: 22px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #075985, #4f46e5);
+            color: white;
+        }
+        .journey small { color: #dbeafe; letter-spacing: 1px; }
+        .journey h3 { margin: 7px 0 4px; font-size: 25px; }
+        .journey p { color: #dbeafe; font-size: 13px; }
+        .progress { height: 7px; margin-top: 18px; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.25); }
+        .progress span { display: block; width: 72%; height: 100%; background: #67e8f9; border-radius: inherit; }
+        .skill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+        .skill-card { padding: 14px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface-2); }
+        .skill-card b { display: block; margin: 7px 0 3px; font-size: 13px; }
+        .skill-card p { color: var(--muted); font-size: 11px; }
+
+        .section { padding: 82px 0; }
+        .section-alt { background: var(--surface); }
+        .section-title { max-width: 680px; margin-bottom: 38px; }
+        .section-title small { color: var(--primary); font-weight: 800; letter-spacing: 1.5px; }
+        .section-title h2 { margin: 8px 0 12px; font-size: clamp(30px, 4vw, 44px); letter-spacing: -1.5px; }
+        .section-title p { color: var(--muted); }
+        .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .card {
+            padding: 26px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: var(--surface);
+            transition: transform .2s, border-color .2s;
+        }
+        .card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .card-icon { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 18px; border-radius: 13px; background: var(--surface-2); font-size: 22px; }
+        .card h3 { margin-bottom: 8px; font-size: 18px; }
+        .card p { color: var(--muted); font-size: 14px; }
+        .language-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .language { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); text-align: center; }
+        .language h3 { font-size: 21px; }
+        .language p { color: var(--muted); font-size: 13px; }
+        .cta { padding: 72px 0; text-align: center; }
+        .cta-box { padding: 54px 24px; border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(135deg, var(--surface), var(--surface-2)); }
+        .cta h2 { font-size: clamp(30px, 4vw, 44px); }
+        .cta p { max-width: 620px; margin: 14px auto 24px; color: var(--muted); }
+
+        footer { border-top: 1px solid var(--line); padding: 42px 0; color: var(--muted); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+        .footer-grid h3 { margin-bottom: 14px; color: var(--text); }
+        .footer-grid ul { list-style: none; }
+        .footer-grid li { margin: 8px 0; }
+        .footer-bottom { margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; }
+
+        .search-modal { position: fixed; inset: 0; z-index: 500; display: none; place-items: start center; padding: 12vh 20px 20px; background: rgba(0,0,0,.68); backdrop-filter: blur(8px); }
+        .search-modal.open { display: grid; }
+        .search-box { width: min(640px, 100%); max-height: 78vh; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+        .search-head { display: flex; gap: 10px; padding: 16px; border-bottom: 1px solid var(--line); }
+        .search-head input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 16px; }
+        .search-head button { border: 0; background: transparent; color: var(--muted); font-size: 20px; }
+        .search-results { max-height: 56vh; overflow-y: auto; padding: 10px; }
+        .search-result { display: flex; gap: 12px; align-items: center; padding: 13px; border-radius: 12px; }
+        .search-result:hover { background: var(--surface-2); }
+        .search-result span { font-size: 22px; }
+        .search-result h4 { font-size: 14px; }
+        .search-result p { color: var(--muted); font-size: 12px; }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 76px;
+                left: 0;
+                width: 100%;
+                padding: 18px 20px 24px;
+                flex-direction: column;
+                align-items: flex-start;
+                background: var(--bg);
+                border-bottom: 1px solid var(--line);
             }
+            .nav-links.open { display: flex; }
+            .menu-btn { display: block; }
+            .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+            .dashboard { max-width: 520px; margin: auto; }
+            .card-grid, .language-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 560px) {
+            .container { width: min(100% - 28px, 1180px); }
+            .hero { padding: 68px 0 58px; }
+            .hero h1 { letter-spacing: -2px; }
+            .hero-copy { font-size: 16px; }
+            .hero-proof { flex-direction: column; gap: 8px; }
+            .card-grid, .language-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <nav class="container nav-inner" aria-label="Main navigation">
+            <a class="brand" href="index.html">My<span>Website.</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a class="active" href="index.html">Home</a></li>
+                <li><a href="aboutus.html">About</a></li>
+                <li><a href="service.html">Services</a></li>
+                <li><a href="language.html">Languages</a></li>
+                <li><a href="ourmission.html">Our Mission</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="icon-btn" id="searchBtn" aria-label="Search courses">⌕</button>
+                <button class="icon-btn" id="themeBtn" aria-label="Switch theme">☾</button>
+                <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="eyebrow">Learn • Create • Grow</span>
+                    <h1>Build skills for a <span>better digital future.</span></h1>
+                    <p class="hero-copy">Explore practical courses in technology, design, marketing, communication and career development.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="service.html">Explore courses</a>
+                        <a class="btn btn-secondary" href="aboutus.html">About us</a>
+                    </div>
+                    <div class="hero-proof">
+                        <span>Beginner friendly</span>
+                        <span>Practical learning</span>
+                        <span>Flexible access</span>
+                    </div>
+                </div>
+
+                <div class="dashboard" aria-label="Learning dashboard preview">
+                    <div class="dashboard-head">
+                        <h2>Learning Dashboard</h2>
+                        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="journey">
+                        <small>YOUR LEARNING JOURNEY</small>
+                        <h3>Keep Growing</h3>
+                        <p>Every new skill creates a new opportunity.</p>
+                        <div class="progress"><span></span></div>
+                    </div>
+                    <div class="skill-grid">
+                        <div class="skill-card"><span>💻</span><b>Web Development</b><p>Build modern websites</p></div>
+                        <div class="skill-card"><span>🎨</span><b>Graphic Design</b><p>Create visual designs</p></div>
+                        <div class="skill-card"><span>🎬</span><b>Video Editing</b><p>Tell creative stories</p></div>
+                        <div class="skill-card"><span>📈</span><b>Digital Marketing</b><p>Grow online skills</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="services">
+            <div class="container">
+                <div class="section-title">
+                    <small>EXPLORE SKILLS</small>
+                    <h2>Courses for every next step</h2>
+                    <p>Choose a practical skill area and start building knowledge you can use in real projects.</p>
+                </div>
+                <div class="card-grid">
+                    <article class="card"><div class="card-icon">💻</div><h3>Web Development</h3><p>Learn HTML, CSS, JavaScript and responsive website design.</p></article>
+                    <article class="card"><div class="card-icon">🎨</div><h3>Graphic Design</h3><p>Explore visual creativity, branding and design principles.</p></article>
+                    <article class="card"><div class="card-icon">🎬</div><h3>Video Editing</h3><p>Discover editing techniques, storytelling and content creation.</p></article>
+                    <article class="card"><div class="card-icon">📈</div><h3>Digital Marketing</h3><p>Explore SEO, social media marketing and digital branding.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="languages">
+            <div class="container">
+                <div class="section-title">
+                    <small>LANGUAGE OPTIONS</small>
+                    <h2>Learn in a language you know</h2>
+                    <p>Explore language options designed to make learning more accessible.</p>
+                </div>
+                <div class="language-grid">
+                    <article class="language"><h3>English</h3><p>English Language</p></article>
+                    <article class="language"><h3>हिन्दी</h3><p>Hindi Language</p></article>
+                    <article class="language"><h3>Kui</h3><p>Kui Language</p></article>
+                    <article class="language"><h3>ଓଡ଼ିଆ</h3><p>Odia Language</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container cta-box">
+                <h2>Ready to keep learning?</h2>
+                <p>Explore our full course collection and find the skills that match your goals.</p>
+                <a class="btn btn-primary" href="service.html">View all services</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div><a class="brand" href="index.html">My<span>Website.</span></a><p style="margin-top:14px">Practical learning for digital skills, creativity and growth.</p></div>
+                <div><h3>Explore</h3><ul><li><a href="aboutus.html">About Us</a></li><li><a href="service.html">Services</a></li><li><a href="language.html">Languages</a></li></ul></div>
+                <div><h3>Information</h3><ul><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms & Conditions</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></div>
+            </div>
+            <div class="footer-bottom">© <span id="year"></span> My Website. All Rights Reserved.</div>
+        </div>
+    </footer>
+
+    <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Course search">
+        <div class="search-box">
+            <div class="search-head">
+                <input id="searchInput" type="search" placeholder="Search courses..." aria-label="Search courses" autocomplete="off">
+                <button id="closeSearch" aria-label="Close search">×</button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <script>
+        const courses = [
+            ["HTML & CSS Full Course","Web Development","🌐","HTML & CSS.html","html css website frontend"],
+            ["JavaScript Full Course","Programming","💻","javascript.html","javascript js coding"],
+            ["React JS Full Course","Web Development","⚛️","reactjs.html","react frontend"],
+            ["Node.js Full Course","Backend Development","🟢","nodejsfullcourse.html","node backend server"],
+            ["MySQL Full Course","Database","🗄️","mysqlpage.html","mysql sql database"],
+            ["Python Full Course","Programming","🐍","python.html","python coding"],
+            ["AI Tools Full Course","Artificial Intelligence","🤖","AI-TOOLS-COURSE.html","ai tools"],
+            ["Cybersecurity Full Course","Technology","🔐","cybersecurity.html","security"],
+            ["Social Media Marketing","Marketing","📱","socialmediamarketingcourse.html","social media"],
+            ["SEO Full Course","Marketing","📈","seo.html","seo google"],
+            ["Public Speaking","Soft Skills","🎤","publicspeaking.html","speaking confidence"],
+            ["Communication Skills","Soft Skills","💬","communication.html","communication"],
+            ["Professional Networking","Career Skills","🤝","networking.html","networking career"],
+            ["Interview Skills","Career Skills","💼","interview-skills.html","interview job"],
+            ["Professional Writing","Career Skills","✍️","professionalwriting.html","writing resume"]
+        ];
+
+        const searchModal = document.getElementById("searchModal");
+        const searchInput = document.getElementById("searchInput");
+        const searchResults = document.getElementById("searchResults");
+        const navLinks = document.getElementById("navLinks");
+        const menuBtn = document.getElementById("menuBtn");
+
+        function renderResults() {
+            const query = searchInput.value.toLowerCase().trim();
+            const matches = courses.filter(c => c.join(" ").toLowerCase().includes(query));
+            searchResults.replaceChildren();
+            if (!matches.length) {
+                const empty = document.createElement("p");
+                empty.style.padding = "20px";
+                empty.textContent = "No courses found.";
+                searchResults.append(empty);
+                return;
+            }
+            matches.forEach(([title, category, icon, url]) => {
+                const link = document.createElement("a");
+                link.className = "search-result";
+                link.href = url;
+                link.innerHTML = `<span>${icon}</span><div><h4></h4><p></p></div>`;
+                link.querySelector("h4").textContent = title;
+                link.querySelector("p").textContent = category;
+                searchResults.append(link);
+            });
+        }
+        function openSearch() {
+            searchModal.classList.add("open");
+            searchInput.value = "";
+            renderResults();
+            searchInput.focus();
+        }
+        function closeSearch() {
+            searchModal.classList.remove("open");
+        }
+        document.getElementById("searchBtn").addEventListener("click", openSearch);
+        document.getElementById("closeSearch").addEventListener("click", closeSearch);
+        searchModal.addEventListener("click", e => { if (e.target === searchModal) closeSearch(); });
+        searchInput.addEventListener("input", renderResults);
+        document.addEventListener("keydown", e => { if (e.key === "Escape") closeSearch(); });
+
+        menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+        document.getElementById("themeBtn").addEventListener("click", () => {
+            document.body.classList.toggle("light");
+            document.getElementById("themeBtn").textContent = document.body.classList.contains("light") ? "☀" : "☾";
         });
-    }, {
-        threshold: 0.08
-    });
-
-    document.documentElement.classList.add("js-ready");
-
-    revealElements.forEach(element => {
-        observer.observe(element);
-    });
-}
-
-/* BACK TO TOP */
-
-function updateBackToTop() {
-    backToTop.classList.toggle(
-        "show",
-        window.scrollY > 400
-    );
-}
-
-window.addEventListener("scroll", updateBackToTop, {
-    passive: true
-});
-
-updateBackToTop();
-
-backToTop.addEventListener("click", () => {
-    window.scrollTo({
-        top: 0,
-        behavior: reducedMotion ? "auto" : "smooth"
-    });
-});
-
-/* AUTOMATIC COPYRIGHT YEAR */
-
-year.textContent = new Date().getFullYear();
-
-</script>
-
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
 </body>
 </html>
