@@ -73,6 +73,20 @@
         }
         .menu-btn { display: none; }
 
+        .chat-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 0 14px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #38bdf8, #6366f1);
+            color: white;
+            font-size: 12px;
+            font-weight: 750;
+            white-space: nowrap;
+        }
+
         .hero {
             position: relative;
             padding: 92px 0 78px;
@@ -232,6 +246,7 @@
             }
             .nav-links.open { display: flex; }
             .menu-btn { display: block; }
+            .chat-btn { min-height: 38px; padding: 0 12px; }
             .hero-grid { grid-template-columns: 1fr; gap: 48px; }
             .dashboard { max-width: 520px; margin: auto; }
             .card-grid, .language-grid { grid-template-columns: repeat(2, 1fr); }
@@ -260,6 +275,7 @@
                 <li><a href="contact.html">Contact</a></li>
             </ul>
             <div class="nav-actions">
+                <a class="chat-btn" href="connect.html">💬 Live Chat</a>
                 <button class="icon-btn" id="searchBtn" aria-label="Search courses">⌕</button>
                 <button class="icon-btn" id="themeBtn" aria-label="Switch theme">☾</button>
                 <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
