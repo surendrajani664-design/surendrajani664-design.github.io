@@ -169,15 +169,54 @@
         .dots i:nth-child(2) { background: #fbbf24; }
         .dots i:last-child { background: #34d399; }
         .journey {
-            padding: 22px;
+            position: relative;
+            min-height: 190px;
+            padding: 26px;
             border-radius: 18px;
             background: linear-gradient(135deg, #075985, #4f46e5);
             color: white;
+            overflow: hidden;
         }
-        .journey small { color: #dbeafe; letter-spacing: 1px; }
-        .journey h3 { margin: 7px 0 4px; font-size: 25px; }
-        .journey p { color: #dbeafe; font-size: 13px; }
-        .progress { height: 7px; margin-top: 18px; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.25); }
+        .journey::after {
+            content: "";
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            right: -70px;
+            bottom: -80px;
+            border: 28px solid rgba(255,255,255,.08);
+            border-radius: 50%;
+        }
+        .journey small {
+            position: relative;
+            z-index: 1;
+            color: #dbeafe;
+            font-size: 11px;
+            letter-spacing: 1.2px;
+        }
+        .journey h3 {
+            position: relative;
+            z-index: 1;
+            margin: 10px 0 6px;
+            font-size: 27px;
+            line-height: 1.2;
+        }
+        .journey p {
+            position: relative;
+            z-index: 1;
+            color: #dbeafe;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .progress {
+            position: relative;
+            z-index: 1;
+            height: 8px;
+            margin-top: 22px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: rgba(255,255,255,.25);
+        }
         .progress span { display: block; width: 72%; height: 100%; background: #67e8f9; border-radius: inherit; }
         .skill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
         .skill-card { padding: 14px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface-2); }
@@ -210,6 +249,81 @@
         .cta-box { padding: 54px 24px; border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(135deg, var(--surface), var(--surface-2)); }
         .cta h2 { font-size: clamp(30px, 4vw, 44px); }
         .cta p { max-width: 620px; margin: 14px auto 24px; color: var(--muted); }
+
+        .new-year {
+            position: relative;
+            min-height: 430px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            isolation: isolate;
+            background: #07111f;
+        }
+        .new-year-video,
+        .new-year-overlay {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .new-year-video {
+            z-index: -2;
+            object-fit: cover;
+        }
+        .new-year-overlay {
+            z-index: -1;
+            background: linear-gradient(90deg, rgba(7,17,31,.88), rgba(7,17,31,.45), rgba(7,17,31,.82));
+        }
+        .new-year::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(circle, #67e8f9 0 3px, transparent 4px),
+                radial-gradient(circle, #fbbf24 0 3px, transparent 4px),
+                radial-gradient(circle, #fb7185 0 3px, transparent 4px),
+                radial-gradient(circle, #a78bfa 0 3px, transparent 4px);
+            background-size: 92px 92px, 137px 137px, 173px 173px, 211px 211px;
+            background-position: 10px 20px, 40px 70px, 80px 10px, 130px 45px;
+            opacity: .35;
+            animation: celebration-confetti 14s linear infinite;
+        }
+        @keyframes celebration-confetti {
+            to { background-position: 10px 112px, 40px 207px, 80px 183px, 130px 256px; }
+        }
+        .new-year-content {
+            position: relative;
+            z-index: 1;
+            width: min(760px, calc(100% - 40px));
+            padding: 72px 20px;
+            text-align: center;
+            text-shadow: 0 4px 24px rgba(0,0,0,.45);
+        }
+        .new-year-content small {
+            display: inline-block;
+            margin-bottom: 14px;
+            color: #67e8f9;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2.4px;
+            text-transform: uppercase;
+        }
+        .new-year-content h2 {
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.05;
+            letter-spacing: -2.5px;
+        }
+        .new-year-content h2 span {
+            color: #67e8f9;
+        }
+        .new-year-content p {
+            max-width: 620px;
+            margin: 20px auto 0;
+            color: #e5edf7;
+            font-size: clamp(16px, 2vw, 20px);
+        }
 
         footer { border-top: 1px solid var(--line); padding: 42px 0; color: var(--muted); }
         .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
@@ -284,6 +398,18 @@
     </header>
 
     <main>
+        <section class="new-year" aria-labelledby="newYearTitle">
+            <video class="new-year-video" autoplay muted loop playsinline preload="metadata" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='1600' height='900' fill='%2307111f'/%3E%3C/svg%3E">
+                <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+            </video>
+            <div class="new-year-overlay"></div>
+            <div class="new-year-content">
+                <small>Welcome 2027</small>
+                <h2 id="newYearTitle">Happy New Year <span>2027!</span></h2>
+                <p>May this year bring you new opportunities, joyful moments, success, good health and the courage to achieve every dream.</p>
+            </div>
+        </section>
+
         <section class="hero">
             <div class="container hero-grid">
                 <div>
@@ -451,6 +577,11 @@
             document.getElementById("themeBtn").textContent = document.body.classList.contains("light") ? "☀" : "☾";
         });
         document.getElementById("year").textContent = new Date().getFullYear();
+
+        const celebrationVideo = document.querySelector(".new-year-video");
+        if (celebrationVideo) {
+            celebrationVideo.addEventListener("canplay", () => celebrationVideo.play().catch(() => {}), { once: true });
+        }
     </script>
 </body>
 </html>
