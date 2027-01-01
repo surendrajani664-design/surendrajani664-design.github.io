@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free beginner-friendly decision making course with 15 lessons, interactive tools and quizzes.">
+<title>Decision Making Masterclass</title>
+<style>
+:root{
+ --primary:#4f46e5;--secondary:#06b6d4;
+ --dark:#172033;--muted:#526079;
+ --bg:#f5f7ff;--border:#e1e7f3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--dark);font:16px/1.75 Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+#scrollbar{position:fixed;top:0;left:0;height:5px;width:0;background:linear-gradient(90deg,#22d3ee,#6366f1,#a855f7);z-index:99}
+.hero{text-align:center;color:white;padding:72px 20px;background:linear-gradient(125deg,#0f172a,#4338ca,#0891b2)}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.2;margin:15px 0}
+.hero p{max-width:720px;margin:0 auto 25px;color:#e0e7ff}
+.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff55;padding:7px 18px;border-radius:30px;font-size:13px}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
+.stats span{background:#ffffff22;padding:9px 15px;border-radius:10px}
+.layout{max-width:1280px;margin:30px auto;padding:0 18px;display:grid;grid-template-columns:285px minmax(0,1fr);gap:24px;align-items:start}
+.sidebar,.main{background:white;border-radius:20px;box-shadow:0 10px 35px #0f172a0d}
+.sidebar{padding:22px;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.sidebar h3{margin:0 0 15px}
+.lesson-btn{display:block;width:100%;padding:12px;text-align:left;border:0;background:transparent;color:#475569;border-radius:10px;margin:3px 0;font-size:14px}
+.lesson-btn:hover{background:#eef2ff}
+.lesson-btn.active{background:#e0e7ff;color:#4338ca;font-weight:bold}
+.progress-track{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden}
+#courseBar{height:100%;width:0;background:linear-gradient(90deg,#6366f1,#06b6d4);transition:width .3s}
+.main{padding:35px;min-width:0}
+.eyebrow{color:var(--primary);font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:1px}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.3}
+h3{color:#4338ca;margin-top:28px}
+p,li{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:20px 0}
+.card{padding:20px;border:1px solid var(--border);border-radius:14px;background:#f8faff}
+.card h4{color:#4338ca;margin:0 0 8px}
+.box{padding:20px;border-radius:12px;margin:20px 0;background:#eef2ff;border-left:4px solid #6366f1}
+.box.green{background:#ecfdf5;border-color:#10b981}
+.box.orange{background:#fff7ed;border-color:#f97316}
+.exercise{padding:24px;border:1px solid #c7d2fe;background:linear-gradient(135deg,#eef2ff,#f0fdfa);border-radius:18px;margin:25px 0}
+.exercise h3{margin-top:0}
+label{display:block;margin:12px 0 5px;font-weight:bold;font-size:14px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:white;min-width:0}
+textarea{min-height:95px;resize:vertical}
+.primary,.secondary,.choice{padding:12px 18px;border:0;border-radius:10px;font-weight:bold;transition:transform .2s}
+.primary{background:var(--primary);color:white}
+.secondary{background:#e2e8f0;color:var(--dark)}
+.primary:hover,.secondary:hover,.choice:hover{transform:translateY(-2px)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.choice{display:block;width:100%;text-align:left;margin:8px 0;background:white;border:1px solid #cbd5e1;color:#334155}
+.choice.selected{background:#dbeafe;border-color:#4f46e5}
+.choice.correct{background:#dcfce7;border-color:#16a34a}
+.choice.wrong{background:#fee2e2;border-color:#dc2626}
+.result{background:white;border:1px solid #cbd5e1;padding:15px;border-radius:12px;margin-top:15px;white-space:pre-line;overflow-wrap:anywhere}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.nav{display:flex;justify-content:space-between;gap:12px;padding-top:25px;border-top:1px solid var(--border);margin-top:35px}
+.small{font-size:13px;color:#64748b}
+.check-item{display:flex;align-items:center;gap:12px;padding:9px 0;font-weight:normal}
+.check-item input{width:auto}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .65s,transform .65s}
+.reveal.visible{opacity:1;transform:none}
+footer{text-align:center;padding:35px 20px;color:#64748b;font-size:14px}
+a{color:#4338ca}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{position:static;max-height:none}
+ .main{padding:23px}
+ .grid{grid-template-columns:1fr}
+ .hero{padding:55px 18px}
+}
+@media(max-width:420px){
+ .layout{padding:0 12px}
+ .main{padding:18px}
+ .exercise{padding:16px}
+ .nav button{padding:10px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="scrollbar"></div>
+
+<header class="hero">
+ <span class="badge">🎓 FREE BEGINNER COURSE</span>
+ <h1>🧠 Decision Making<br>Masterclass</h1>
+ <p>Learn how to make thoughtful choices, solve everyday problems, compare options and build confidence in your decisions.</p>
+ <div class="stats">
+  <span>📚 15 Lessons</span>
+  <span>⚖️ Comparison Tools</span>
+  <span>🎯 Practical Exercises</span>
+  <span>🏆 Final Quiz</span>
+ </div>
+</header>
+
+<div class="layout">
+ <aside class="sidebar">
+  <h3>📚 Course Lessons</h3>
+  <div id="lessonList"></div>
+  <hr style="border:0;border-top:1px solid #e2e8f0;margin:20px 0">
+  <strong>Course Progress</strong>
+  <p id="progressText">0% Completed</p>
+  <div class="progress-track"><div id="courseBar"></div></div>
+  <p class="small">Progress is saved in this browser.</p>
+ </aside>
+
+ <main class="main">
+  <span class="eyebrow" id="lessonLabel"></span>
+  <h2 id="lessonTitle"></h2>
+  <div id="lessonBody"></div>
+  <div class="nav">
+   <button class="secondary" id="prevBtn">← Previous</button>
+   <button class="primary" id="nextBtn">Complete & Next →</button>
+  </div>
+ </main>
+</div>
+
+<footer>
+ <strong>Decision Making Masterclass</strong>
+ <p>Think • Compare • Choose • Learn</p>
+ <p>Educational content only. Important legal, medical and financial decisions may require professional advice.</p>
+ <p>Learn more:
+ <a href="https://www.umassd.edu/fycm/decision-making/process/" target="_blank" rel="noopener">Decision-Making Process</a> |
+ <a href="https://libguides.usask.ca/CriticalThinkingTutorial/HowReasoningFails/CognitiveBiases" target="_blank" rel="noopener">Cognitive Biases</a>
+ </p>
+</footer>
+
+<script>
+"use strict";
+
+const quizBlock=(question,options,answer,explanation)=>`
+<div class="exercise">
+<h3>🧠 Quick Check</h3>
+<p>${question}</p>
+<div class="quick" data-answer="${answer}" data-explain="${explanation}">
+${options.map((o,i)=>`<button class="choice" data-option="${i}">${o}</button>`).join("")}
+<p class="feedback" aria-live="polite"></p>
+</div></div>`;
+
+const lessons=[
+{
+title:"Introduction to Decision Making",
+html:`
+<p>Decision making means choosing what to do from two or more possible options.</p>
+<p>You make decisions every day, such as what to study, how to spend your time and which goals to pursue.</p>
+<h3>Why is decision making important?</h3>
+<ul><li>It helps you solve problems.</li><li>It helps you use time and resources wisely.</li><li>It encourages independent thinking.</li><li>It helps you take responsibility for your choices.</li></ul>
+<div class="grid">
+<div class="card"><h4>🎯 Identify</h4>Understand what needs to be decided.</div>
+<div class="card"><h4>🔍 Explore</h4>Look at possible options.</div>
+<div class="card"><h4>⚖️ Compare</h4>Consider benefits and drawbacks.</div>
+<div class="card"><h4>✅ Choose</h4>Make a thoughtful decision.</div>
+</div>
+<div class="box green"><strong>Example:</strong> You have one free hour. You could study, exercise or watch a movie. Your choice depends on your priorities.</div>
+${quizBlock("What is decision making?",["Avoiding choices","Choosing between options","Always following friends"],1,"Decision making involves selecting an option.")}
+`
+},
+{
+title:"Types of Decisions",
+html:`
+<p>Some decisions are simple and temporary. Others can affect your future.</p>
+<h3>Everyday decisions</h3>
+<p>Examples include choosing a meal, planning your day or deciding when to take a break.</p>
+<h3>Important decisions</h3>
+<p>Examples include selecting a course, changing a job or making a major purchase.</p>
+<div class="box">A small decision may need only a quick check. A high-impact decision deserves more information and careful thought.</div>
+<h3>Other useful categories</h3>
+<ul><li><strong>Individual:</strong> You decide for yourself.</li><li><strong>Group:</strong> Several people discuss and choose.</li><li><strong>Reversible:</strong> You can change the decision relatively easily.</li><li><strong>Hard to reverse:</strong> Changing the decision may be costly or difficult.</li></ul>
+${quizBlock("Which decision usually deserves more careful research?",["Choosing a pen color","Choosing a college course","Choosing a playlist"],1,"Education choices can have longer-term consequences.")}
+`
+},
+{
+title:"The 7-Step Decision Process",
+html:`
+<p>A structured process helps you think clearly instead of guessing.</p>
+<h3>Seven steps</h3>
+<ol>
+<li><strong>Identify:</strong> Define the decision.</li>
+<li><strong>Research:</strong> Gather relevant information.</li>
+<li><strong>List:</strong> Find possible options.</li>
+<li><strong>Compare:</strong> Evaluate evidence and consequences.</li>
+<li><strong>Choose:</strong> Select a suitable option.</li>
+<li><strong>Act:</strong> Put your decision into practice.</li>
+<li><strong>Review:</strong> Learn from the result.</li>
+</ol>
+<div class="box green"><strong>Example:</strong> Before buying a laptop, define your purpose, research models, compare prices and features, choose one, then review whether it meets your needs.</div>
+${quizBlock("What comes after taking action?",["Reviewing results","Ignoring results","Forgetting the goal"],0,"Reviewing outcomes helps you learn.")}
+`
+},
+{
+title:"Identifying the Real Problem",
+html:`
+<p>Before solving a problem, make sure you understand what the problem actually is.</p>
+<h3>Ask yourself</h3>
+<ul><li>What is happening?</li><li>Why does it matter?</li><li>What outcome do I want?</li><li>What is within my control?</li></ul>
+<div class="box"><strong>Example:</strong> "I am bad at studying" is vague. "I struggle to finish homework because I start late" identifies a more specific issue.</div>
+<div class="exercise">
+<h3>📝 Define Your Decision</h3>
+<label for="problem">What do you need to decide?</label>
+<textarea id="problem" maxlength="500" placeholder="Example: How can I manage my study time?"></textarea>
+<label for="goal">What outcome do you want?</label>
+<textarea id="goal" maxlength="500" placeholder="Example: Finish homework before dinner"></textarea>
+<button class="primary" id="saveProblem">Save My Decision</button>
+<div class="result" id="problemResult" aria-live="polite">Write your decision and goal.</div>
+</div>`
+},
+{
+title:"Gathering Reliable Information",
+html:`
+<p>Information helps you understand your choices before acting.</p>
+<h3>How to gather information</h3>
+<ol><li>List what you already know.</li><li>Identify missing details.</li><li>Use trustworthy sources.</li><li>Ask knowledgeable people.</li><li>Check whether information is current and relevant.</li></ol>
+<h3>Facts vs opinions</h3>
+<div class="grid">
+<div class="card"><h4>Fact</h4>A claim that can be checked against evidence.</div>
+<div class="card"><h4>Opinion</h4>A personal judgment or preference.</div>
+</div>
+<div class="box green"><strong>Example:</strong> "This laptop has 16 GB RAM" is a checkable specification. "This is the best laptop" depends on someone's criteria.</div>
+${quizBlock("Which is a better source for checking course eligibility?",["Official course requirements","A random rumor","An unrelated advertisement"],0,"Check relevant information against official sources.")}
+`
+},
+{
+title:"Finding Different Options",
+html:`
+<p>Do not assume the first option is your only choice.</p>
+<h3>Ways to find alternatives</h3>
+<ul><li>Brainstorm without judging ideas immediately.</li><li>Ask what other paths are available.</li><li>Consider combining options.</li><li>Include the option of waiting when appropriate.</li></ul>
+<div class="box"><strong>Example:</strong> If you want to learn coding, you might choose a free course, a paid course, a book or a study group.</div>
+<div class="exercise">
+<h3>🌳 Simple Decision Tree</h3>
+<p>Scenario: You have an important assignment due tomorrow.</p>
+<div id="tree">
+<button class="choice" data-tree="start">Explore My Choices</button>
+</div>
+<div class="result" id="treeResult" aria-live="polite">Explore possible actions and consequences.</div>
+</div>`
+},
+{
+title:"Pros and Cons Analysis",
+html:`
+<p>A pros and cons list helps you see possible benefits and drawbacks side by side.</p>
+<h3>How to use it</h3>
+<ol><li>Write one option.</li><li>List possible benefits.</li><li>List possible disadvantages.</li><li>Consider how important each point is.</li><li>Compare the overall picture.</li></ol>
+<div class="box orange">Counting pros and cons alone is not enough. One serious risk may matter more than several small benefits.</div>
+<div class="exercise">
+<h3>⚖️ Pros & Cons Analyzer</h3>
+<label for="optionName">Option name</label>
+<input id="optionName" maxlength="100" placeholder="Example: Join an online course">
+<label for="pros">Benefits (one per line)</label>
+<textarea id="pros" maxlength="1200" placeholder="Flexible schedule&#10;Learn new skills"></textarea>
+<label for="cons">Drawbacks (one per line)</label>
+<textarea id="cons" maxlength="1200" placeholder="Needs regular practice&#10;Internet required"></textarea>
+<button class="primary" id="analyzePros">Analyze Option</button>
+<div class="result" id="prosResult" aria-live="polite">Enter your option and lists.</div>
+</div>`
+},
+{
+title:"Comparing Options with Scores",
+html:`
+<p>A decision matrix lets you compare options using the same criteria.</p>
+<p>Criteria are things that matter to you, such as affordability, convenience and quality.</p>
+<h3>How scoring works</h3>
+<ol><li>Choose your criteria.</li><li>Rate each option from 1 to 5.</li><li>Add the ratings.</li><li>Review important differences before deciding.</li></ol>
+<div class="exercise">
+<h3>📊 Decision Comparison Tool</h3>
+<p>Rate two options. 1 means poor fit and 5 means excellent fit.</p>
+<label for="optionA">Option A</label><input id="optionA" maxlength="80" value="Course A">
+<label for="optionB">Option B</label><input id="optionB" maxlength="80" value="Course B">
+<div id="scoreInputs"></div>
+<button class="primary" id="compareOptions">Compare Options</button>
+<div class="result" id="compareResult" aria-live="polite">Choose ratings to compare.</div>
+</div>
+<div class="box orange">Scores are a thinking aid, not a guarantee. Criteria may have different importance, and serious risks require separate consideration.</div>`
+},
+{
+title:"Understanding Risk and Consequences",
+html:`
+<p>Every decision can have possible outcomes, including benefits, costs and uncertainties.</p>
+<h3>Ask three questions</h3>
+<ul><li>What could go well?</li><li>What could go wrong?</li><li>What could I do if the result is disappointing?</li></ul>
+<div class="box"><strong>Example:</strong> Joining a course may help you develop skills, but it also requires time. Check your schedule before committing.</div>
+<h3>Risk is not always bad</h3>
+<p>Some uncertainty is unavoidable. The goal is to understand important risks and prepare reasonable responses.</p>
+${quizBlock("Which is a thoughtful approach to risk?",["Ignore possible problems","Consider consequences and backup plans","Assume success is guaranteed"],1,"Thinking about possible outcomes helps you prepare.")}
+`
+},
+{
+title:"Emotions and Decision Making",
+html:`
+<p>Feelings can provide useful information about what matters to you, but strong emotions may also affect how you judge a situation.</p>
+<h3>Useful habits</h3>
+<ul><li>Notice what you are feeling.</li><li>Pause when possible before a major decision.</li><li>Separate immediate reactions from long-term goals.</li><li>Consider relevant facts alongside feelings.</li></ul>
+<div class="box green"><strong>Example:</strong> After an argument, you might feel like quitting a group project. A pause may help you consider other options, such as discussing the problem.</div>
+${quizBlock("What can help before a major decision made in anger?",["A thoughtful pause","Sending an angry message immediately","Ignoring all facts"],0,"Pausing can give you space to reflect.")}
+`
+},
+{
+title:"Cognitive Biases and Thinking Mistakes",
+html:`
+<p>A cognitive bias is a thinking pattern that can affect how we interpret information or make judgments.</p>
+<h3>Common examples</h3>
+<div class="grid">
+<div class="card"><h4>Confirmation Bias</h4>Focusing mainly on information that supports what you already believe.</div>
+<div class="card"><h4>Anchoring</h4>Giving too much importance to the first piece of information you encounter.</div>
+<div class="card"><h4>Sunk Cost Fallacy</h4>Continuing only because you have already invested time or money.</div>
+<div class="card"><h4>Overconfidence</h4>Being more certain than the available evidence supports.</div>
+</div>
+<h3>How to challenge bias</h3>
+<ol><li>Look for evidence against your first idea.</li><li>Compare multiple sources.</li><li>Ask someone with a different viewpoint.</li><li>Be willing to change your mind.</li></ol>
+${quizBlock("You read only reviews supporting your favorite product. What might this show?",["Confirmation bias","Careful comparison","Complete research"],0,"Confirmation bias can lead us to favor supporting evidence.")}
+`
+},
+{
+title:"Group Decision Making",
+html:`
+<p>Group decisions involve listening to several people and finding a workable choice.</p>
+<h3>Good group decision habits</h3>
+<ul><li>Agree on the goal.</li><li>Let everyone share ideas.</li><li>Listen respectfully.</li><li>Discuss evidence and trade-offs.</li><li>Clarify who makes the final decision.</li></ul>
+<div class="box"><strong>Example:</strong> Friends planning a trip can compare budgets, travel time and interests before choosing a destination.</div>
+<h3>Common mistake</h3>
+<p>Do not assume everyone agrees just because nobody speaks. Invite different perspectives.</p>
+${quizBlock("What improves a group decision?",["Ignoring quiet members","Considering different viewpoints","Choosing without discussion"],1,"Different perspectives can reveal useful information.")}
+`
+},
+{
+title:"Making Decisions Under Pressure",
+html:`
+<p>Sometimes you have limited time to decide.</p>
+<h3>A practical quick-check method</h3>
+<ol><li>Clarify the immediate problem.</li><li>Identify realistic options.</li><li>Check important safety and ethical concerns.</li><li>Choose the most reasonable available action.</li><li>Review the outcome afterward.</li></ol>
+<div class="box orange">Urgent safety situations require appropriate immediate action. Do not delay emergency assistance just to complete a decision worksheet.</div>
+<div class="exercise">
+<h3>⏱️ Scenario Challenge</h3>
+<p>You have two assignments due tomorrow and limited study time. What is a sensible first step?</p>
+<div class="quick" data-answer="1" data-explain="Reviewing deadlines and workload helps you prioritize.">
+<button class="choice" data-option="0">Ignore both assignments</button>
+<button class="choice" data-option="1">Check requirements and prioritize tasks</button>
+<button class="choice" data-option="2">Spend all your time worrying</button>
+<p class="feedback" aria-live="polite"></p>
+</div>
+</div>`
+},
+{
+title:"Learning from Decisions",
+html:`
+<p>A good decision process does not guarantee a perfect outcome. Reviewing results helps you improve.</p>
+<h3>Four review questions</h3>
+<ol><li>What did I decide?</li><li>Why did I choose it?</li><li>What actually happened?</li><li>What will I do differently next time?</li></ol>
+<div class="box green"><strong>Example:</strong> You choose a study method that does not work well. Rather than blaming yourself, review what happened and try another method.</div>
+<div class="exercise">
+<h3>📝 Decision Reflection Journal</h3>
+<label for="decisionMade">A decision I made</label>
+<textarea id="decisionMade" maxlength="500" placeholder="Describe your decision"></textarea>
+<label for="decisionLearned">What I learned</label>
+<textarea id="decisionLearned" maxlength="500" placeholder="What would you repeat or change?"></textarea>
+<button class="primary" id="saveReflection">Save Reflection</button>
+<div class="result" id="reflectionResult" aria-live="polite">Your notes are saved only in this browser.</div>
+</div>
+<div class="exercise">
+<h3>✅ 7-Day Decision Practice Challenge</h3>
+<div id="challengeList"></div>
+<div class="result" id="challengeResult" aria-live="polite"></div>
+</div>`
+},
+{
+title:"Final Decision Making Quiz",
+html:`
+<p>Congratulations! You have reached the final lesson.</p>
+<p>Test your understanding and apply what you learned to everyday choices.</p>
+<div class="exercise">
+<h3>🏆 Final Knowledge Assessment</h3>
+<div id="finalQuiz"></div>
+<button class="primary" id="submitQuiz">Submit Answers</button>
+<div class="result" id="quizResult" aria-live="polite">Answer every question to see your score.</div>
+</div>
+<h3>Remember</h3>
+<ol><li>Define the decision clearly.</li><li>Gather useful information.</li><li>Explore alternatives.</li><li>Compare consequences and values.</li><li>Choose, act and review.</li></ol>
+<div class="box green">🎉 Better decision making is a skill you can strengthen through practice and reflection.</div>`
+}
+];
+
+const questions=[
+["What is the first step in decision making?",["Identify the decision","Ignore the problem","Act without thinking"],0],
+["Why gather information?",["To understand options","To avoid choices","To copy others"],0],
+["What does a pros and cons list show?",["Only benefits","Benefits and drawbacks","Guaranteed results"],1],
+["What is a decision matrix?",["A comparison tool","A type of loan","A password"],0],
+["What is confirmation bias?",["Seeking opposing evidence","Favoring supporting information","Always checking every fact"],1],
+["What is a good response to uncertainty?",["Ignore risks","Consider consequences","Assume success"],1],
+["What helps group decisions?",["Listening to viewpoints","Ignoring others","Hiding information"],0],
+["Why review decisions?",["To learn from outcomes","To blame yourself","To avoid future decisions"],0]
+];
+
+const tasks=[
+"Identify one decision clearly",
+"Write two possible options",
+"Gather relevant information",
+"List benefits and drawbacks",
+"Consider possible consequences",
+"Choose and act on a small decision",
+"Review what you learned"
+];
+
+const $=id=>document.getElementById(id);
+const read=(key,fallback)=>{
+ try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
+};
+const save=(key,value)=>{
+ try{localStorage.setItem(key,JSON.stringify(value))}catch{}
+};
+const result=(id,text)=>{if($(id))$(id).textContent=text};
+const bind=(id,fn)=>{if($(id))$(id).addEventListener("click",fn)};
+
+let current=0;
+let completed=new Set(
+ (Array.isArray(read("dm_completed",[]))?read("dm_completed",[]):[])
+ .filter(n=>Number.isInteger(n)&&n>=0&&n<lessons.length)
+);
+let challenge=new Set(
+ (Array.isArray(read("dm_challenge",[]))?read("dm_challenge",[]):[])
+ .filter(n=>Number.isInteger(n)&&n>=0&&n<tasks.length)
+);
+
+function updateSidebar(){
+ const root=$("lessonList");
+ root.replaceChildren();
+ lessons.forEach((lesson,index)=>{
+  const b=document.createElement("button");
+  b.className="lesson-btn"+(current===index?" active":"");
+  b.textContent=(completed.has(index)?"✓ ":"")+(index+1)+". "+lesson.title;
+  b.addEventListener("click",()=>showLesson(index));
+  root.appendChild(b);
+ });
+ const percent=Math.round(completed.size/lessons.length*100);
+ result("progressText",percent+"% Completed");
+ $("courseBar").style.width=percent+"%";
+}
+
+function showLesson(index){
+ if(index<0||index>=lessons.length)return;
+ current=index;
+ result("lessonLabel","Lesson "+(index+1)+" of "+lessons.length);
+ result("lessonTitle",lessons[index].title);
+ $("lessonBody").innerHTML=lessons[index].html;
+ $("prevBtn").disabled=index===0;
+ $("nextBtn").textContent=index===lessons.length-1?"Finish Course ✓":"Complete & Next →";
+ updateSidebar();
+ initializeLesson();
+ window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+
+$("prevBtn").addEventListener("click",()=>showLesson(current-1));
+$("nextBtn").addEventListener("click",()=>{
+ if(current===lessons.length-1){
+  const score=gradeQuiz();
+  if(score===null)return;
+  if(score<questions.length){
+   alert("Review your quiz answers and try again before finishing.");
+   return;
+  }
+ }
+ completed.add(current);
+ save("dm_completed",[...completed]);
+ updateSidebar();
+ if(current<lessons.length-1)showLesson(current+1);
+ else alert("🎉 Congratulations! You completed the Decision Making Masterclass!");
+});
+
+function initializeLesson(){
+ document.querySelectorAll(".quick").forEach(group=>{
+  group.querySelectorAll(".choice").forEach(button=>{
+   button.setAttribute("aria-pressed","false");
+   button.addEventListener("click",()=>{
+    const correct=Number(button.dataset.option)===Number(group.dataset.answer);
+    group.querySelectorAll(".choice").forEach(b=>{
+     b.classList.remove("selected","correct","wrong");
+     b.setAttribute("aria-pressed","false");
+    });
+    button.classList.add("selected",correct?"correct":"wrong");
+    button.setAttribute("aria-pressed","true");
+    group.querySelector(".feedback").textContent=
+     (correct?"✅ Correct! ":"❌ Try again. ")+group.dataset.explain;
+   });
+  });
+ });
+
+ bind("saveProblem",()=>saveFields("dm_problem",["problem","goal"],"problemResult"));
+ bind("saveReflection",()=>saveFields("dm_reflection",["decisionMade","decisionLearned"],"reflectionResult"));
+ bind("analyzePros",analyzePros);
+ bind("compareOptions",compareOptions);
+ bind("submitQuiz",gradeQuiz);
+
+ [["dm_problem",["problem","goal"]],["dm_reflection",["decisionMade","decisionLearned"]]].forEach(([key,fields])=>{
+  const values=read(key,[]);
+  if(Array.isArray(values))fields.forEach((id,i)=>{
+   if($(id)&&typeof values[i]==="string")$(id).value=values[i];
+  });
+ });
+
+ if($("tree"))renderTree();
+ if($("scoreInputs"))renderScoreInputs();
+ if($("challengeList"))renderChallenge();
+ if($("finalQuiz"))renderQuiz();
+ initializeReveal();
+ updateScroll();
+}
+
+function saveFields(key,fields,resultId){
+ const values=fields.map(id=>$(id)?.value.trim()||"");
+ if(values.every(v=>!v))return result(resultId,"Please enter your reflection first.");
+ save(key,values);
+ result(resultId,"✅ Saved in this browser. You can return and edit it.");
+}
+
+function renderTree(){
+ const root=$("tree");
+ root.replaceChildren();
+ const title=document.createElement("p");
+ title.textContent="Choose one action:";
+ root.appendChild(title);
+ [
+  ["Start with the most urgent assignment","You make progress on the nearest deadline. Next, plan time for the other task."],
+  ["Ask for clarification if requirements are unclear","You may understand the tasks better. You still need to plan your work."],
+  ["Ignore both assignments","You avoid the work temporarily, but deadlines remain. Consider a more useful next step."]
+ ].forEach(([label,feedback])=>{
+  const b=document.createElement("button");
+  b.className="choice";
+  b.textContent=label;
+  b.addEventListener("click",()=>result("treeResult",feedback));
+  root.appendChild(b);
+ });
+}
+
+function analyzePros(){
+ const name=$("optionName").value.trim();
+ const pros=$("pros").value.split("\n").map(x=>x.trim()).filter(Boolean);
+ const cons=$("cons").value.split("\n").map(x=>x.trim()).filter(Boolean);
+ if(!name||(!pros.length&&!cons.length))return result("prosResult","Enter an option and at least one benefit or drawback.");
+ result("prosResult",
+  "Option: "+name+
+  "\nBenefits listed: "+pros.length+
+  "\nDrawbacks listed: "+cons.length+
+  "\n\nThink about the importance of each item, not only the totals.");
+}
+
+function renderScoreInputs(){
+ const root=$("scoreInputs");
+ ["Affordability","Convenience","Quality"].forEach((criterion,i)=>{
+  const heading=document.createElement("h4");
+  heading.textContent=criterion;
+  root.appendChild(heading);
+  ["A","B"].forEach(letter=>{
+   const label=document.createElement("label");
+   label.htmlFor="score"+letter+i;
+   label.textContent="Option "+letter+" rating";
+   const select=document.createElement("select");
+   select.id="score"+letter+i;
+   for(let n=1;n<=5;n++){
+    const option=document.createElement("option");
+    option.value=n;option.textContent=n+" / 5";
+    select.appendChild(option);
+   }
+   select.value="3";
+   root.append(label,select);
+  });
+ });
+}
+
+function compareOptions(){
+ const a=$("optionA").value.trim();
+ const b=$("optionB").value.trim();
+ if(!a||!b)return result("compareResult","Name both options.");
+ let scoreA=0,scoreB=0;
+ for(let i=0;i<3;i++){
+  scoreA+=Number($("scoreA"+i).value);
+  scoreB+=Number($("scoreB"+i).value);
+ }
+ result("compareResult",
+  a+": "+scoreA+"/15\n"+
+  b+": "+scoreB+"/15\n"+
+  (scoreA===scoreB?"The scores are tied.":(scoreA>scoreB?a:b)+" has the higher example score.")+
+  "\nReview criteria importance, evidence and serious risks before choosing.");
+}
+
+function renderChallenge(){
+ const root=$("challengeList");
+ root.replaceChildren();
+ tasks.forEach((task,index)=>{
+  const label=document.createElement("label");
+  label.className="check-item";
+  const input=document.createElement("input");
+  input.type="checkbox";
+  input.checked=challenge.has(index);
+  input.addEventListener("change",()=>{
+   if(input.checked)challenge.add(index);
+   else challenge.delete(index);
+   save("dm_challenge",[...challenge]);
+   result("challengeResult",challenge.size+" of "+tasks.length+" activities completed.");
+  });
+  label.append(input,document.createTextNode(task));
+  root.appendChild(label);
+ });
+ result("challengeResult",challenge.size+" of "+tasks.length+" activities completed.");
+}
+
+function renderQuiz(){
+ const root=$("finalQuiz");
+ root.replaceChildren();
+ questions.forEach(([question,options],index)=>{
+  const section=document.createElement("section");
+  section.className="card";
+  section.style.marginBottom="15px";
+  const h=document.createElement("h4");
+  h.textContent=(index+1)+". "+question;
+  section.appendChild(h);
+  options.forEach((option,i)=>{
+   const b=document.createElement("button");
+   b.className="choice";
+   b.textContent=option;
+   b.dataset.option=i;
+   b.setAttribute("aria-pressed","false");
+   b.addEventListener("click",()=>{
+    section.querySelectorAll(".choice").forEach(x=>{
+     x.classList.remove("selected");
+     x.setAttribute("aria-pressed","false");
+    });
+    b.classList.add("selected");
+    b.setAttribute("aria-pressed","true");
+   });
+   section.appendChild(b);
+  });
+  root.appendChild(section);
+ });
+}
+
+function gradeQuiz(){
+ const sections=$("finalQuiz")?.querySelectorAll("section");
+ if(!sections)return null;
+ let score=0;
+ for(let i=0;i<sections.length;i++){
+  const selected=sections[i].querySelector(".selected");
+  if(!selected){
+   result("quizResult","Please answer every question first.");
+   return null;
+  }
+  if(Number(selected.dataset.option)===questions[i][2])score++;
+ }
+ result("quizResult","Your score: "+score+"/"+questions.length+
+ (score===questions.length?" 🎉 Excellent!":" Review the lessons and try again."));
+ return score;
+}
+
+let observer;
+function initializeReveal(){
+ if(observer)observer.disconnect();
+ const elements=document.querySelectorAll("#lessonBody h3,#lessonBody .card,#lessonBody .box,#lessonBody .exercise");
+ if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  elements.forEach(el=>el.classList.add("visible"));
+  return;
+ }
+ observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add("visible");
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:.08});
+ elements.forEach(el=>{
+  el.classList.add("reveal");
+  observer.observe(el);
+ });
+}
+
+function updateScroll(){
+ const available=document.documentElement.scrollHeight-window.innerHeight;
+ const percent=available>0?Math.max(0,Math.min(100,window.scrollY/available*100)):100;
+ $("scrollbar").style.width=percent+"%";
+}
+window.addEventListener("scroll",updateScroll,{passive:true});
+window.addEventListener("resize",updateScroll);
+
+showLesson(0);
+</script>
+</body>
+</html>

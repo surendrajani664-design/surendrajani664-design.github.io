@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lifelong Learning Masterclass | Learn & Grow</title>
+
+<style>
+:root {
+  --primary: #2563eb;
+  --secondary: #7c3aed;
+  --dark: #172033;
+  --muted: #64748b;
+  --light: #f4f7ff;
+  --white: #ffffff;
+  --green: #16a34a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  line-height: 1.8;
+}
+
+header {
+  background: white;
+  padding: 16px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  box-shadow: 0 3px 15px #0000000d;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+header a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 600;
+}
+
+.hero {
+  background: linear-gradient(135deg, #1d4ed8, #6366f1, #9333ea);
+  color: white;
+  padding: 85px 7%;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 55px);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  max-width: 740px;
+  margin: auto;
+  font-size: 18px;
+}
+
+.badge {
+  display: inline-block;
+  background: #ffffff30;
+  border: 1px solid #ffffff50;
+  padding: 7px 18px;
+  border-radius: 30px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.btn:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+.hero .btn {
+  background: white;
+  color: var(--primary);
+  margin-top: 28px;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 50px 20px;
+}
+
+.section-title {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 45px;
+}
+
+.stat {
+  background: white;
+  padding: 25px;
+  text-align: center;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px #00000008;
+}
+
+.stat h3 {
+  color: var(--primary);
+  font-size: 27px;
+}
+
+.progress-box {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 35px;
+}
+
+.progress-track {
+  height: 13px;
+  background: #dbeafe;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #2563eb, #9333ea);
+  transition: width .4s;
+}
+
+.lesson {
+  background: white;
+  border-radius: 17px;
+  padding: 32px;
+  margin-bottom: 25px;
+  box-shadow: 0 6px 25px #00000008;
+  border: 1px solid #e5eaf5;
+}
+
+.lesson-number {
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.lesson h2 {
+  margin: 8px 0 18px;
+  font-size: 25px;
+}
+
+.lesson h3 {
+  margin-top: 23px;
+  margin-bottom: 10px;
+  color: #4338ca;
+}
+
+.lesson p {
+  margin-bottom: 14px;
+}
+
+.lesson ul,
+.lesson ol {
+  padding-left: 25px;
+  margin-bottom: 18px;
+}
+
+.lesson li {
+  margin-bottom: 9px;
+}
+
+.example {
+  background: #eff6ff;
+  padding: 20px;
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.tip {
+  background: #ecfdf5;
+  padding: 20px;
+  border-left: 4px solid #16a34a;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.exercise {
+  background: #fff7ed;
+  padding: 20px;
+  border-left: 4px solid #f97316;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.complete-btn {
+  margin-top: 12px;
+}
+
+.complete-btn.done {
+  background: var(--green);
+  cursor: default;
+}
+
+.challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.challenge-day {
+  padding: 20px;
+  background: #f1f5ff;
+  border-radius: 12px;
+}
+
+.quiz-question {
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.quiz-question p {
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.quiz-question label {
+  display: block;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 7px;
+}
+
+.quiz-question label:hover {
+  background: #eff6ff;
+}
+
+.quiz-question input {
+  margin-right: 8px;
+}
+
+#quizResult {
+  margin-top: 20px;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.certificate {
+  background: white;
+  padding: 40px;
+  text-align: center;
+  border: 7px double var(--primary);
+  border-radius: 15px;
+  margin-top: 30px;
+}
+
+.certificate h2 {
+  color: var(--primary);
+  font-size: 32px;
+}
+
+.certificate input {
+  width: 100%;
+  max-width: 350px;
+  padding: 13px;
+  margin: 18px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+#certificateOutput {
+  display: none;
+  margin-top: 25px;
+  padding: 30px;
+  background: #f8faff;
+  border: 3px solid #93c5fd;
+}
+
+#certificateOutput h3 {
+  font-size: 27px;
+  color: var(--primary);
+}
+
+footer {
+  background: #172033;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+  margin-top: 50px;
+}
+
+@media(max-width: 700px) {
+  header {
+    padding: 15px 5%;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .hero {
+    padding: 65px 20px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .overview,
+  .challenge-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 30px 15px;
+  }
+
+  .lesson {
+    padding: 23px 19px;
+  }
+
+  .lesson h2 {
+    font-size: 22px;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+
+  .certificate {
+    padding: 25px 15px;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #certificateOutput,
+  #certificateOutput * {
+    visibility: visible;
+  }
+
+  #certificateOutput {
+    display: block !important;
+    position: absolute;
+    top: 20px;
+    left: 5%;
+    width: 90%;
+  }
+
+  #certificateOutput button {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">📚 Learning Academy</div>
+  <a href="#lessons">Explore Lessons</a>
+</header>
+
+<section class="hero">
+
+  <span class="badge">
+    Beginner Friendly • Self-Paced Course
+  </span>
+
+  <h1>Lifelong Learning Masterclass</h1>
+
+  <p>
+    Discover how to keep learning throughout your life,
+    develop new skills, improve your knowledge,
+    and become a confident independent learner.
+  </p>
+
+  <a href="#lessons" class="btn">
+    Start Learning →
+  </a>
+
+</section>
+
+<main class="container">
+
+  <h2 class="section-title">
+    Welcome to Your Lifelong Learning Journey
+  </h2>
+
+  <p class="subtitle">
+    Learning does not end after school or college.
+    This course will help you build practical learning
+    habits using easy explanations, examples,
+    and exercises.
+  </p>
+
+  <div class="overview">
+
+    <div class="stat">
+      <h3>10</h3>
+      <p>Complete Lessons</p>
+    </div>
+
+    <div class="stat">
+      <h3>7 Days</h3>
+      <p>Learning Challenge</p>
+    </div>
+
+    <div class="stat">
+      <h3>100%</h3>
+      <p>Beginner Friendly</p>
+    </div>
+
+  </div>
+
+  <div class="progress-box">
+
+    <h3>Your Learning Progress</h3>
+
+    <p id="progressText">
+      0 of 10 lessons completed
+    </p>
+
+    <div class="progress-track"
+         role="progressbar"
+         aria-label="Course progress"
+         aria-valuemin="0"
+         aria-valuemax="100"
+         aria-valuenow="0"
+         id="progressTrack">
+
+      <div class="progress-fill"
+           id="progressFill"></div>
+
+    </div>
+
+  </div>
+
+  <section id="lessons">
+
+    <!-- LESSON 1 -->
+
+    <article class="lesson" data-lesson="1">
+
+      <span class="lesson-number">LESSON 01</span>
+
+      <h2>What Is Lifelong Learning?</h2>
+
+      <p>
+        Lifelong learning means continuing to learn
+        new things throughout your life.
+      </p>
+
+      <p>
+        It includes learning at school, at work,
+        at home, through hobbies, and from
+        everyday experiences.
+      </p>
+
+      <h3>Simple Example</h3>
+
+      <div class="example">
+        A student learns mathematics at school.
+
+        <br><br>
+
+        Later, the same person learns computer skills
+        for a job.
+
+        <br><br>
+
+        After some years, they learn cooking,
+        gardening, or a new language.
+
+        <br><br>
+
+        All these activities are examples
+        of lifelong learning.
+      </div>
+
+      <h3>Types of Lifelong Learning</h3>
+
+      <ul>
+        <li>
+          <strong>Formal learning:</strong>
+          Learning through schools, colleges,
+          and structured courses.
+        </li>
+
+        <li>
+          <strong>Non-formal learning:</strong>
+          Learning through workshops,
+          training programs, and online courses.
+        </li>
+
+        <li>
+          <strong>Informal learning:</strong>
+          Learning from daily activities,
+          conversations, and personal experiences.
+        </li>
+      </ul>
+
+      <h3>Why Does It Matter?</h3>
+
+      <ul>
+        <li>Helps you develop useful skills.</li>
+        <li>Encourages curiosity.</li>
+        <li>Helps you adapt to new situations.</li>
+        <li>Supports personal development.</li>
+        <li>Creates opportunities to explore interests.</li>
+      </ul>
+
+      <div class="exercise">
+        <strong>Practice:</strong>
+        Write down three things you learned
+        during the past year.
+
+        <br><br>
+
+        They can be small skills,
+        important lessons, or new knowledge.
+      </div>
+
+      <button class="btn complete-btn"
+              onclick="completeLesson(1)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+    <!-- LESSON 2 -->
+
+    <article class="lesson" data-lesson="2">
+
+      <span class="lesson-number">LESSON 02</span>
+
+      <h2>Develop a Learning Mindset</h2>
+
+      <p>
+        A learning mindset means being willing
+        to explore new ideas, ask questions,
+        and improve your understanding.
+      </p>
+
+      <p>
+        You do not need to know everything
+        before you begin learning.
+      </p>
+
+      <h3>Fixed Mindset vs Growth Mindset</h3>
+
+      <div class="example">
+
+        <strong>Fixed mindset:</strong>
+
+        <p>
+          "I am not good at computers."
+        </p>
+
+        <strong>Growth mindset:</strong>
+
+        <p>
+          "I do not understand computers yet,
+          but I can improve through practice."
+        </p>
+
+      </div>
+
+      <h3>How to Develop a Learning Mindset</h3>
+
+      <ol>
+        <li>Stay curious about new topics.</li>
+        <li>Ask questions when confused.</li>
+        <li>Accept that mistakes are part of learning.</li>
+        <li>Be willing to change your opinion when evidence changes.</li>
+        <li>Practice patience with difficult subjects.</li>
+        <li>Celebrate small improvements.</li>
+      </ol>
+
+      <h3>Use the Power of "Yet"</h3>
+
+      <p>
+        Instead of saying:
+      </p>
+
+      <div class="example">
+        "I cannot speak English."
+
+        <br><br>
+
+        Try saying:
+
+        <br><br>
+
+        "I cannot speak English confidently yet,
+        but I am practicing."
+      </div>
+
+      <div class="tip">
+        <strong>Remember:</strong>
+        Learning is not about proving
+        that you already know everything.
+
+        It is about becoming better informed
+        through experience and practice.
+      </div>
+
+      <div class="exercise">
+        <strong>Practice:</strong>
+        Write one skill you currently find difficult.
+
+        <br><br>
+
+        Now write three small steps
+        you could take to improve.
+      </div>
+
+      <button class="btn complete-btn"
+              onclick="completeLesson(2)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+    <!-- LESSON 3 -->
+
+    <article class="lesson" data-lesson="3">
+
+      <span class="lesson-number">LESSON 03</span>
+
+      <h2>Discover What You Want to Learn</h2>
+
+      <p>
+        Before learning something new,
+        it helps to understand your interests,
+        needs, and personal goals.
+      </p>
+
+      <h3>Ask Yourself These Questions</h3>
+
+      <ul>
+        <li>What topics make me curious?</li>
+        <li>What skills would help me in daily life?</li>
+        <li>What would I like to do better?</li>
+        <li>What knowledge could help my career?</li>
+        <li>What hobbies would I enjoy exploring?</li>
+      </ul>
+
+      <h3>Three Learning Categories</h3>
+
+      <div class="example">
+
+        <strong>1. Personal Development</strong>
+
+        <p>
+          Communication, confidence,
+          financial literacy, and time management.
+        </p>
+
+        <strong>2. Career Development</strong>
+
+        <p>
+          Programming, design, marketing,
+          writing, and technical skills.
+        </p>
+
+        <strong>3. Personal Interests</strong>
+
+        <p>
+          Photography, music, cooking,
+          art, gardening, and languages.
+        </p>
+
+      </div>
+
+      <h3>Choose One Starting Point</h3>
+
+      <p>
+        Trying to learn too many difficult subjects
+        at the same time may feel overwhelming.
+      </p>
+
+      <p>
+        Begin with one important topic.
+        You can explore additional subjects later.
+      </p>
+
+      <div class="exercise">
+        <strong>Practice:</strong>
+
+        <ol>
+          <li>Write five subjects you want to learn.</li>
+          <li>Choose the one that matters most right now.</li>
+          <li>Explain why you want to learn it.</li>
+          <li>Identify your first learning activity.</li>
+        </ol>
+      </div>
+
+      <button class="btn complete-btn"
+              onclick="completeLesson(3)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+    <!-- LESSON 4 -->
+
+    <article class="lesson" data-lesson="4">
+
+      <span class="lesson-number">LESSON 04</span>
+
+      <h2>Set Clear Learning Goals</h2>
+
+      <p>
+        A learning goal describes
+        what you want to understand
+        or what skill you want to develop.
+      </p>
+
+      <h3>Unclear vs Clear Goals</h3>
+
+      <div class="example">
+
+        <strong>Unclear goal:</strong>
+
+        <p>
+          "I want to learn coding."
+        </p>
+
+        <strong>Clear goal:</strong>
+
+        <p>
+          "I want to learn basic HTML
+          and build a simple webpage
+          within four weeks."
+        </p>
+
+      </div>
+
+      <h3>Use SMART Goals</h3>
+
+      <ul>
+        <li>
+          <strong>S - Specific:</strong>
+          Clearly describe what you want to learn.
+        </li>
+
+        <li>
+          <strong>M - Measurable:</strong>
+          Decide how you will check progress.
+        </li>
+
+        <li>
+          <strong>A - Achievable:</strong>
+          Choose a realistic target.
+        </li>
+
+        <li>
+          <strong>R - Relevant:</strong>
+          Make sure the goal matters to you.
+        </li>
+
+        <li>
+          <strong>T - Time-bound:</strong>
+          Set a reasonable target date.
+        </li>
+      </ul>
+
+      <h3>Break Large Goals into Smaller Goals</h3>
+
+      <div class="example">
+
+        <strong>Goal:</strong>
+        Learn basic web development.
+
+        <br><br>
+
+        Week 1: Learn HTML structure.
+
+        <br>
+
+        Week 2: Learn CSS styling.
+
+        <br>
+
+        Week 3: Learn basic JavaScript.
+
+        <br>
+
+        Week 4: Build a simple project.
+
+      </div>
+
+      <div class="tip">
+        <strong>Tip:</strong>
+        A goal should guide your learning,
+        not create unnecessary pressure.
+
+        Adjust your plan when needed.
+      </div>
+
+      <div class="exercise">
+        <strong>Practice:</strong>
+        Write one SMART learning goal.
+
+        <br><br>
+
+        Include the skill, your target,
+        your deadline, and how you
+        will measure progress.
+      </div>
+
+      <button class="btn complete-btn"
+              onclick="completeLesson(4)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+    <!-- LESSON 5 -->
+
+    <article class="lesson" data-lesson="5">
+
+      <span class="lesson-number">LESSON 05</span>
+
+      <h2>Learn How to Learn Effectively</h2>
+
+      <p>
+        Learning effectively means using methods
+        that help you understand, remember,
+        and apply information.
+      </p>
+
+      <h3>Technique 1: Active Recall</h3>
+
+      <p>
+        Active recall means trying to remember
+        information without looking at the answer.
+      </p>
+
+      <div class="example">
+        Read a short lesson about HTML.
+
+        <br><br>
+
+        Close the lesson.
+
+        <br><br>
+
+        Ask yourself:
+        "What does the HTML heading tag do?"
+
+        <br><br>
+
+        Try answering from memory.
+        Then check your answer.
+      </div>
+
+      <h3>Technique 2: Spaced Practice</h3>
+
+      <p>
+        Instead of studying everything
+        in one long session,
+        review material across several days.
+      </p>
+
+      <div class="example">
+        Example review plan:
+
+        <br><br>
+
+        Day 1: Learn the topic.
+
+        <br>
+
+        Day 2: Review important ideas.
+
+        <br>
+
+        Day 4: Test your memory.
+
+        <br>
+
+        Day 7: Practice again.
+
+        <br><br>
+
+        Adjust the schedule based on
+        how well you remember the material.
+      </div>
+
+      <h3>Technique 3: Explain in Simple Words</h3>
+
+      <p>
+        After studying a topic,
+        try explaining it as if you
+        were teaching a beginner.
+      </p>
+
+      <p>
+        If you cannot explain an idea clearly,
+        identify what you still need to understand.
+      </p>
+
+      <h3>Technique 4: Practice Through Projects</h3>
+
+      <p>
+        Use your knowledge to create something.
+      </p>
+
+      <ul>
+        <li>Learning HTML? Build a webpage.</li>
+        <li>Learning writing? Write an article.</li>
+        <li>Learning photography? Take photos.</li>
+        <li>Learning budgeting? Create a budget.</li>
+      </ul>
+
+      <div class="exercise">
+        <strong>Practice:</strong>
+        Choose one topic you studied recently.
+
+        <br><br>
+
+        Without looking at your notes,
+        write five things you remember.
+
+        <br><br>
+
+        Then check your answers
+        and review anything you missed.
+      </div>
+
+      <button class="btn complete-btn"
+              onclick="completeLesson(5)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+    <!-- LESSON 6 -->
+
+    <article class="lesson" data-lesson="6">
+
+      <span class="lesson-number">LESSON 06</span>
+
+      <h2>Manage Your Learning Time</h2>
+
+      <p>
+        You do not need to study all day
+        to become a lifelong learner.
+      </p>
+
+      <p>
+        A realistic schedule can help
+        you make learning part of your routine.
+      </p>
+
+      <h3>Step 1: Find Available Time</h3>
+
+      <p>
+        Look at your daily activities
+        and identify a suitable learning period.
+      </p>
+
+      <h3>Step 2: Start Small</h3>
+
+      <p>
+        If you are busy, you might begin
+        with 15 or 20 minutes of learning.
+      </p>
+
+      <h3>Step 3: Reduce Distractions</h3>
+
+      <ul>
+        <li>Choose a comfortable learning space.</li>
+        <li>Silence unnecessary notifications.</li>
+        <li>Keep learning materials ready.</li>
+        <li>Focus on one activity at a time.</li>
+      </ul>
+
+      <h3>Step 4: Take Breaks</h3>
+
+      <p>
+        Short breaks can help make
+        long study sessions more manageable.
+      </p>
+
+      <div class="example">
+
+        <strong>Example Learning Session:</strong>
+
+        <p>
+          5 minutes: Review previous knowledge.
+        </p>
+
+        <p>
+          15 minutes: Learn something new.
+        </p>
+
+        <p>
+          10 minutes: Practice what you learned.
+        </p>
+
+      </div>
+
+      <h3>Step 5: Review Your Schedule</h3>
+
+      <p>
+        If your routine is not working,
+        change it instead of giving up.
+      </p>
+
+      <div class="exercise">
+        <strong>Practice:</strong>
+        Create a simple learning schedule
+        for the next seven days.
+
+        <br><br>
+
+        Choose a realistic time
+        and one learning activity per day.
+      </div>
+
+      <button class="btn complete-btn"
+              onclick="completeLesson(6)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+    <!-- LESSON 7 -->
+
+    <article class="lesson" data-lesson="7">
+
+      <span class="lesson-number">LESSON 07</span>
+
+      <h2>Find Reliable Learning Resources</h2>
+
+      <p>
+        Learning resources include books,
+        websites, videos, courses,
+        teachers, and practical experiences.
+      </p>
+
+      <h3>Examples of Learning Resources</h3>
+
+      <ul>
+        <li>Books and libraries.</li>
+        <li>Educational websites.</li>
+        <li>Online courses.</li>
+        <li>Video tutorials.</li>
+        <li>Teachers and mentors.</li>
+        <li>Practice projects.</li>
+      </ul>
+
+      <h3>How to Evaluate a Resource</h3>
+
+      <ol>
+        <li>Check who created the content.</li>
+        <li>Look for relevant expertise.</li>
+        <li>Check when the material was published or updated.</li>
+        <li>Compare important claims with trustworthy sources.</li>
+        <li>Look for clear explanations and supporting evidence.</li>
+      </ol>
+
+      <h3>Useful Educational Websites</h3>
+
+      <div class="example">
+
+        <p>
+          <strong>Khan Academy:</strong><br>
+          <a href="https://www.khanacademy.org/"
+             target="_blank"
+             rel="noopener noreferrer">
+            www.khanacademy.org
+          </a>
+        </p>
+
+        <p>
+          <strong>MIT OpenCourseWare:</strong><br>
+          <a href="https://ocw.mit.edu/"
+             target="_blank"
+             rel="noopener noreferrer">
+            ocw.mit.edu
+          </a>
+        </p>
+
+        <p>
+          <strong>freeCodeCamp:</strong><br>
+          <a href="https://www.freecodecamp.org/"
+             target="_blank"
+             rel="noopener noreferrer">
+            www.freecodecamp.org
+          </a>
+        </p>
+
+        <p>
+          <strong>MDN Web Docs:</strong><br>
+          <a href="https://developer.mozilla.org/"
+             target="_blank"
+             rel="noopener noreferrer">
+            developer.mozilla.org
+          </a>
+        </p>
+
+      </div>
+
+      <div class="tip">
+        <strong>Remember:</strong>
+        Not everything published online
+        is accurate.
+
+        Always check important information
+        before trusting or sharing it.
+      </div>
+
+      <div class="exercise">
+        <strong>Practice:</strong>
+        Find two learning resources
+        about a topic you enjoy.
+
+        <br><br>
+
+        Compare their explanations,
+        authors, and supporting information.
+      </div>
+
+      <button class="btn complete-btn"
+              onclick="completeLesson(7)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+    <!-- LESSON 8 -->
+
+    <article class="lesson" data-lesson="8">
+
+      <span class="lesson-number">LESSON 08</span>
+
+      <h2>Overcome Learning Challenges</h2>
+
+      <p>
+        Everyone faces difficulties while learning.
+      </p>
+
+      <p>
+        You might feel confused, lose motivation,
+        forget information, or struggle to find time.
+      </p>
+
+      <h3>Challenge 1: Lack of Motivation</h3>
+
+      <p>
+        Motivation can change from day to day.
+      </p>
+
+      <p>
+        Instead of waiting to feel motivated,
+        choose a small activity you can complete.
+      </p>
+
+      <h3>Challenge 2: Fear of Failure</h3>
+
+      <p>
+        Mistakes can show which parts
+        of a skill need more attention.
+      </p>
+
+      <div class="example">
+
+        <strong>Example:</strong>
+
+        <p>
+          You write a JavaScript program,
+          but it produces an error.
+        </p>
+
+        <p>
+          Instead of thinking,
+          "I am terrible at coding,"
+          read the error, check your code,
+          and try to understand the problem.
+        </p>
+
+      </div>
+
+      <h3>Challenge 3: Forgetting Information</h3>
+
+      <ul>
+        <li>Review important ideas regularly.</li>
+        <li>Test yourself without notes.</li>
+        <li>Explain concepts in your own words.</li>
+        <li>Practice using the information.</li>
+      </ul>
+
+      <h3>Challenge 4: Difficult Subjects</h3>
+
+      <ol>
+        <li>Divide the topic into smaller parts.</li>
+        <li>Start with basic concepts.</li>
+        <li>Look for a different explanation.</li>
+        <li>Ask someone for help.</li>
+        <li>Practice gradually.</li>
+      </ol>
+
+      <div class="exercise">
+        <strong>Practice:</strong>
+        Identify your biggest learning challenge.
+
+        <br><br>
+
+        Write one practical action
+        you can take to address it.
+      </div>
+
+      <button class="btn complete-btn"
+              onclick="completeLesson(8)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+    <!-- LESSON 9 -->
+
+    <article class="lesson" data-lesson="9">
+
+      <span class="lesson-number">LESSON 09</span>
+
+      <h2>Apply Knowledge in Real Life</h2>
+
+      <p>
+        Learning becomes more useful
+        when you apply knowledge
+        to practical situations.
+      </p>
+
+      <h3>Why Practice Matters</h3>
+
+      <p>
+        Reading about a skill helps
+        you understand its ideas.
+      </p>
+
+      <p>
+        Practicing gives you opportunities
+        to use those ideas and discover
+        what you still need to learn.
+      </p>
+
+      <h3>Real-Life Examples</h3>
+
+      <div class="example">
+
+        <strong>Example 1: Communication</strong>
+
+        <p>
+          After learning communication skills,
+          practice explaining an idea clearly
+          during a conversation.
+        </p>
+
+        <strong>Example 2: Web Development</strong>
+
+        <p>
+          After learning HTML and CSS,
+          create a simple personal webpage.
+        </p>
+
+        <strong>Example 3: Financial Literacy</strong>
+
+        <p>
+          After learning budgeting,
+          create a personal monthly budget.
+        </p>
+
+        <strong>Example 4: Writing</strong>
+
+        <p>
+          After learning writing techniques,
+          write a short article
+          and revise it using feedback.
+        </p>
+
+      </div>
+
+      <h3>The Learn-Apply-Review Method</h3>
+
+      <ol>
+        <li>
+          <strong>Learn:</strong>
+          Understand the basic idea.
+        </li>
+
+        <li>
+          <strong>Apply:</strong>
+          Use it in a practical activity.
+        </li>
+
+        <li>
+          <strong>Review:</strong>
+          Identify what worked
+          and what needs improvement.
+        </li>
+      </ol>
+
+      <div class="exercise">
+        <strong>Practice:</strong>
+        Choose something you learned recently.
+
+        <br><br>
+
+        Create one small project
+        or complete one practical activity
+        using that knowledge.
+      </div>
+
+      <button class="btn complete-btn"
+              onclick="completeLesson(9)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+    <!-- LESSON 10 -->
+
+    <article class="lesson" data-lesson="10">
+
+      <span class="lesson-number">LESSON 10</span>
+
+      <h2>Create Your Lifelong Learning Plan</h2>
+
+      <p>
+        You now understand the basic ideas
+        of lifelong learning.
+      </p>
+
+      <p>
+        The next step is to create
+        a realistic personal learning plan.
+      </p>
+
+      <h3>Step 1: Choose Your Learning Goal</h3>
+
+      <div class="example">
+        Example:
+
+        <br><br>
+
+        "I want to learn how to build
+        responsive websites."
+      </div>
+
+      <h3>Step 2: Choose Learning Resources</h3>
+
+      <p>
+        Select suitable books,
+        tutorials, courses, or mentors.
+      </p>
+
+      <h3>Step 3: Create a Schedule</h3>
+
+      <p>
+        Decide when and how often
+        you can realistically study.
+      </p>
+
+      <h3>Step 4: Practice Your Skills</h3>
+
+      <p>
+        Include exercises, projects,
+        or real-life applications.
+      </p>
+
+      <h3>Step 5: Measure Your Progress</h3>
+
+      <p>
+        Keep track of completed lessons,
+        practical activities, and improvements.
+      </p>
+
+      <h3>Step 6: Review and Adjust</h3>
+
+      <p>
+        Regularly check whether
+        your learning plan is working.
+      </p>
+
+      <div class="example">
+
+        <strong>Sample 30-Day Learning Plan</strong>
+
+        <p>
+          Week 1: Understand basic concepts.
+        </p>
+
+        <p>
+          Week 2: Practice simple exercises.
+        </p>
+
+        <p>
+          Week 3: Complete a small project.
+        </p>
+
+        <p>
+          Week 4: Review, improve,
+          and plan the next learning goal.
+        </p>
+
+      </div>
+
+      <div class="tip">
+        <strong>Final Reminder:</strong>
+        Lifelong learning is not a competition.
+
+        You can learn at your own pace,
+        explore different interests,
+        and change your goals over time.
+      </div>
+
+      <div class="exercise">
+        <strong>Final Activity:</strong>
+
+        <ol>
+          <li>Write your learning goal.</li>
+          <li>Choose two useful resources.</li>
+          <li>Create a weekly learning schedule.</li>
+          <li>Plan one practical project.</li>
+          <li>Choose a date to review your progress.</li>
+        </ol>
+      </div>
+
+      <button class="btn complete-btn"
+              onclick="completeLesson(10)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+  </section>
+
+  <!-- 7 DAY CHALLENGE -->
+
+  <section class="lesson">
+
+    <span class="lesson-number">
+      PRACTICAL CHALLENGE
+    </span>
+
+    <h2>🚀 Your 7-Day Lifelong Learning Challenge</h2>
+
+    <p>
+      Complete one small activity each day.
+      Adjust the activities to match
+      your interests and available time.
+    </p>
+
+    <div class="challenge-grid">
+
+      <div class="challenge-day">
+        <h3>Day 1: Explore</h3>
+        <p>
+          Write five topics you would enjoy learning.
+        </p>
+      </div>
+
+      <div class="challenge-day">
+        <h3>Day 2: Set a Goal</h3>
+        <p>
+          Choose one topic and create a SMART goal.
+        </p>
+      </div>
+
+      <div class="challenge-day">
+        <h3>Day 3: Find Resources</h3>
+        <p>
+          Find two reliable learning resources.
+        </p>
+      </div>
+
+      <div class="challenge-day">
+        <h3>Day 4: Learn</h3>
+        <p>
+          Study one small topic
+          and write a short summary.
+        </p>
+      </div>
+
+      <div class="challenge-day">
+        <h3>Day 5: Practice</h3>
+        <p>
+          Complete a practical activity
+          using what you learned.
+        </p>
+      </div>
+
+      <div class="challenge-day">
+        <h3>Day 6: Test Yourself</h3>
+        <p>
+          Try recalling important ideas
+          without looking at your notes.
+        </p>
+      </div>
+
+      <div class="challenge-day">
+        <h3>Day 7: Review</h3>
+        <p>
+          Review your progress
+          and plan what to learn next.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- QUIZ -->
+
+  <section class="lesson" id="quizSection">
+
+    <span class="lesson-number">
+      FINAL KNOWLEDGE CHECK
+    </span>
+
+    <h2>🧠 Lifelong Learning Final Quiz</h2>
+
+    <p>
+      Test your understanding.
+      Select one answer for each question.
+    </p>
+
+    <form id="quizForm">
+
+      <div class="quiz-question">
+
+        <p>1. What is lifelong learning?</p>
+
+        <label>
+          <input type="radio" name="q1" value="a">
+          Learning only during childhood
+        </label>
+
+        <label>
+          <input type="radio" name="q1" value="b">
+          Continuing to learn throughout life
+        </label>
+
+        <label>
+          <input type="radio" name="q1" value="c">
+          Learning only for examinations
+        </label>
+
+      </div>
+
+      <div class="quiz-question">
+
+        <p>2. What is a growth mindset?</p>
+
+        <label>
+          <input type="radio" name="q2" value="a">
+          Believing skills cannot change
+        </label>
+
+        <label>
+          <input type="radio" name="q2" value="b">
+          Avoiding difficult subjects
+        </label>
+
+        <label>
+          <input type="radio" name="q2" value="c">
+          Believing abilities can improve through learning
+        </label>
+
+      </div>
+
+      <div class="quiz-question">
+
+        <p>3. Which is an example of a clear learning goal?</p>
+
+        <label>
+          <input type="radio" name="q3" value="a">
+          Build a basic HTML webpage within four weeks
+        </label>
+
+        <label>
+          <input type="radio" name="q3" value="b">
+          Learn everything
+        </label>
+
+        <label>
+          <input type="radio" name="q3" value="c">
+          Become successful someday
+        </label>
+
+      </div>
+
+      <div class="quiz-question">
+
+        <p>4. What does active recall involve?</p>
+
+        <label>
+          <input type="radio" name="q4" value="a">
+          Reading the same page repeatedly
+        </label>
+
+        <label>
+          <input type="radio" name="q4" value="b">
+          Trying to remember information without looking
+        </label>
+
+        <label>
+          <input type="radio" name="q4" value="c">
+          Avoiding practice questions
+        </label>
+
+      </div>
+
+      <div class="quiz-question">
+
+        <p>5. What is spaced practice?</p>
+
+        <label>
+          <input type="radio" name="q5" value="a">
+          Studying everything in one session
+        </label>
+
+        <label>
+          <input type="radio" name="q5" value="b">
+          Never reviewing lessons
+        </label>
+
+        <label>
+          <input type="radio" name="q5" value="c">
+          Reviewing information across multiple sessions
+        </label>
+
+      </div>
+
+      <div class="quiz-question">
+
+        <p>6. What is a useful way to manage learning time?</p>
+
+        <label>
+          <input type="radio" name="q6" value="a">
+          Create a realistic learning schedule
+        </label>
+
+        <label>
+          <input type="radio" name="q6" value="b">
+          Study without any breaks
+        </label>
+
+        <label>
+          <input type="radio" name="q6" value="c">
+          Learn everything in one day
+        </label>
+
+      </div>
+
+      <div class="quiz-question">
+
+        <p>7. How can you evaluate an online resource?</p>
+
+        <label>
+          <input type="radio" name="q7" value="a">
+          Believe everything immediately
+        </label>
+
+        <label>
+          <input type="radio" name="q7" value="b">
+          Check its author, evidence, and reliability
+        </label>
+
+        <label>
+          <input type="radio" name="q7" value="c">
+          Choose only the most colorful website
+        </label>
+
+      </div>
+
+      <div class="quiz-question">
+
+        <p>8. What should you do when learning feels difficult?</p>
+
+        <label>
+          <input type="radio" name="q8" value="a">
+          Give up immediately
+        </label>
+
+        <label>
+          <input type="radio" name="q8" value="b">
+          Blame yourself
+        </label>
+
+        <label>
+          <input type="radio" name="q8" value="c">
+          Break the topic into smaller steps
+        </label>
+
+      </div>
+
+      <div class="quiz-question">
+
+        <p>9. Why is practical application useful?</p>
+
+        <label>
+          <input type="radio" name="q9" value="a">
+          It helps you use and test your knowledge
+        </label>
+
+        <label>
+          <input type="radio" name="q9" value="b">
+          It removes the need to learn
+        </label>
+
+        <label>
+          <input type="radio" name="q9" value="c">
+          It guarantees perfect results
+        </label>
+
+      </div>
+
+      <div class="quiz-question">
+
+        <p>10. What should a learning plan include?</p>
+
+        <label>
+          <input type="radio" name="q10" value="a">
+          Only a list of dreams
+        </label>
+
+        <label>
+          <input type="radio" name="q10" value="b">
+          Goals, resources, practice, and progress reviews
+        </label>
+
+        <label>
+          <input type="radio" name="q10" value="c">
+          No schedule or activities
+        </label>
+
+      </div>
+
+      <button type="submit" class="btn">
+        Submit Quiz
+      </button>
+
+    </form>
+
+    <div id="quizResult" aria-live="polite"></div>
+
+  </section>
+
+  <!-- CERTIFICATE -->
+
+  <section class="certificate" id="certificateSection">
+
+    <h2>🏆 Course Completion Certificate</h2>
+
+    <p>
+      Complete all 10 lessons and score
+      at least 7 out of 10 on the final quiz
+      to unlock your certificate.
+    </p>
+
+    <input
+      type="text"
+      id="studentName"
+      placeholder="Enter your full name"
+      maxlength="70"
+      aria-label="Your full name"
+    >
+
+    <br>
+
+    <button class="btn"
+            onclick="generateCertificate()">
+      Generate Certificate
+    </button>
+
+    <p id="certificateMessage" aria-live="polite"></p>
+
+    <div id="certificateOutput">
+
+      <h3>Certificate of Completion</h3>
+
+      <p>
+        This certificate is proudly presented to
+      </p>
+
+      <h2 id="certName"></h2>
+
+      <p>
+        For successfully completing the
+      </p>
+
+      <h3>Lifelong Learning Masterclass</h3>
+
+      <p>
+        Including all 10 lessons
+        and the final knowledge assessment.
+      </p>
+
+      <p id="certDate"></p>
+
+      <p><strong>Learning Academy</strong></p>
+
+      <p style="font-size:12px;color:#64748b">
+        Self-issued learning certificate.
+        Not an accredited qualification.
+      </p>
+
+      <button class="btn"
+              onclick="window.print()">
+        Print Certificate
+      </button>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+
+  <h3>📚 Learning Academy</h3>
+
+  <p>
+    Never Stop Learning. Never Stop Growing.
+  </p>
+
+  <p>
+    © 2027 Learning Academy. All rights reserved.
+  </p>
+
+</footer>
+
+<script>
+const TOTAL_LESSONS = 10;
+
+const correctAnswers = {
+  q1: "b",
+  q2: "c",
+  q3: "a",
+  q4: "b",
+  q5: "c",
+  q6: "a",
+  q7: "b",
+  q8: "c",
+  q9: "a",
+  q10: "b"
+};
+
+const STORAGE_KEY = "lifelongLearningCourseV1";
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(STORAGE_KEY)
+    );
+
+    if (!saved || typeof saved !== "object") {
+      return {
+        lessons: [],
+        quizPassed: false
+      };
+    }
+
+    return {
+      lessons: Array.isArray(saved.lessons)
+        ? saved.lessons.filter(
+            n => Number.isInteger(n) &&
+            n >= 1 &&
+            n <= TOTAL_LESSONS
+          )
+        : [],
+      quizPassed: saved.quizPassed === true
+    };
+
+  } catch (error) {
+    return {
+      lessons: [],
+      quizPassed: false
+    };
+  }
+}
+
+let progress = loadProgress();
+
+function saveProgress() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(progress)
+    );
+  } catch (error) {
+    console.warn("Progress could not be saved.");
+  }
+}
+
+function completeLesson(number) {
+  if (!progress.lessons.includes(number)) {
+    progress.lessons.push(number);
+  }
+
+  saveProgress();
+  updateProgress();
+}
+
+function updateProgress() {
+  const count = new Set(progress.lessons).size;
+  const percent = (count / TOTAL_LESSONS) * 100;
+
+  document.getElementById("progressText").textContent =
+    `${count} of ${TOTAL_LESSONS} lessons completed (${percent}%)`;
+
+  document.getElementById("progressFill").style.width =
+    percent + "%";
+
+  document.getElementById("progressTrack")
+    .setAttribute("aria-valuenow", percent);
+
+  document.querySelectorAll(".lesson[data-lesson]")
+    .forEach(lesson => {
+      const number = Number(lesson.dataset.lesson);
+      const button = lesson.querySelector(".complete-btn");
+
+      if (progress.lessons.includes(number)) {
+        button.textContent = "✓ Lesson Completed";
+        button.classList.add("done");
+        button.disabled = true;
+      } else {
+        button.textContent = "Mark Lesson Complete";
+        button.classList.remove("done");
+        button.disabled = false;
+      }
+    });
+}
+
+document.getElementById("quizForm")
+  .addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let score = 0;
+    let unanswered = 0;
+
+    for (const [question, answer] of
+      Object.entries(correctAnswers)) {
+
+      const selected = document.querySelector(
+        `input[name="${question}"]:checked`
+      );
+
+      if (!selected) {
+        unanswered++;
+      } else if (selected.value === answer) {
+        score++;
+      }
+    }
+
+    const result = document.getElementById("quizResult");
+
+    if (unanswered > 0) {
+      result.style.color = "#b45309";
+      result.textContent =
+        `Please answer all questions. ${unanswered} remaining.`;
+      return;
+    }
+
+    if (score >= 7) {
+      progress.quizPassed = true;
+      saveProgress();
+
+      result.style.color = "#15803d";
+      result.textContent =
+        `🎉 Excellent! You scored ${score}/10. ` +
+        "You passed the quiz!";
+    } else {
+      result.style.color = "#dc2626";
+      result.textContent =
+        `You scored ${score}/10. ` +
+        "Review the lessons and try again. " +
+        "You need 7 correct answers to pass.";
+    }
+  });
+
+function generateCertificate() {
+  const name = document.getElementById("studentName")
+    .value.trim();
+
+  const message = document.getElementById(
+    "certificateMessage"
+  );
+
+  const completed = new Set(progress.lessons).size;
+
+  document.getElementById("certificateOutput")
+    .style.display = "none";
+
+  message.style.color = "#dc2626";
+
+  if (!name) {
+    message.textContent = "Please enter your name.";
+    return;
+  }
+
+  if (completed < TOTAL_LESSONS) {
+    message.textContent =
+      `Complete all lessons first. ` +
+      `${completed}/${TOTAL_LESSONS} completed.`;
+    return;
+  }
+
+  if (!progress.quizPassed) {
+    message.textContent =
+      "Pass the final quiz with at least 7/10 first.";
+    return;
+  }
+
+  document.getElementById("certName")
+    .textContent = name;
+
+  document.getElementById("certDate")
+    .textContent =
+      "Completion Date: " +
+      new Date().toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+
+  message.textContent =
+    "Congratulations! Your certificate is ready.";
+
+  message.style.color = "#15803d";
+
+  document.getElementById("certificateOutput")
+    .style.display = "block";
+
+  document.getElementById("certificateOutput")
+    .scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>

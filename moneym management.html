@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn money management with 15 easy lessons, budgeting tools, interactive exercises and quizzes.">
+<title>Money Management Masterclass | Learn Finance Easily</title>
+
+<style>
+:root{
+  --blue:#2563eb;
+  --purple:#7c3aed;
+  --green:#059669;
+  --dark:#0f172a;
+  --text:#475569;
+  --bg:#f4f7fc;
+  --border:#e2e8f0;
+  --card:#ffffff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--dark);line-height:1.75}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+a{color:var(--blue)}
+#readingBar{height:5px;background:linear-gradient(90deg,#38bdf8,#8b5cf6,#10b981);position:fixed;top:0;left:0;width:0;z-index:1000}
+.hero{padding:75px 20px;text-align:center;color:white;background:linear-gradient(125deg,#0f172a,#1d4ed8,#7c3aed);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:#ffffff12;right:-90px;top:-130px}
+.hero h1{font-size:clamp(32px,5vw,55px);line-height:1.2;margin:18px 0}
+.hero p{max-width:690px;margin:0 auto 25px;color:#dbeafe}
+.pill{display:inline-block;padding:7px 17px;border-radius:30px;background:#ffffff20;border:1px solid #ffffff50;font-size:13px}
+.hero-stats{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:30px}
+.hero-stats span{background:#ffffff16;padding:10px 18px;border-radius:12px}
+.layout{max-width:1300px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:25px;align-items:start}
+.sidebar,.main{background:var(--card);border-radius:20px;box-shadow:0 10px 35px #0f172a0d}
+.sidebar{padding:22px;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.sidebar h3{margin:0 0 15px}
+.lesson-btn{width:100%;padding:12px;text-align:left;border:0;background:transparent;border-radius:10px;color:#475569;margin:3px 0;font-size:14px}
+.lesson-btn:hover{background:#eff6ff}
+.lesson-btn.active{background:#dbeafe;color:#1d4ed8;font-weight:bold}
+.progress-track{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden}
+#courseProgress{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#10b981);transition:width .4s}
+.main{padding:35px;min-width:0}
+.eyebrow{color:var(--blue);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:1px}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.3}
+h3{color:#1e40af;margin-top:28px}
+p,li{color:var(--text)}
+.lesson-body{animation:fadeUp .45s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.box{padding:20px;border-radius:14px;margin:20px 0;background:#eff6ff;border-left:4px solid var(--blue)}
+.box.green{background:#f0fdf4;border-color:#16a34a}
+.box.purple{background:#faf5ff;border-color:#9333ea}
+.box.orange{background:#fff7ed;border-color:#f97316}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:20px 0}
+.card{padding:20px;border:1px solid var(--border);border-radius:14px;background:#f8fafc}
+.card h4{margin:0 0 8px;color:#1d4ed8}
+.exercise{padding:24px;border:1px solid #c7d2fe;background:linear-gradient(135deg,#eff6ff,#faf5ff);border-radius:18px;margin:25px 0}
+.exercise h3{margin-top:0}
+label{display:block;margin:12px 0 5px;font-weight:700;font-size:14px}
+input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:white;min-width:0}
+.primary,.secondary,.choice{border:0;border-radius:10px;padding:12px 18px;font-weight:700;transition:transform .2s,background .2s}
+.primary{background:var(--blue);color:white}
+.secondary{background:#e2e8f0;color:var(--dark)}
+.primary:hover,.secondary:hover,.choice:hover{transform:translateY(-2px)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+.result{background:white;border:1px solid #cbd5e1;border-radius:12px;padding:15px;margin-top:15px;overflow-wrap:anywhere}
+.choice{display:block;width:100%;text-align:left;margin:8px 0;background:white;border:1px solid #cbd5e1;color:#334155}
+.choice.selected{border-color:var(--blue);background:#dbeafe}
+.choice.correct{background:#dcfce7;border-color:#16a34a}
+.choice.wrong{background:#fee2e2;border-color:#dc2626}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.nav{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding-top:25px;margin-top:35px}
+.small{font-size:13px;color:#64748b}
+.expense-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #e2e8f0}
+.expense-row button{border:0;background:#fee2e2;color:#991b1b;border-radius:7px;padding:3px 10px}
+footer{text-align:center;padding:35px 20px;color:#64748b;font-size:14px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{position:static;max-height:none}
+ .main{padding:23px}
+ .grid{grid-template-columns:1fr}
+ .hero{padding:55px 18px}
+}
+@media(max-width:420px){
+ .layout{padding:0 12px}
+ .main{padding:18px}
+ .exercise{padding:16px}
+ .nav button{padding:10px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="readingBar"></div>
+
+<header class="hero">
+ <span class="pill">🎓 FREE BEGINNER-FRIENDLY COURSE</span>
+ <h1>💰 Money Management<br>Masterclass</h1>
+ <p>Learn to manage income, control spending, build savings and plan your financial future with simple explanations and practical activities.</p>
+ <div class="hero-stats">
+  <span>📚 15 Lessons</span>
+  <span>🧮 Interactive Tools</span>
+  <span>🧠 Practice Quizzes</span>
+  <span>📱 Mobile Friendly</span>
+ </div>
+</header>
+
+<div class="layout">
+ <aside class="sidebar">
+  <h3>📚 Course Contents</h3>
+  <div id="lessonList"></div>
+  <hr style="border:0;border-top:1px solid #e2e8f0;margin:20px 0">
+  <strong>Learning Progress</strong>
+  <p id="progressText">0% Completed</p>
+  <div class="progress-track"><div id="courseProgress"></div></div>
+  <p class="small">Progress is saved in this browser.</p>
+ </aside>
+
+ <main class="main" id="courseMain">
+  <span class="eyebrow" id="lessonLabel"></span>
+  <h2 id="lessonTitle"></h2>
+  <div id="lessonBody" class="lesson-body"></div>
+  <div class="nav">
+   <button class="secondary" id="prevBtn">← Previous</button>
+   <button class="primary" id="nextBtn">Complete & Next →</button>
+  </div>
+ </main>
+</div>
+
+<footer>
+ <strong>Money Management Masterclass</strong>
+ <p>Learn • Practice • Save • Grow</p>
+ <p>For educational purposes only. Not personalized financial advice.</p>
+ <p>Further learning:
+  <a href="https://www.rbi.org.in/financialeducation/" target="_blank" rel="noopener">RBI Financial Education</a> |
+  <a href="https://investor.sebi.gov.in/" target="_blank" rel="noopener">SEBI Investor</a>
+ </p>
+</footer>
+
+<script>
+"use strict";
+
+const lessons = [
+{
+title:"Introduction to Money Management",
+html:`
+<p>Money management means planning how you earn, spend, save and use your money.</p>
+<h3>Why should you learn it?</h3>
+<ul><li>To understand where your money goes.</li><li>To avoid unnecessary expenses.</li><li>To prepare for emergencies.</li><li>To achieve personal goals.</li></ul>
+<div class="grid">
+ <div class="card"><h4>💵 Earn</h4>Understand your income.</div>
+ <div class="card"><h4>🛍️ Spend</h4>Use money carefully.</div>
+ <div class="card"><h4>🏦 Save</h4>Keep money for future needs.</div>
+ <div class="card"><h4>🎯 Plan</h4>Set realistic financial goals.</div>
+</div>
+<div class="box green"><strong>Example:</strong> Priya earns ₹20,000 monthly and saves ₹3,000. After 12 months, she has saved ₹36,000 if she makes no withdrawals.</div>
+<div class="exercise">
+ <h3>🧠 Quick Check</h3>
+ <p>Which is a good money management habit?</p>
+ <div class="quick" data-answer="1" data-explain="Tracking expenses helps you understand your spending.">
+  <button class="choice" data-option="0">Spend everything immediately</button>
+  <button class="choice" data-option="1">Track income and expenses</button>
+  <button class="choice" data-option="2">Ignore monthly bills</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+</div>`
+},
+{
+title:"Understanding Income and Expenses",
+html:`
+<p><strong>Income</strong> is money you receive. <strong>Expenses</strong> are money you spend.</p>
+<h3>Examples of income</h3>
+<ul><li>Salary</li><li>Business earnings</li><li>Freelancing payments</li><li>Rental income</li></ul>
+<h3>Types of expenses</h3>
+<div class="grid">
+ <div class="card"><h4>Fixed expenses</h4>Usually predictable payments, such as rent.</div>
+ <div class="card"><h4>Variable expenses</h4>Payments that change, such as groceries and transport.</div>
+</div>
+<div class="box"><strong>Formula:</strong> Money remaining = Income − Expenses.<br>Example: ₹25,000 − ₹17,000 = ₹8,000.</div>
+<div class="exercise">
+ <h3>🧾 Interactive Expense Tracker</h3>
+ <p>Add your expenses and see your total. Entries stay in this browser until cleared.</p>
+ <label for="expenseName">Expense name</label><input id="expenseName" maxlength="80" placeholder="Food">
+ <label for="expenseAmount">Amount (₹)</label><input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="500">
+ <div class="actions"><button class="primary" id="addExpense">Add Expense</button><button class="secondary" id="clearExpenses">Clear All</button></div>
+ <div class="result" id="expenseResult" aria-live="polite"></div>
+</div>`
+},
+{
+title:"Needs vs Wants",
+html:`
+<p>A <strong>need</strong> is important for basic living or responsibilities. A <strong>want</strong> is something you would enjoy but may not require.</p>
+<div class="grid">
+ <div class="card"><h4>✅ Needs</h4>Basic groceries, housing, essential medicine and necessary transport.</div>
+ <div class="card"><h4>🎁 Wants</h4>Luxury accessories, frequent expensive dining and unnecessary upgrades.</div>
+</div>
+<div class="box orange">Needs depend on your situation. A phone may be essential for work or education.</div>
+<h3>Three questions before buying</h3>
+<ol><li>Do I really need this?</li><li>Can I afford it?</li><li>Can I wait before buying?</li></ol>
+<div class="exercise">
+ <h3>🎮 Needs vs Wants Challenge</h3>
+ <p>Choose the best answer for each example.</p>
+ <div class="quick" data-answer="0" data-explain="Basic groceries are generally essential.">
+  <strong>1. Buying basic groceries</strong>
+  <button class="choice" data-option="0">Need</button><button class="choice" data-option="1">Want</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+ <div class="quick" data-answer="1" data-explain="A luxury watch is generally optional.">
+  <strong>2. Buying an expensive luxury watch</strong>
+  <button class="choice" data-option="0">Need</button><button class="choice" data-option="1">Want</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+ <div class="quick" data-answer="0" data-explain="Essential medical treatment is generally a need.">
+  <strong>3. Paying for essential medical treatment</strong>
+  <button class="choice" data-option="0">Need</button><button class="choice" data-option="1">Want</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+</div>`
+},
+{
+title:"How to Create a Budget",
+html:`
+<p>A budget is a plan for how you will use your income during a specific period.</p>
+<h3>Five easy steps</h3>
+<ol><li>Calculate your take-home income.</li><li>List essential expenses.</li><li>Estimate optional spending.</li><li>Set a savings goal.</li><li>Review and adjust your plan.</li></ol>
+<h3>The 50/30/20 example</h3>
+<ul><li>50% for needs</li><li>30% for wants</li><li>20% for savings and goals</li></ul>
+<div class="box orange">These percentages are only a starting example. Adjust them to your actual circumstances.</div>
+<div class="exercise">
+ <h3>🧮 Budget Calculator</h3>
+ <label for="budgetIncome">Monthly income (₹)</label><input id="budgetIncome" type="number" min="1" placeholder="30000">
+ <button class="primary" id="calculateBudget">Calculate Budget</button>
+ <div class="result" id="budgetResult" aria-live="polite">Enter your income to begin.</div>
+</div>`
+},
+{
+title:"How to Save Money",
+html:`
+<p>Saving means setting aside some money for future needs rather than spending it immediately.</p>
+<h3>Simple saving habits</h3>
+<ol><li>Choose a realistic target.</li><li>Save a manageable amount regularly.</li><li>Reduce unnecessary spending.</li><li>Separate savings from everyday money.</li><li>Review progress each month.</li></ol>
+<div class="box green">Saving ₹100 per day for 30 days = ₹3,000. Saving ₹3,000 each month for 12 months = ₹36,000.</div>
+<h3>Pay yourself first</h3>
+<p>Set aside an affordable savings amount when income arrives, rather than relying only on leftover money.</p>
+<div class="exercise">
+ <h3>💰 Daily Savings Challenge</h3>
+ <label for="dailySaving">How much can you save daily? (₹)</label><input id="dailySaving" type="number" min="0.01" placeholder="50">
+ <button class="primary" id="calculateDaily">Calculate Savings</button>
+ <div class="result" id="dailyResult" aria-live="polite">Enter an amount.</div>
+</div>`
+},
+{
+title:"Emergency Funds",
+html:`
+<p>An emergency fund is money reserved for unexpected, important expenses.</p>
+<h3>When might you need it?</h3>
+<ul><li>Unexpected medical costs</li><li>Loss of income</li><li>Urgent home repairs</li><li>Essential vehicle repairs</li></ul>
+<p>Three to six months of essential expenses is a commonly used planning target, but your actual needs may differ.</p>
+<div class="exercise">
+ <h3>🛡️ Emergency Fund Calculator</h3>
+ <label for="essentialExpense">Essential monthly expenses (₹)</label><input id="essentialExpense" type="number" min="1" placeholder="12000">
+ <button class="primary" id="calculateEmergency">Calculate Target</button>
+ <div class="result" id="emergencyResult" aria-live="polite">Enter your essential expenses.</div>
+</div>
+<div class="box purple">Keep emergency money accessible and avoid depending on risky investments for urgent expenses.</div>`
+},
+{
+title:"Banking Basics",
+html:`
+<p>Banks provide services such as holding deposits, transferring money and offering certain loans.</p>
+<div class="grid">
+ <div class="card"><h4>Savings Account</h4>Commonly used for personal deposits and everyday banking.</div>
+ <div class="card"><h4>Current Account</h4>Commonly used for business transactions.</div>
+ <div class="card"><h4>Fixed Deposit</h4>Money deposited for an agreed period under stated terms.</div>
+ <div class="card"><h4>Interest</h4>Money paid or charged under a financial agreement.</div>
+</div>
+<h3>Digital banking safety</h3>
+<ul><li>Never share your OTP or PIN.</li><li>Check recipient details before paying.</li><li>Use official banking apps.</li><li>Report suspicious transactions promptly.</li></ul>
+<div class="exercise">
+ <h3>🔐 Banking Safety Quiz</h3>
+ <p>Someone calls and asks for your OTP. What should you do?</p>
+ <div class="quick" data-answer="1" data-explain="Never disclose your OTP. Contact your bank through an official channel if concerned.">
+  <button class="choice" data-option="0">Share it immediately</button>
+  <button class="choice" data-option="1">Refuse to share it</button>
+  <button class="choice" data-option="2">Post it online</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+</div>`
+},
+{
+title:"Understanding Debt and Loans",
+html:`
+<p><strong>Debt</strong> is money you owe. A <strong>loan</strong> is money borrowed under an agreement to repay it.</p>
+<h3>Important loan terms</h3>
+<ul><li><strong>Principal:</strong> Amount borrowed.</li><li><strong>Interest:</strong> Cost of borrowing.</li><li><strong>Tenure:</strong> Repayment period.</li><li><strong>EMI:</strong> Equated Monthly Instalment.</li><li><strong>Fees:</strong> Other applicable charges.</li></ul>
+<div class="box">Example: ₹10,000 borrowed at 10% annual simple interest for one year creates ₹1,000 interest, excluding fees. Actual loan calculations may differ.</div>
+<div class="exercise">
+ <h3>🧮 Simple Interest Calculator</h3>
+ <label for="loanPrincipal">Principal (₹)</label><input id="loanPrincipal" type="number" min="1" placeholder="10000">
+ <label for="loanRate">Annual simple interest rate (%)</label><input id="loanRate" type="number" min="0" placeholder="10">
+ <label for="loanYears">Time (years)</label><input id="loanYears" type="number" min="0.01" placeholder="1">
+ <button class="primary" id="calculateInterest">Calculate Interest</button>
+ <div class="result" id="interestResult" aria-live="polite">Enter the loan details.</div>
+</div>`
+},
+{
+title:"Credit Cards and Interest",
+html:`
+<p>A credit card allows you to borrow money for purchases within an approved limit, subject to its terms.</p>
+<h3>Important terms</h3>
+<ul><li>Credit limit</li><li>Statement balance</li><li>Payment due date</li><li>Minimum amount due</li><li>Interest and fees</li></ul>
+<h3>Healthy credit habits</h3>
+<ol><li>Spend only what you can afford to repay.</li><li>Read the card terms.</li><li>Review every statement.</li><li>Pay the full statement amount on time whenever possible.</li></ol>
+<div class="box orange">Paying only the minimum amount can leave an outstanding balance that attracts interest.</div>
+<div class="exercise">
+ <h3>🧠 Credit Card Check</h3>
+ <p>Is your credit card limit the same as your income?</p>
+ <div class="quick" data-answer="1" data-explain="A credit limit is borrowing capacity, not income.">
+  <button class="choice" data-option="0">Yes</button>
+  <button class="choice" data-option="1">No</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+</div>`
+},
+{
+title:"Introduction to Investing",
+html:`
+<p>Investing means putting money into assets with the aim of earning future returns. Investment values may rise or fall.</p>
+<div class="grid">
+ <div class="card"><h4>📈 Stocks</h4>Shares representing ownership in a company.</div>
+ <div class="card"><h4>📄 Bonds</h4>Instruments through which issuers borrow from investors.</div>
+ <div class="card"><h4>🏦 Mutual Funds</h4>Pooled investments following a fund strategy.</div>
+ <div class="card"><h4>📊 ETFs</h4>Investment funds traded on an exchange.</div>
+</div>
+<h3>Before investing</h3>
+<ol><li>Define your financial goal.</li><li>Understand the investment.</li><li>Consider when you need the money.</li><li>Understand possible losses and fees.</li><li>Check the provider's regulatory status.</li></ol>
+<div class="box orange">No investment return is guaranteed. Avoid offers promising quick, risk-free profits.</div>
+<div class="exercise">
+ <h3>🧠 Investment Knowledge Check</h3>
+ <p>Which statement is correct?</p>
+ <div class="quick" data-answer="2" data-explain="Investments can lose value. Risk should be understood before investing.">
+  <button class="choice" data-option="0">Every investment doubles</button>
+  <button class="choice" data-option="1">All returns are guaranteed</button>
+  <button class="choice" data-option="2">Investments involve risk</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+</div>`
+},
+{
+title:"Setting Financial Goals",
+html:`
+<p>A financial goal is something you want to achieve using money.</p>
+<h3>Examples</h3>
+<ul><li>Buying a laptop</li><li>Building an emergency fund</li><li>Paying for education</li><li>Preparing for retirement</li></ul>
+<p>Make goals specific. For example, "Save ₹12,000 in 12 months" is clearer than "Save more money."</p>
+<div class="exercise">
+ <h3>🎯 Savings Goal Planner</h3>
+ <label for="goalAmount">Goal amount (₹)</label><input id="goalAmount" type="number" min="1" placeholder="12000">
+ <label for="goalMonths">Months to reach goal</label><input id="goalMonths" type="number" min="1" step="1" placeholder="12">
+ <button class="primary" id="calculateGoal">Calculate Monthly Savings</button>
+ <div class="result" id="goalResult" aria-live="polite">Enter your goal details.</div>
+ <p class="small">Assumes starting savings of zero and no interest or returns.</p>
+</div>`
+},
+{
+title:"Avoiding Money Mistakes",
+html:`
+<p>Good financial habits include recognizing common mistakes before they become expensive.</p>
+<h3>Seven mistakes to avoid</h3>
+<ol>
+<li>Spending without a budget.</li>
+<li>Ignoring small recurring expenses.</li>
+<li>Not preparing for emergencies.</li>
+<li>Borrowing without understanding costs.</li>
+<li>Investing based only on rumors.</li>
+<li>Sharing passwords or OTPs.</li>
+<li>Buying things only to impress others.</li>
+</ol>
+<div class="box green">Example: Spending ₹150 unnecessarily five times a week adds up to ₹750 weekly, or ₹39,000 over 52 weeks.</div>
+<div class="exercise">
+ <h3>🧠 Smart Spending Challenge</h3>
+ <p>You want a new phone, but your current phone works. What is a sensible first step?</p>
+ <div class="quick" data-answer="1" data-explain="Reviewing your need, budget and goals helps you decide responsibly.">
+  <button class="choice" data-option="0">Borrow immediately</button>
+  <button class="choice" data-option="1">Check your need and budget</button>
+  <button class="choice" data-option="2">Ignore your savings goal</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+</div>`
+},
+{
+title:"Real-Life Budget Example",
+html:`
+<p>Meet Aman. His monthly take-home income is ₹30,000.</p>
+<div class="grid">
+ <div class="card"><h4>💵 Income</h4>₹30,000</div>
+ <div class="card"><h4>🏠 Essentials</h4>₹17,000</div>
+ <div class="card"><h4>🛍️ Flexible Spending</h4>₹7,000</div>
+ <div class="card"><h4>🏦 Savings</h4>₹6,000</div>
+</div>
+<h3>Monthly breakdown</h3>
+<ul><li>Rent: ₹7,000</li><li>Groceries: ₹5,000</li><li>Transport: ₹2,000</li><li>Utilities: ₹2,000</li><li>Essential phone/internet: ₹1,000</li><li>Shopping and entertainment: ₹4,000</li><li>Other flexible expenses: ₹3,000</li><li>Savings: ₹6,000</li></ul>
+<div class="box green">If Aman saves ₹6,000 every month for 12 months without withdrawals, he saves ₹72,000.</div>
+<div class="exercise">
+ <h3>🧮 Build Your Own Budget</h3>
+ <label for="customIncome">Monthly income (₹)</label><input id="customIncome" type="number" min="0" placeholder="30000">
+ <label for="customNeeds">Essential expenses (₹)</label><input id="customNeeds" type="number" min="0" placeholder="17000">
+ <label for="customWants">Optional spending (₹)</label><input id="customWants" type="number" min="0" placeholder="7000">
+ <button class="primary" id="calculateCustom">Check My Budget</button>
+ <div class="result" id="customResult" aria-live="polite">Enter your budget amounts.</div>
+</div>`
+},
+{
+title:"30-Day Money Challenge",
+html:`
+<p>Turn your new knowledge into practical habits over 30 days.</p>
+<h3>Week 1: Understand your money</h3>
+<ul><li>Record income.</li><li>Track expenses.</li><li>Separate needs from wants.</li></ul>
+<h3>Week 2: Create a budget</h3>
+<ul><li>List essentials.</li><li>Set spending limits.</li><li>Choose a savings target.</li></ul>
+<h3>Week 3: Improve habits</h3>
+<ul><li>Review subscriptions.</li><li>Reduce one unnecessary expense.</li><li>Build emergency savings.</li></ul>
+<h3>Week 4: Review</h3>
+<ul><li>Compare planned and actual spending.</li><li>Check savings progress.</li><li>Adjust next month's budget.</li></ul>
+<div class="exercise">
+ <h3>✅ Interactive Challenge Checklist</h3>
+ <p>Mark each task when completed.</p>
+ <div id="challengeList"></div>
+ <div class="result" id="challengeResult" aria-live="polite"></div>
+</div>`
+},
+{
+title:"Final Knowledge Quiz",
+html:`
+<p>Congratulations! Test what you learned in this course.</p>
+<div class="exercise">
+ <h3>🏆 Final Assessment</h3>
+ <div id="finalQuiz"></div>
+ <button class="primary" id="submitQuiz">Submit Answers</button>
+ <div class="result" id="quizResult" aria-live="polite">Answer all questions to receive your score.</div>
+</div>
+<h3>What should you do next?</h3>
+<ol><li>Track real expenses.</li><li>Create a practical budget.</li><li>Build emergency savings.</li><li>Review your money plan every month.</li><li>Continue learning from reliable financial education resources.</li></ol>
+<div class="box green">🎉 Learning money management is a great first step. Regular practice builds better habits.</div>`
+}
+];
+
+const finalQuestions=[
+ ["What is a budget?",["A money plan","A type of loan","A password"],0],
+ ["Which is generally a need?",["Luxury watch","Basic groceries","Gaming console"],1],
+ ["What is an emergency fund for?",["Unexpected essential expenses","Daily luxury shopping","Guaranteed profits"],0],
+ ["What is loan principal?",["Original amount borrowed","A bank address","A discount"],0],
+ ["Which statement about investing is true?",["Returns are guaranteed","Investments can lose value","All investments double"],1],
+ ["What is a good credit card habit?",["Ignore statements","Repay on time","Share your PIN"],1],
+ ["What does income mean?",["Money received","Money spent","Money borrowed only"],0],
+ ["Which action improves banking safety?",["Share OTP","Verify payment details","Share passwords"],1]
+];
+
+const challengeTasks=[
+ "Record all income sources",
+ "Track daily expenses",
+ "Separate needs from wants",
+ "Create a monthly budget",
+ "Set a savings goal",
+ "Review unnecessary spending",
+ "Start emergency savings",
+ "Review your monthly progress"
+];
+
+const currency=new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2});
+const $=id=>document.getElementById(id);
+const safeRead=(key,fallback)=>{
+ try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
+};
+const safeSave=(key,value)=>{
+ try{localStorage.setItem(key,JSON.stringify(value))}catch{}
+};
+
+let current=0;
+let completed=new Set(
+ (Array.isArray(safeRead("mm_completed_v2",[]))?safeRead("mm_completed_v2",[]):[])
+ .filter(n=>Number.isInteger(n)&&n>=0&&n<lessons.length)
+);
+let expenses=(Array.isArray(safeRead("mm_expenses_v2",[]))?safeRead("mm_expenses_v2",[]):[])
+ .filter(e=>typeof e.name==="string"&&Number.isFinite(e.amount)&&e.amount>0);
+let challenges=new Set(
+ (Array.isArray(safeRead("mm_challenges_v2",[]))?safeRead("mm_challenges_v2",[]):[])
+ .filter(n=>Number.isInteger(n)&&n>=0&&n<challengeTasks.length)
+);
+
+function numberFrom(id,{allowZero=false,integer=false}={}){
+ const el=$(id);
+ if(!el||el.value.trim()==="")return null;
+ const n=Number(el.value);
+ if(!Number.isFinite(n)||n>1e12||(allowZero?n<0:n<=0)||(integer&&!Number.isInteger(n)))return null;
+ return n;
+}
+
+function updateSidebar(){
+ const list=$("lessonList");
+ list.replaceChildren();
+ lessons.forEach((lesson,index)=>{
+  const b=document.createElement("button");
+  b.className="lesson-btn"+(current===index?" active":"");
+  b.textContent=(completed.has(index)?"✓ ":"")+(index+1)+". "+lesson.title;
+  b.addEventListener("click",()=>showLesson(index));
+  list.appendChild(b);
+ });
+ const percentage=Math.round(completed.size/lessons.length*100);
+ $("progressText").textContent=percentage+"% Completed";
+ $("courseProgress").style.width=percentage+"%";
+}
+
+function showLesson(index){
+ if(index<0||index>=lessons.length)return;
+ current=index;
+ $("lessonLabel").textContent="Lesson "+(index+1)+" of "+lessons.length;
+ $("lessonTitle").textContent=lessons[index].title;
+ $("lessonBody").innerHTML=lessons[index].html;
+ $("prevBtn").disabled=index===0;
+ $("nextBtn").textContent=index===lessons.length-1?"Finish Course ✓":"Complete & Next →";
+ updateSidebar();
+ initializeLessonFeatures();
+ window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+
+$("prevBtn").addEventListener("click",()=>showLesson(current-1));
+$("nextBtn").addEventListener("click",()=>{
+ if(current===lessons.length-1){
+  const score=gradeQuiz();
+  if(score===null)return;
+  if(score<finalQuestions.length){
+   alert("Review your quiz answers before finishing the course.");
+   return;
+  }
+ }
+ completed.add(current);
+ safeSave("mm_completed_v2",[...completed]);
+ updateSidebar();
+ if(current<lessons.length-1)showLesson(current+1);
+ else alert("🎉 Congratulations! You completed the Money Management Masterclass!");
+});
+
+function bind(id,fn){const el=$(id);if(el)el.addEventListener("click",fn)}
+function showResult(id,text){const el=$(id);if(el)el.textContent=text}
+
+function initializeLessonFeatures(){
+ document.querySelectorAll(".quick").forEach(group=>{
+  group.querySelectorAll(".choice").forEach(button=>{
+   button.addEventListener("click",()=>{
+    const correct=Number(button.dataset.option)===Number(group.dataset.answer);
+    group.querySelectorAll(".choice").forEach(b=>{
+     b.classList.remove("selected","correct","wrong");
+     b.setAttribute("aria-pressed","false");
+    });
+    button.classList.add("selected",correct?"correct":"wrong");
+    button.setAttribute("aria-pressed","true");
+    group.querySelector(".feedback").textContent=
+     (correct?"✅ Correct! ":"❌ Try again. ")+group.dataset.explain;
+   });
+  });
+ });
+ bind("addExpense",addExpense);
+ bind("clearExpenses",()=>{
+  expenses=[];
+  safeSave("mm_expenses_v2",expenses);
+  renderExpenses();
+ });
+ bind("calculateBudget",calculateBudget);
+ bind("calculateDaily",calculateDaily);
+ bind("calculateEmergency",calculateEmergency);
+ bind("calculateInterest",calculateInterest);
+ bind("calculateGoal",calculateGoal);
+ bind("calculateCustom",calculateCustom);
+ bind("submitQuiz",gradeQuiz);
+ if($("expenseResult"))renderExpenses();
+ if($("challengeList"))renderChallenges();
+ if($("finalQuiz"))renderQuiz();
+ initializeReveal();
+ updateReadingBar();
+}
+
+function addExpense(){
+ const name=$("expenseName").value.trim();
+ const amount=numberFrom("expenseAmount");
+ if(!name||amount===null){
+  showResult("expenseResult","Please enter a valid expense name and positive amount.");
+  return;
+ }
+ expenses.push({name:name.slice(0,80),amount});
+ safeSave("mm_expenses_v2",expenses);
+ $("expenseName").value="";
+ $("expenseAmount").value="";
+ renderExpenses();
+}
+
+function renderExpenses(){
+ const root=$("expenseResult");
+ if(!root)return;
+ root.replaceChildren();
+ const total=expenses.reduce((sum,e)=>sum+e.amount,0);
+ const title=document.createElement("strong");
+ title.textContent="Total Expenses: "+currency.format(total);
+ root.appendChild(title);
+ if(!expenses.length){
+  const p=document.createElement("p");
+  p.textContent="No expenses recorded yet.";
+  root.appendChild(p);
+ }
+ expenses.forEach((item,index)=>{
+  const row=document.createElement("div");
+  row.className="expense-row";
+  const label=document.createElement("span");
+  label.textContent=item.name+" • "+currency.format(item.amount);
+  const remove=document.createElement("button");
+  remove.textContent="Remove";
+  remove.setAttribute("aria-label","Remove "+item.name);
+  remove.addEventListener("click",()=>{
+   expenses.splice(index,1);
+   safeSave("mm_expenses_v2",expenses);
+   renderExpenses();
+  });
+  row.append(label,remove);
+  root.appendChild(row);
+ });
+}
+
+function calculateBudget(){
+ const n=numberFrom("budgetIncome");
+ if(n===null)return showResult("budgetResult","Enter a valid positive income.");
+ showResult("budgetResult",
+  "Needs (50%): "+currency.format(n*.5)+
+  "\nWants (30%): "+currency.format(n*.3)+
+  "\nSavings/goals (20%): "+currency.format(n*.2)+
+  "\nAdjust these amounts to your actual needs.");
+ $("budgetResult").style.whiteSpace="pre-line";
+}
+
+function calculateDaily(){
+ const n=numberFrom("dailySaving");
+ if(n===null)return showResult("dailyResult","Enter a valid positive amount.");
+ showResult("dailyResult","30 days: "+currency.format(n*30)+" | 365 days: "+currency.format(n*365));
+}
+
+function calculateEmergency(){
+ const n=numberFrom("essentialExpense");
+ if(n===null)return showResult("emergencyResult","Enter valid monthly expenses.");
+ showResult("emergencyResult","3-month target: "+currency.format(n*3)+" | 6-month target: "+currency.format(n*6));
+}
+
+function calculateInterest(){
+ const p=numberFrom("loanPrincipal"),r=numberFrom("loanRate",{allowZero:true}),t=numberFrom("loanYears");
+ if(p===null||r===null||t===null||r>1000)return showResult("interestResult","Enter valid loan details.");
+ const interest=p*r*t/100;
+ showResult("interestResult","Simple interest: "+currency.format(interest)+" | Total: "+currency.format(p+interest)+" (excluding fees)");
+}
+
+function calculateGoal(){
+ const amount=numberFrom("goalAmount"),months=numberFrom("goalMonths",{integer:true});
+ if(amount===null||months===null)return showResult("goalResult","Enter a valid goal and whole number of months.");
+ showResult("goalResult","Monthly savings needed: "+currency.format(amount/months));
+}
+
+function calculateCustom(){
+ const income=numberFrom("customIncome",{allowZero:true});
+ const needs=numberFrom("customNeeds",{allowZero:true});
+ const wants=numberFrom("customWants",{allowZero:true});
+ if(income===null||needs===null||wants===null)return showResult("customResult","Enter valid non-negative amounts.");
+ const remaining=income-needs-wants;
+ showResult("customResult",
+  (remaining>=0?"Available for savings and other goals: ":"Budget shortfall: ")+
+  currency.format(Math.abs(remaining))+
+  (remaining<0?". Reduce spending or revise the plan.":". Remember to account for any other obligations."));
+}
+
+function renderChallenges(){
+ const root=$("challengeList");
+ root.replaceChildren();
+ challengeTasks.forEach((task,index)=>{
+  const label=document.createElement("label");
+  label.style.cssText="display:flex;align-items:center;gap:12px;padding:9px 0;font-weight:normal";
+  const input=document.createElement("input");
+  input.type="checkbox";
+  input.style.width="auto";
+  input.checked=challenges.has(index);
+  input.addEventListener("change",()=>{
+   if(input.checked)challenges.add(index);
+   else challenges.delete(index);
+   safeSave("mm_challenges_v2",[...challenges]);
+   showResult("challengeResult",challenges.size+" of "+challengeTasks.length+" tasks completed.");
+  });
+  label.append(input,document.createTextNode(task));
+  root.appendChild(label);
+ });
+ showResult("challengeResult",challenges.size+" of "+challengeTasks.length+" tasks completed.");
+}
+
+function renderQuiz(){
+ const root=$("finalQuiz");
+ root.replaceChildren();
+ finalQuestions.forEach(([question,options],index)=>{
+  const section=document.createElement("div");
+  section.className="card";
+  section.style.marginBottom="15px";
+  const heading=document.createElement("h4");
+  heading.textContent=(index+1)+". "+question;
+  section.appendChild(heading);
+  options.forEach((option,optionIndex)=>{
+   const button=document.createElement("button");
+   button.className="choice";
+   button.textContent=option;
+   button.dataset.option=optionIndex;
+   button.setAttribute("aria-pressed","false");
+   button.addEventListener("click",()=>{
+    section.querySelectorAll(".choice").forEach(b=>{
+     b.classList.remove("selected");
+     b.setAttribute("aria-pressed","false");
+    });
+    button.classList.add("selected");
+    button.setAttribute("aria-pressed","true");
+   });
+   section.appendChild(button);
+  });
+  root.appendChild(section);
+ });
+}
+
+function gradeQuiz(){
+ const sections=$("finalQuiz")?.querySelectorAll(".card");
+ if(!sections)return null;
+ let score=0;
+ for(let i=0;i<sections.length;i++){
+  const selected=sections[i].querySelector(".selected");
+  if(!selected){
+   showResult("quizResult","Please answer all questions first.");
+   return null;
+  }
+  if(Number(selected.dataset.option)===finalQuestions[i][2])score++;
+ }
+ showResult("quizResult","Your score: "+score+"/"+finalQuestions.length+
+  (score===finalQuestions.length?" 🎉 Excellent!":" Review the lessons and try again."));
+ return score;
+}
+
+let observer;
+function initializeReveal(){
+ if(observer)observer.disconnect();
+ const elements=document.querySelectorAll(
+  "#lessonBody h3,#lessonBody .card,#lessonBody .box,#lessonBody .exercise"
+ );
+ if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  elements.forEach(el=>el.classList.add("visible"));
+  return;
+ }
+ observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add("visible");
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:.08});
+ elements.forEach(el=>{
+  el.classList.add("reveal");
+  observer.observe(el);
+ });
+}
+
+function updateReadingBar(){
+ const available=document.documentElement.scrollHeight-window.innerHeight;
+ const percent=available>0?Math.max(0,Math.min(100,window.scrollY/available*100)):100;
+ $("readingBar").style.width=percent+"%";
+}
+window.addEventListener("scroll",updateReadingBar,{passive:true});
+window.addEventListener("resize",updateReadingBar);
+
+showLesson(0);
+</script>
+</body>
+</html>

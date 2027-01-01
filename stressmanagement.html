@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A beginner-friendly stress management course with 15 lessons, breathing exercises, journals and interactive activities.">
+<title>Stress Management Masterclass</title>
+
+<style>
+:root{
+  --primary:#6366f1;
+  --purple:#7c3aed;
+  --teal:#0d9488;
+  --dark:#172033;
+  --text:#526078;
+  --bg:#f6f7ff;
+  --border:#e3e6f3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--dark);line-height:1.75}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+a{color:#4f46e5}
+#scrollBar{position:fixed;top:0;left:0;height:5px;width:0;background:linear-gradient(90deg,#818cf8,#14b8a6,#c084fc);z-index:1000}
+.hero{padding:75px 20px;text-align:center;color:white;background:linear-gradient(125deg,#172554,#4f46e5,#7c3aed);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:320px;height:320px;right:-90px;top:-130px;background:#ffffff12;border-radius:50%}
+.hero h1{font-size:clamp(32px,5vw,55px);line-height:1.2;margin:15px 0}
+.hero p{max-width:720px;margin:0 auto 25px;color:#e0e7ff}
+.badge{display:inline-block;padding:7px 18px;border-radius:30px;background:#ffffff20;border:1px solid #ffffff50;font-size:13px}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:25px}
+.stats span{background:#ffffff20;padding:10px 16px;border-radius:12px}
+.layout{max-width:1280px;margin:30px auto;padding:0 18px;display:grid;grid-template-columns:285px minmax(0,1fr);gap:25px;align-items:start}
+.sidebar,.main{background:white;border-radius:20px;box-shadow:0 10px 35px #1725540c}
+.sidebar{padding:22px;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.sidebar h3{margin:0 0 15px}
+.lesson-btn{width:100%;padding:12px;text-align:left;border:0;background:transparent;border-radius:10px;color:#475569;margin:3px 0;font-size:14px}
+.lesson-btn:hover{background:#eef2ff}
+.lesson-btn.active{background:#e0e7ff;color:#4338ca;font-weight:bold}
+.progress-track{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden}
+#courseBar{height:100%;width:0;background:linear-gradient(90deg,#6366f1,#14b8a6);transition:width .3s}
+.main{padding:35px;min-width:0}
+.eyebrow{color:var(--primary);font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.3}
+h3{color:#4f46e5;margin-top:28px}
+p,li{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:20px 0}
+.card{padding:20px;border:1px solid var(--border);border-radius:14px;background:#fafaff}
+.card h4{color:#4f46e5;margin:0 0 8px}
+.box{padding:20px;border-radius:12px;background:#eef2ff;border-left:4px solid #6366f1;margin:20px 0}
+.box.green{background:#ecfdf5;border-color:#10b981}
+.box.orange{background:#fff7ed;border-color:#f97316}
+.box.purple{background:#faf5ff;border-color:#a855f7}
+.exercise{padding:24px;background:linear-gradient(135deg,#eef2ff,#f5f3ff);border:1px solid #c7d2fe;border-radius:18px;margin:25px 0}
+.exercise h3{margin-top:0}
+label{display:block;font-size:14px;font-weight:bold;margin:12px 0 5px}
+input,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;min-width:0;background:white}
+textarea{min-height:110px;resize:vertical}
+.primary,.secondary,.choice{padding:12px 18px;border:0;border-radius:10px;font-weight:bold;transition:transform .2s,background .2s}
+.primary{background:var(--primary);color:white}
+.secondary{background:#e2e8f0;color:var(--dark)}
+.primary:hover,.secondary:hover,.choice:hover{transform:translateY(-2px)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.choice{display:block;width:100%;text-align:left;background:white;border:1px solid #cbd5e1;color:#334155;margin:8px 0}
+.choice.selected{background:#e0e7ff;border-color:#6366f1}
+.choice.correct{background:#dcfce7;border-color:#16a34a}
+.choice.wrong{background:#fee2e2;border-color:#dc2626}
+.result{background:white;border:1px solid #cbd5e1;padding:15px;border-radius:12px;margin-top:15px;white-space:pre-line;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.nav{display:flex;justify-content:space-between;gap:12px;padding-top:25px;border-top:1px solid var(--border);margin-top:35px}
+.small{font-size:13px;color:#64748b}
+.check-item{display:flex;align-items:center;gap:12px;padding:9px 0;font-weight:normal}
+.check-item input{width:auto}
+.breathing-circle{width:180px;height:180px;border-radius:50%;margin:25px auto;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(135deg,#818cf8,#2dd4bf);color:white;font-size:22px;font-weight:bold;box-shadow:0 12px 35px #6366f144;transition:transform 4s ease}
+.breathing-circle.expand{transform:scale(1.2)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s,transform .65s}
+.reveal.visible{opacity:1;transform:none}
+footer{text-align:center;padding:35px 20px;color:#64748b;font-size:14px}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{position:static;max-height:none}
+ .main{padding:23px}
+ .grid{grid-template-columns:1fr}
+ .hero{padding:55px 18px}
+}
+@media(max-width:420px){
+ .layout{padding:0 12px}
+ .main{padding:18px}
+ .exercise{padding:16px}
+ .nav button{padding:10px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="scrollBar"></div>
+
+<header class="hero">
+ <span class="badge">🧠 FREE BEGINNER COURSE</span>
+ <h1>Stress Management<br>Masterclass</h1>
+ <p>Understand stress, learn practical coping skills, build healthier routines and discover ways to support your emotional well-being.</p>
+ <div class="stats">
+  <span>📚 15 Lessons</span>
+  <span>🌬️ Breathing Exercise</span>
+  <span>📝 Interactive Journals</span>
+  <span>🏆 Final Quiz</span>
+ </div>
+</header>
+
+<div class="layout">
+ <aside class="sidebar">
+  <h3>📚 Course Lessons</h3>
+  <div id="lessonList"></div>
+  <hr style="border:0;border-top:1px solid #e2e8f0;margin:20px 0">
+  <strong>Course Progress</strong>
+  <p id="progressText">0% Completed</p>
+  <div class="progress-track"><div id="courseBar"></div></div>
+  <p class="small">Progress is saved in this browser.</p>
+ </aside>
+
+ <main class="main">
+  <span class="eyebrow" id="lessonLabel"></span>
+  <h2 id="lessonTitle"></h2>
+  <div id="lessonBody"></div>
+  <div class="nav">
+   <button class="secondary" id="prevBtn">← Previous</button>
+   <button class="primary" id="nextBtn">Complete & Next →</button>
+  </div>
+ </main>
+</div>
+
+<footer>
+ <strong>🧠 Stress Management Masterclass</strong>
+ <p>Learn • Practice • Reflect • Grow</p>
+ <p>General education only. This course does not diagnose or treat mental health conditions.</p>
+ <p>
+  Resources:
+  <a href="https://iris.who.int/handle/10665/331901" target="_blank" rel="noopener">WHO Stress Guide</a> |
+  <a href="https://www.cdc.gov/mental-health/living-with/index.html" target="_blank" rel="noopener">CDC Managing Stress</a>
+ </p>
+</footer>
+
+<script>
+"use strict";
+
+const lessons=[
+{
+title:"Introduction to Stress Management",
+html:`
+<p>Stress is the body's physical and emotional response to challenging or demanding situations.</p>
+<p>Everyone experiences stress sometimes. Learning how to respond to it can support your well-being.</p>
+<h3>Common situations that cause stress</h3>
+<ul><li>School examinations</li><li>Work deadlines</li><li>Money problems</li><li>Relationship difficulties</li><li>Major life changes</li></ul>
+<div class="grid">
+ <div class="card"><h4>🧠 Thoughts</h4>Worrying or difficulty concentrating.</div>
+ <div class="card"><h4>💓 Body</h4>Tension, tiredness or headaches.</div>
+ <div class="card"><h4>💬 Emotions</h4>Frustration, sadness or nervousness.</div>
+ <div class="card"><h4>📅 Behaviour</h4>Changes in sleep, appetite or daily routines.</div>
+</div>
+<div class="box green"><strong>Example:</strong> Riya feels nervous before an exam. She creates a study plan, takes breaks and asks for help with difficult topics.</div>
+<div class="exercise">
+ <h3>🧠 Quick Check</h3><p>What is stress?</p>
+ <div class="quick" data-answer="1" data-explain="Stress is a response to challenges or pressure.">
+  <button class="choice" data-option="0">Always a personal failure</button>
+  <button class="choice" data-option="1">A response to challenging situations</button>
+  <button class="choice" data-option="2">Something nobody experiences</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+</div>`
+},
+{
+title:"Understanding Stress Triggers",
+html:`
+<p>A stress trigger is a situation, thought or experience that contributes to feeling stressed.</p>
+<h3>Common triggers</h3>
+<ul><li>Too many responsibilities</li><li>Uncertainty about the future</li><li>Arguments</li><li>Financial concerns</li><li>Not having enough rest</li></ul>
+<h3>How to identify triggers</h3>
+<ol><li>Notice when you feel stressed.</li><li>Think about what happened beforehand.</li><li>Notice your thoughts and body sensations.</li><li>Consider what support or change may help.</li></ol>
+<div class="exercise">
+ <h3>🎯 My Stress Trigger Journal</h3>
+ <label for="triggerInput">What situation has been stressful?</label>
+ <textarea id="triggerInput" maxlength="500" placeholder="Example: Too many assignments at once"></textarea>
+ <label for="triggerAction">One helpful action I could take</label>
+ <textarea id="triggerAction" maxlength="500" placeholder="Example: Break the work into smaller tasks"></textarea>
+ <button class="primary" id="saveTrigger">Save Reflection</button>
+ <div class="result" id="triggerResult" aria-live="polite">Your notes stay in this browser.</div>
+</div>`
+},
+{
+title:"Recognizing Signs of Stress",
+html:`
+<p>Stress can affect different people in different ways.</p>
+<h3>Physical signs</h3>
+<ul><li>Muscle tension</li><li>Headaches</li><li>Changes in sleep</li><li>Feeling tired</li></ul>
+<h3>Emotional and thinking-related signs</h3>
+<ul><li>Feeling worried</li><li>Difficulty focusing</li><li>Irritability</li><li>Feeling overwhelmed</li></ul>
+<h3>Behavioural signs</h3>
+<ul><li>Avoiding tasks</li><li>Changes in appetite</li><li>Withdrawing from usual activities</li></ul>
+<div class="box orange">These signs can have many causes. Persistent, severe or unusual symptoms should be discussed with a healthcare professional.</div>
+<div class="exercise">
+ <h3>📝 Personal Awareness Check</h3>
+ <p>Which change have you noticed during stressful periods?</p>
+ <div class="quick" data-answer="2" data-explain="Stress can affect sleep, concentration and other areas of daily life.">
+  <button class="choice" data-option="0">Stress never affects the body</button>
+  <button class="choice" data-option="1">Everyone has identical symptoms</button>
+  <button class="choice" data-option="2">Sleep or concentration may change</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+</div>`
+},
+{
+title:"Breathing and Relaxation",
+html:`
+<p>Gentle breathing and relaxation exercises can be useful ways to pause and settle your attention.</p>
+<h3>A simple breathing practice</h3>
+<ol><li>Sit comfortably.</li><li>Allow your breathing to remain comfortable.</li><li>Notice the feeling of breathing in.</li><li>Notice the feeling of breathing out.</li><li>Return your attention gently when distracted.</li></ol>
+<div class="box orange">Do not force deep breaths or hold your breath. Stop if you feel dizzy or uncomfortable. You can choose another calming activity instead.</div>
+<div class="exercise">
+ <h3>🌬️ Guided Breathing Visual</h3>
+ <p>Follow the expanding and shrinking circle at a comfortable pace. The animation is a visual prompt, not a required breathing rate.</p>
+ <div class="breathing-circle" id="breathingCircle" aria-hidden="true">Ready</div>
+ <div class="result" id="breathingStatus" aria-live="polite">Press Start to begin.</div>
+ <div class="actions">
+  <button class="primary" id="startBreathing">Start</button>
+  <button class="secondary" id="stopBreathing">Stop</button>
+ </div>
+</div>`
+},
+{
+title:"Mindfulness and Grounding",
+html:`
+<p>Mindfulness means paying attention to the present moment with curiosity rather than harsh judgment.</p>
+<p>Grounding can help bring your attention back to your surroundings when difficult thoughts feel distracting.</p>
+<h3>Simple grounding practice</h3>
+<ol><li>Notice where you are sitting or standing.</li><li>Feel your feet against the floor, if comfortable.</li><li>Look around and name objects you can see.</li><li>Notice sounds around you.</li><li>Gently return attention to what you are doing.</li></ol>
+<div class="box purple">You can keep your eyes open and skip any step that feels uncomfortable.</div>
+<div class="exercise">
+ <h3>👀 Grounding Reflection</h3>
+ <label for="groundingNote">Name three things you can see right now</label>
+ <textarea id="groundingNote" maxlength="300" placeholder="Example: My desk, a window, a notebook"></textarea>
+ <button class="primary" id="saveGrounding">Save Reflection</button>
+ <div class="result" id="groundingResult" aria-live="polite"></div>
+</div>`
+},
+{
+title:"Managing Difficult Thoughts",
+html:`
+<p>During stressful times, thoughts can become repetitive or overly negative.</p>
+<h3>Thoughts are not always facts</h3>
+<p>For example, the thought "I will never finish this task" is a prediction, not a confirmed outcome.</p>
+<h3>A helpful approach</h3>
+<ol><li>Notice the thought.</li><li>Name it as a thought.</li><li>Ask what evidence supports or challenges it.</li><li>Choose one useful action.</li></ol>
+<div class="box green"><strong>Example:</strong> Instead of "I cannot do anything," try "This is difficult, but I can start with one manageable step."</div>
+<div class="exercise">
+ <h3>🧠 Reframe a Thought</h3>
+ <label for="thoughtInput">A stressful thought</label>
+ <textarea id="thoughtInput" maxlength="400" placeholder="Example: I will make mistakes"></textarea>
+ <label for="balancedInput">A more balanced response</label>
+ <textarea id="balancedInput" maxlength="400" placeholder="Example: Mistakes can help me learn"></textarea>
+ <button class="primary" id="saveThought">Save My Reflection</button>
+ <div class="result" id="thoughtResult" aria-live="polite"></div>
+</div>`
+},
+{
+title:"Time Management and Stress",
+html:`
+<p>When responsibilities feel too large, planning can make them easier to approach.</p>
+<h3>Useful planning habits</h3>
+<ul><li>Write down important tasks.</li><li>Identify priorities.</li><li>Break large tasks into smaller steps.</li><li>Include breaks and realistic time limits.</li><li>Ask for help when needed.</li></ul>
+<div class="box blue"><strong>Example:</strong> Instead of "Complete my entire project today," start with "Write the introduction."</div>
+<div class="exercise">
+ <h3>📋 Break a Task into Steps</h3>
+ <label for="bigTask">Your main task</label>
+ <input id="bigTask" maxlength="150" placeholder="Example: Prepare for an exam">
+ <label for="smallStep">One manageable first step</label>
+ <input id="smallStep" maxlength="150" placeholder="Example: Review one chapter">
+ <button class="primary" id="saveTask">Save My Plan</button>
+ <div class="result" id="taskResult" aria-live="polite"></div>
+</div>`
+},
+{
+title:"Sleep, Movement and Stress",
+html:`
+<p>Daily routines can influence how we cope with stress.</p>
+<h3>Helpful habits</h3>
+<ul><li>Keep a consistent sleep schedule.</li><li>Choose enjoyable physical activities.</li><li>Eat regular, nutritious meals.</li><li>Make time for rest.</li><li>Reduce excessive caffeine if it affects your sleep or stress.</li></ul>
+<div class="box green">Example: A short walk, a regular meal and a calmer evening routine may be useful additions to a stressful day.</div>
+<div class="exercise">
+ <h3>✅ Healthy Routine Check</h3>
+ <p>Which choice supports a sustainable routine?</p>
+ <div class="quick" data-answer="0" data-explain="Rest, suitable movement and regular routines can support well-being.">
+  <button class="choice" data-option="0">Balance activity with rest</button>
+  <button class="choice" data-option="1">Avoid sleeping</button>
+  <button class="choice" data-option="2">Ignore physical needs</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+</div>`
+},
+{
+title:"Emotional Awareness",
+html:`
+<p>Emotional awareness means noticing and naming how you feel.</p>
+<h3>Why it matters</h3>
+<ul><li>It helps you understand your experiences.</li><li>It can help you communicate your needs.</li><li>It creates space to choose how to respond.</li></ul>
+<h3>Practice naming feelings</h3>
+<p>You might notice feeling worried, frustrated, disappointed, hopeful, calm or tired.</p>
+<div class="box purple">You do not need to judge yourself for having difficult feelings. Emotions are part of being human.</div>
+<div class="exercise">
+ <h3>💜 Daily Emotional Check-In</h3>
+ <label for="moodChoice">How are you feeling right now?</label>
+ <select id="moodChoice" style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px">
+  <option value="">Choose a feeling</option>
+  <option>Calm</option><option>Worried</option><option>Frustrated</option>
+  <option>Tired</option><option>Hopeful</option><option>Overwhelmed</option>
+ </select>
+ <label for="moodNote">What might help you today?</label>
+ <textarea id="moodNote" maxlength="300" placeholder="Example: A break or a conversation"></textarea>
+ <button class="primary" id="saveMood">Save Check-In</button>
+ <div class="result" id="moodResult" aria-live="polite"></div>
+</div>`
+},
+{
+title:"Social Support and Communication",
+html:`
+<p>Connecting with trusted people can be an important part of coping with stress.</p>
+<h3>Ways to ask for support</h3>
+<ul><li>Tell someone how you have been feeling.</li><li>Ask for practical help with a task.</li><li>Explain what kind of support would be useful.</li><li>Listen to others respectfully.</li></ul>
+<div class="box green"><strong>Example:</strong> "I have been feeling overwhelmed by my workload. Could you help me decide which task to start with?"</div>
+<div class="exercise">
+ <h3>💬 Communication Practice</h3>
+ <p>Which message communicates a need clearly?</p>
+ <div class="quick" data-answer="1" data-explain="A clear, respectful request helps others understand what support you need.">
+  <button class="choice" data-option="0">Nobody should ever ask for help</button>
+  <button class="choice" data-option="1">Could we talk? I need some support</button>
+  <button class="choice" data-option="2">Ignore every concern</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+</div>`
+},
+{
+title:"Setting Healthy Boundaries",
+html:`
+<p>A boundary is a limit you communicate to protect your time, energy, privacy or well-being.</p>
+<h3>Examples</h3>
+<ul><li>Taking a break when needed.</li><li>Declining an extra task when your schedule is full.</li><li>Setting limits on notifications.</li><li>Protecting personal time.</li></ul>
+<h3>How to communicate a boundary</h3>
+<ol><li>Be clear.</li><li>Use respectful language.</li><li>Explain what you can realistically do.</li><li>Stay consistent where appropriate.</li></ol>
+<div class="box">Example: "I cannot take on another task today, but I can discuss it tomorrow."</div>
+<div class="exercise">
+ <h3>🛡️ Boundary Practice</h3>
+ <label for="boundaryInput">Write one respectful boundary</label>
+ <textarea id="boundaryInput" maxlength="350" placeholder="Example: I need an hour without notifications"></textarea>
+ <button class="primary" id="saveBoundary">Save My Boundary</button>
+ <div class="result" id="boundaryResult" aria-live="polite"></div>
+</div>`
+},
+{
+title:"Self-Compassion and Gratitude",
+html:`
+<p>Self-compassion means treating yourself with care during difficult moments.</p>
+<p>Gratitude means noticing things you appreciate, without pretending that problems do not exist.</p>
+<h3>Self-compassion ideas</h3>
+<ul><li>Speak to yourself respectfully.</li><li>Accept that mistakes happen.</li><li>Allow time to rest.</li><li>Recognize your efforts.</li></ul>
+<div class="box purple">Example: Instead of "I am a failure," try "I am having a difficult day, and I can take one small step."</div>
+<div class="exercise">
+ <h3>💚 Gratitude Journal</h3>
+ <p>Write three things you appreciate today.</p>
+ <label for="gratitude1">First thing</label><input id="gratitude1" maxlength="150">
+ <label for="gratitude2">Second thing</label><input id="gratitude2" maxlength="150">
+ <label for="gratitude3">Third thing</label><input id="gratitude3" maxlength="150">
+ <button class="primary" id="saveGratitude">Save Gratitude List</button>
+ <div class="result" id="gratitudeResult" aria-live="polite"></div>
+</div>`
+},
+{
+title:"When to Seek Additional Support",
+html:`
+<p>Self-help strategies are useful, but they do not replace professional care when it is needed.</p>
+<h3>Consider professional support if</h3>
+<ul><li>Stress is persistent or overwhelming.</li><li>Sleep, work, school or relationships are significantly affected.</li><li>You are struggling to cope with everyday responsibilities.</li><li>You notice worsening emotional or physical symptoms.</li></ul>
+<h3>Where to begin</h3>
+<ol><li>Speak with a trusted person if safe and comfortable.</li><li>Contact a qualified healthcare or mental health professional.</li><li>Explain how stress is affecting your daily life.</li><li>Discuss appropriate support options.</li></ol>
+<div class="box orange">If you are in immediate danger or feel unable to stay safe, contact local emergency services or seek urgent in-person help.</div>
+<div class="exercise">
+ <h3>🧠 Support Awareness Quiz</h3>
+ <p>What is a sensible response to persistent, overwhelming stress?</p>
+ <div class="quick" data-answer="1" data-explain="Professional support can help when stress significantly affects everyday life.">
+  <button class="choice" data-option="0">Ignore it indefinitely</button>
+  <button class="choice" data-option="1">Seek appropriate professional support</button>
+  <button class="choice" data-option="2">Assume nobody can help</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+</div>`
+},
+{
+title:"7-Day Stress Management Challenge",
+html:`
+<p>Try these small activities over seven days. Adjust them to what feels safe and manageable for you.</p>
+<h3>Your weekly activities</h3>
+<ol><li>Notice one stress trigger.</li><li>Practice a comfortable grounding exercise.</li><li>Break a task into smaller steps.</li><li>Take a restorative break.</li><li>Connect with someone supportive.</li><li>Practice self-compassion.</li><li>Review what helped.</li></ol>
+<div class="exercise">
+ <h3>✅ Interactive Challenge Checklist</h3>
+ <div id="challengeList"></div>
+ <div class="result" id="challengeResult" aria-live="polite"></div>
+</div>
+<div class="box green">Missing a day does not mean you failed. You can restart or adapt your plan at any time.</div>`
+},
+{
+title:"Final Stress Management Quiz",
+html:`
+<p>Congratulations on reaching the final lesson!</p>
+<p>Test your understanding of stress management with this knowledge check.</p>
+<div class="exercise">
+ <h3>🏆 Final Assessment</h3>
+ <div id="finalQuiz"></div>
+ <button class="primary" id="submitQuiz">Submit Answers</button>
+ <div class="result" id="quizResult" aria-live="polite">Answer all questions to see your score.</div>
+</div>
+<h3>What should you remember?</h3>
+<ol><li>Stress is a common human experience.</li><li>Notice your triggers and reactions.</li><li>Use healthy coping strategies.</li><li>Make room for rest and support.</li><li>Seek professional help when needed.</li></ol>
+<div class="box green">🎉 Learning to manage stress is an ongoing process. Be patient and kind to yourself.</div>`
+}
+];
+
+const finalQuestions=[
+ ["What is stress?",["A response to challenges","Always a failure","Something nobody experiences"],0],
+ ["What is a stress trigger?",["A guaranteed illness","Something that contributes to stress","A type of medicine"],1],
+ ["Which can be a sign of stress?",["Difficulty concentrating","Guaranteed happiness","Perfect sleep"],0],
+ ["What should you do if breathing practice causes discomfort?",["Force yourself","Ignore dizziness","Stop and choose another approach"],2],
+ ["What is grounding?",["Returning attention to the present","Avoiding all feelings","Never resting"],0],
+ ["What is a useful planning habit?",["Break tasks into steps","Do everything at once","Avoid asking for help"],0],
+ ["What is a healthy boundary?",["A respectful personal limit","A punishment","Ignoring everyone"],0],
+ ["When is professional support appropriate?",["Never","When stress is persistent or significantly affects life","Only after every problem disappears"],1]
+];
+
+const challengeTasks=[
+ "Notice a stress trigger",
+ "Try a comfortable grounding activity",
+ "Break one task into smaller steps",
+ "Take a restorative break",
+ "Connect with someone supportive",
+ "Practice self-compassion",
+ "Review which coping skills helped"
+];
+
+const $=id=>document.getElementById(id);
+function read(key,fallback){
+ try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
+}
+function save(key,value){
+ try{localStorage.setItem(key,JSON.stringify(value))}catch{}
+}
+function showResult(id,text){if($(id))$(id).textContent=text}
+function bind(id,fn){if($(id))$(id).addEventListener("click",fn)}
+
+let current=0;
+let completed=new Set(
+ (Array.isArray(read("sm_completed",[]))?read("sm_completed",[]):[])
+ .filter(n=>Number.isInteger(n)&&n>=0&&n<lessons.length)
+);
+let challenges=new Set(
+ (Array.isArray(read("sm_challenges",[]))?read("sm_challenges",[]):[])
+ .filter(n=>Number.isInteger(n)&&n>=0&&n<challengeTasks.length)
+);
+
+function updateSidebar(){
+ const root=$("lessonList");
+ root.replaceChildren();
+ lessons.forEach((lesson,index)=>{
+  const button=document.createElement("button");
+  button.className="lesson-btn"+(index===current?" active":"");
+  button.textContent=(completed.has(index)?"✓ ":"")+(index+1)+". "+lesson.title;
+  button.addEventListener("click",()=>showLesson(index));
+  root.appendChild(button);
+ });
+ const percent=Math.round(completed.size/lessons.length*100);
+ showResult("progressText",percent+"% Completed");
+ $("courseBar").style.width=percent+"%";
+}
+
+function showLesson(index){
+ if(index<0||index>=lessons.length)return;
+ stopBreathing();
+ current=index;
+ showResult("lessonLabel","Lesson "+(index+1)+" of "+lessons.length);
+ showResult("lessonTitle",lessons[index].title);
+ $("lessonBody").innerHTML=lessons[index].html;
+ $("prevBtn").disabled=index===0;
+ $("nextBtn").textContent=index===lessons.length-1?"Finish Course ✓":"Complete & Next →";
+ updateSidebar();
+ initializeLesson();
+ window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+
+$("prevBtn").addEventListener("click",()=>showLesson(current-1));
+$("nextBtn").addEventListener("click",()=>{
+ if(current===lessons.length-1){
+  const score=gradeQuiz();
+  if(score===null)return;
+  if(score<finalQuestions.length){
+   alert("Review your quiz answers and try again before finishing.");
+   return;
+  }
+ }
+ completed.add(current);
+ save("sm_completed",[...completed]);
+ updateSidebar();
+ if(current<lessons.length-1)showLesson(current+1);
+ else alert("🎉 Congratulations! You completed the Stress Management Masterclass!");
+});
+
+function initializeLesson(){
+ document.querySelectorAll(".quick").forEach(group=>{
+  group.querySelectorAll(".choice").forEach(button=>{
+   button.setAttribute("aria-pressed","false");
+   button.addEventListener("click",()=>{
+    const correct=Number(button.dataset.option)===Number(group.dataset.answer);
+    group.querySelectorAll(".choice").forEach(b=>{
+     b.classList.remove("selected","correct","wrong");
+     b.setAttribute("aria-pressed","false");
+    });
+    button.classList.add("selected",correct?"correct":"wrong");
+    button.setAttribute("aria-pressed","true");
+    group.querySelector(".feedback").textContent=
+     (correct?"✅ Correct! ":"❌ Try again. ")+group.dataset.explain;
+   });
+  });
+ });
+
+ bind("saveTrigger",()=>saveFields("sm_trigger",["triggerInput","triggerAction"],"triggerResult"));
+ bind("saveGrounding",()=>saveFields("sm_grounding",["groundingNote"],"groundingResult"));
+ bind("saveThought",()=>saveFields("sm_thought",["thoughtInput","balancedInput"],"thoughtResult"));
+ bind("saveTask",()=>saveFields("sm_task",["bigTask","smallStep"],"taskResult"));
+ bind("saveMood",()=>saveFields("sm_mood",["moodChoice","moodNote"],"moodResult"));
+ bind("saveBoundary",()=>saveFields("sm_boundary",["boundaryInput"],"boundaryResult"));
+ bind("saveGratitude",()=>saveFields("sm_gratitude",["gratitude1","gratitude2","gratitude3"],"gratitudeResult"));
+ bind("startBreathing",startBreathing);
+ bind("stopBreathing",stopBreathing);
+ bind("submitQuiz",gradeQuiz);
+
+ const fieldGroups=[
+  ["sm_trigger",["triggerInput","triggerAction"]],
+  ["sm_grounding",["groundingNote"]],
+  ["sm_thought",["thoughtInput","balancedInput"]],
+  ["sm_task",["bigTask","smallStep"]],
+  ["sm_mood",["moodChoice","moodNote"]],
+  ["sm_boundary",["boundaryInput"]],
+  ["sm_gratitude",["gratitude1","gratitude2","gratitude3"]]
+ ];
+ fieldGroups.forEach(([key,fields])=>{
+  const values=read(key,[]);
+  if(Array.isArray(values))fields.forEach((id,i)=>{
+   if($(id)&&typeof values[i]==="string")$(id).value=values[i];
+  });
+ });
+
+ if($("challengeList"))renderChallenges();
+ if($("finalQuiz"))renderQuiz();
+ initializeReveal();
+ updateScrollBar();
+}
+
+function saveFields(key,fields,resultId){
+ const values=fields.map(id=>$(id)?.value.trim()||"");
+ if(values.every(v=>!v)){
+  showResult(resultId,"Please write something first.");
+  return;
+ }
+ save(key,values);
+ showResult(resultId,"✅ Saved in this browser. You can return and edit your reflection.");
+}
+
+/* Guided breathing visual */
+let breathingTimer=null;
+let breathingPhase=0;
+
+function stopBreathing(){
+ if(breathingTimer!==null){
+  clearInterval(breathingTimer);
+  breathingTimer=null;
+ }
+ breathingPhase=0;
+ const circle=$("breathingCircle");
+ if(circle){
+  circle.classList.remove("expand");
+  circle.textContent="Ready";
+ }
+ if($("breathingStatus"))showResult("breathingStatus","Stopped. Breathe naturally and comfortably.");
+}
+
+function startBreathing(){
+ if(breathingTimer!==null)return;
+ const circle=$("breathingCircle");
+ if(!circle)return;
+ const phases=[
+  ["Notice breathing in",true],
+  ["Notice breathing out",false]
+ ];
+ function step(){
+  const [text,expand]=phases[breathingPhase%2];
+  circle.textContent=text;
+  circle.classList.toggle("expand",expand);
+  showResult("breathingStatus",text+". Stay comfortable; do not force your breathing.");
+  breathingPhase++;
+ }
+ step();
+ breathingTimer=setInterval(step,4000);
+}
+
+function renderChallenges(){
+ const root=$("challengeList");
+ root.replaceChildren();
+ challengeTasks.forEach((task,index)=>{
+  const label=document.createElement("label");
+  label.className="check-item";
+  const input=document.createElement("input");
+  input.type="checkbox";
+  input.checked=challenges.has(index);
+  input.addEventListener("change",()=>{
+   if(input.checked)challenges.add(index);
+   else challenges.delete(index);
+   save("sm_challenges",[...challenges]);
+   showResult("challengeResult",challenges.size+" of "+challengeTasks.length+" activities completed.");
+  });
+  label.append(input,document.createTextNode(task));
+  root.appendChild(label);
+ });
+ showResult("challengeResult",challenges.size+" of "+challengeTasks.length+" activities completed.");
+}
+
+function renderQuiz(){
+ const root=$("finalQuiz");
+ root.replaceChildren();
+ finalQuestions.forEach(([question,options],index)=>{
+  const section=document.createElement("section");
+  section.className="card";
+  section.style.marginBottom="15px";
+  const heading=document.createElement("h4");
+  heading.textContent=(index+1)+". "+question;
+  section.appendChild(heading);
+  options.forEach((option,optionIndex)=>{
+   const button=document.createElement("button");
+   button.className="choice";
+   button.textContent=option;
+   button.dataset.option=optionIndex;
+   button.setAttribute("aria-pressed","false");
+   button.addEventListener("click",()=>{
+    section.querySelectorAll(".choice").forEach(b=>{
+     b.classList.remove("selected");
+     b.setAttribute("aria-pressed","false");
+    });
+    button.classList.add("selected");
+    button.setAttribute("aria-pressed","true");
+   });
+   section.appendChild(button);
+  });
+  root.appendChild(section);
+ });
+}
+
+function gradeQuiz(){
+ const sections=$("finalQuiz")?.querySelectorAll("section");
+ if(!sections)return null;
+ let score=0;
+ for(let i=0;i<sections.length;i++){
+  const selected=sections[i].querySelector(".selected");
+  if(!selected){
+   showResult("quizResult","Please answer every question first.");
+   return null;
+  }
+  if(Number(selected.dataset.option)===finalQuestions[i][2])score++;
+ }
+ showResult("quizResult","Your score: "+score+"/"+finalQuestions.length+
+  (score===finalQuestions.length?" 🎉 Excellent!":" Review the lessons and try again."));
+ return score;
+}
+
+/* Scroll animations */
+let observer;
+function initializeReveal(){
+ if(observer)observer.disconnect();
+ const elements=document.querySelectorAll("#lessonBody h3,#lessonBody .card,#lessonBody .box,#lessonBody .exercise");
+ if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  elements.forEach(el=>el.classList.add("visible"));
+  return;
+ }
+ observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add("visible");
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:.08});
+ elements.forEach(el=>{
+  el.classList.add("reveal");
+  observer.observe(el);
+ });
+}
+
+function updateScrollBar(){
+ const available=document.documentElement.scrollHeight-window.innerHeight;
+ const percent=available>0?Math.max(0,Math.min(100,window.scrollY/available*100)):100;
+ $("scrollBar").style.width=percent+"%";
+}
+window.addEventListener("scroll",updateScrollBar,{passive:true});
+window.addEventListener("resize",updateScrollBar);
+window.addEventListener("pagehide",stopBreathing);
+
+showLesson(0);
+</script>
+</body>
+</html>

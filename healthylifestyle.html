@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn healthy lifestyle habits with simple lessons, exercises, interactive tools and quizzes.">
+<title>Healthy Lifestyle | Complete Course</title>
+
+<style>
+:root{
+  --green:#059669;
+  --green-dark:#047857;
+  --mint:#d1fae5;
+  --dark:#102a23;
+  --text:#52645e;
+  --bg:#f3faf7;
+  --border:#dcebe4;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--dark);line-height:1.75}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #6ee7b7;outline-offset:3px}
+a{color:var(--green-dark)}
+#scrollProgress{height:5px;background:linear-gradient(90deg,#34d399,#14b8a6,#a3e635);position:fixed;top:0;left:0;width:0;z-index:100}
+.hero{background:linear-gradient(125deg,#064e3b,#059669,#0d9488);color:white;text-align:center;padding:70px 20px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:#ffffff12;right:-100px;top:-130px}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.2;margin:15px 0}
+.hero p{max-width:720px;margin:0 auto 24px;color:#e0fff2}
+.badge{display:inline-block;padding:7px 18px;border-radius:30px;background:#ffffff25;border:1px solid #ffffff55;font-size:13px}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:25px}
+.stats span{padding:10px 16px;border-radius:12px;background:#ffffff20}
+.layout{max-width:1280px;margin:30px auto;padding:0 18px;display:grid;grid-template-columns:285px minmax(0,1fr);gap:25px;align-items:start}
+.sidebar,.main{background:white;border-radius:20px;box-shadow:0 10px 30px #064e3b0c}
+.sidebar{padding:22px;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.sidebar h3{margin-top:0}
+.lesson-btn{display:block;width:100%;padding:12px;margin:4px 0;border:0;border-radius:10px;text-align:left;background:transparent;color:#475569;font-size:14px}
+.lesson-btn:hover{background:#ecfdf5}
+.lesson-btn.active{background:#d1fae5;color:#065f46;font-weight:bold}
+.progress-track{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden}
+#courseBar{height:100%;width:0;background:linear-gradient(90deg,#10b981,#14b8a6);transition:width .3s}
+.main{padding:35px;min-width:0}
+.eyebrow{color:var(--green);font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.3}
+h3{color:#047857;margin-top:28px}
+p,li{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:20px 0}
+.card{padding:20px;background:#f8fffb;border:1px solid var(--border);border-radius:14px}
+.card h4{color:#047857;margin:0 0 8px}
+.box{background:#ecfdf5;border-left:4px solid #10b981;padding:20px;border-radius:12px;margin:20px 0}
+.box.blue{background:#eff6ff;border-color:#3b82f6}
+.box.orange{background:#fff7ed;border-color:#f97316}
+.box.purple{background:#faf5ff;border-color:#8b5cf6}
+.exercise{padding:24px;border-radius:18px;background:linear-gradient(135deg,#ecfdf5,#f0fdfa);border:1px solid #a7f3d0;margin:25px 0}
+.exercise h3{margin-top:0}
+label{display:block;margin:12px 0 5px;font-weight:bold;font-size:14px}
+input{width:100%;padding:12px;border:1px solid #b9d8ca;border-radius:10px;min-width:0}
+.primary,.secondary,.choice{border:0;border-radius:10px;padding:12px 18px;font-weight:bold;transition:.2s}
+.primary{background:var(--green);color:white}
+.secondary{background:#e2e8f0;color:#0f172a}
+.primary:hover,.secondary:hover,.choice:hover{transform:translateY(-2px)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.choice{display:block;width:100%;text-align:left;margin:8px 0;background:white;border:1px solid #cbd5e1;color:#334155}
+.choice.selected{background:#d1fae5;border-color:#059669}
+.choice.correct{background:#dcfce7;border-color:#16a34a}
+.choice.wrong{background:#fee2e2;border-color:#dc2626}
+.result{background:white;border:1px solid #b9d8ca;padding:15px;border-radius:12px;margin-top:15px;white-space:pre-line;overflow-wrap:anywhere}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.nav{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding-top:25px;margin-top:35px}
+.small{font-size:13px;color:#64748b}
+.check-item{display:flex;align-items:center;gap:12px;padding:9px 0;font-weight:normal}
+.check-item input{width:auto}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s,transform .65s}
+.reveal.visible{opacity:1;transform:none}
+footer{text-align:center;padding:35px 20px;font-size:14px;color:#64748b}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{position:static;max-height:none}
+ .main{padding:23px}
+ .grid{grid-template-columns:1fr}
+ .hero{padding:55px 18px}
+}
+@media(max-width:420px){
+ .layout{padding:0 12px}
+ .main{padding:18px}
+ .exercise{padding:16px}
+ .nav button{padding:10px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+<div id="scrollProgress"></div>
+
+<header class="hero">
+ <span class="badge">🌿 FREE BEGINNER COURSE</span>
+ <h1>Healthy Lifestyle<br>Masterclass</h1>
+ <p>Build healthier everyday habits through simple lessons about nutrition, movement, sleep, mental well-being and self-care.</p>
+ <div class="stats">
+  <span>📚 15 Lessons</span>
+  <span>🥗 Healthy Habits</span>
+  <span>🎯 Interactive Exercises</span>
+  <span>📱 Mobile Friendly</span>
+ </div>
+</header>
+
+<div class="layout">
+ <aside class="sidebar">
+  <h3>📚 Course Lessons</h3>
+  <div id="lessonList"></div>
+  <hr style="border:0;border-top:1px solid #e2e8f0;margin:20px 0">
+  <strong>Course Progress</strong>
+  <p id="progressText">0% Completed</p>
+  <div class="progress-track"><div id="courseBar"></div></div>
+  <p class="small">Progress is saved in this browser.</p>
+ </aside>
+
+ <main class="main">
+  <span class="eyebrow" id="lessonLabel"></span>
+  <h2 id="lessonTitle"></h2>
+  <div id="lessonBody"></div>
+  <div class="nav">
+   <button class="secondary" id="prevBtn">← Previous</button>
+   <button class="primary" id="nextBtn">Complete & Next →</button>
+  </div>
+ </main>
+</div>
+
+<footer>
+ <strong>🌿 Healthy Lifestyle Masterclass</strong>
+ <p>Learn • Practice • Improve</p>
+ <p>General education only. Not medical advice. Individual needs vary.</p>
+ <p>Sources:
+  <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">WHO Healthy Diet</a> |
+  <a href="https://www.cdc.gov/sleep/about/index.html" target="_blank" rel="noopener">CDC Sleep</a> |
+  <a href="https://www.who.int/europe/news-room/fact-sheets/item/everyday-actions-for-better-health-who-recommendations" target="_blank" rel="noopener">WHO Healthy Habits</a>
+ </p>
+</footer>
+
+<script>
+"use strict";
+
+const lessons=[
+{
+title:"Introduction to a Healthy Lifestyle",
+html:`
+<p>A healthy lifestyle means making everyday choices that support your physical, mental and social well-being.</p>
+<h3>Why does it matter?</h3>
+<ul><li>It supports long-term health.</li><li>It can improve daily energy and well-being.</li><li>It helps you develop useful routines.</li><li>It encourages you to care for yourself.</li></ul>
+<div class="grid">
+ <div class="card"><h4>🥗 Nutrition</h4>Eat a variety of nutritious foods.</div>
+ <div class="card"><h4>🚶 Movement</h4>Find enjoyable ways to stay active.</div>
+ <div class="card"><h4>😴 Sleep</h4>Make time for enough restful sleep.</div>
+ <div class="card"><h4>🧠 Mental Health</h4>Care for emotional and social well-being.</div>
+</div>
+<div class="box">Example: Instead of changing your entire routine overnight, begin with a short daily walk and a consistent bedtime.</div>
+<div class="exercise">
+ <h3>🧠 Quick Check</h3><p>Which is a balanced approach to healthy living?</p>
+ <div class="quick" data-answer="1" data-explain="Health includes nutrition, movement, rest and well-being.">
+  <button class="choice" data-option="0">Focus only on exercise</button>
+  <button class="choice" data-option="1">Care for food, movement, sleep and mental health</button>
+  <button class="choice" data-option="2">Avoid all rest</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+</div>`
+},
+{
+title:"Understanding Balanced Nutrition",
+html:`
+<p>Balanced nutrition means eating a variety of foods that help meet your body's needs.</p>
+<h3>Important food groups</h3>
+<div class="grid">
+ <div class="card"><h4>🥦 Vegetables and Fruit</h4>Provide fibre and many vitamins and minerals.</div>
+ <div class="card"><h4>🌾 Whole Grains</h4>Provide energy and fibre.</div>
+ <div class="card"><h4>🫘 Protein Foods</h4>Include dal, beans, eggs, fish, dairy or other suitable foods.</div>
+ <div class="card"><h4>🥜 Healthy Fat Sources</h4>Include nuts, seeds and suitable plant oils.</div>
+</div>
+<p>A healthy diet should include variety, balance, adequacy and moderation.</p>
+<div class="box blue"><strong>Example Indian meal:</strong> Roti or rice, dal, cooked vegetables, salad and curd, adjusted for your needs and preferences.</div>
+<div class="exercise">
+ <h3>🥗 Food Knowledge Quiz</h3><p>Which meal has more food-group variety?</p>
+ <div class="quick" data-answer="1" data-explain="A meal with grains, vegetables and protein foods offers more variety.">
+  <button class="choice" data-option="0">Only plain rice</button>
+  <button class="choice" data-option="1">Rice, dal and vegetables</button>
+  <button class="choice" data-option="2">Only sweets</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+</div>`
+},
+{
+title:"Building Healthy Eating Habits",
+html:`
+<p>Healthy eating is about regular, sustainable choices rather than strict or extreme rules.</p>
+<h3>Helpful habits</h3>
+<ol><li>Include different vegetables and fruits.</li><li>Choose whole grains when practical.</li><li>Include suitable protein sources.</li><li>Pay attention to hunger and fullness.</li><li>Limit frequent foods high in added sugar, salt and unhealthy fats.</li></ol>
+<div class="box green">Try adding one vegetable or fruit to a meal you already enjoy.</div>
+<div class="exercise">
+ <h3>🍽️ Build a Balanced Meal</h3><p>Select the items that create a varied meal.</p>
+ <div id="mealChoices"></div>
+ <button class="primary" id="checkMeal">Check My Meal</button>
+ <div class="result" id="mealResult" aria-live="polite">Choose your meal items.</div>
+</div>`
+},
+{
+title:"Hydration and Drinking Habits",
+html:`
+<p>Water helps your body function normally. Fluid needs vary with weather, activity, health and other factors.</p>
+<h3>Everyday hydration habits</h3>
+<ul><li>Keep safe drinking water accessible.</li><li>Drink regularly according to your needs.</li><li>Pay attention to thirst.</li><li>Consider extra fluid needs during hot weather or physical activity.</li><li>Choose water instead of sugary drinks more often.</li></ul>
+<div class="box orange">There is no single water target suitable for everyone. Some medical conditions require fluid restrictions. Follow your clinician's advice if applicable.</div>
+<div class="exercise">
+ <h3>💧 Hydration Habit Tracker</h3>
+ <p>Use this as a personal reminder log, not a prescribed water target.</p>
+ <button class="primary" id="addDrink">+ Log a Drink</button>
+ <button class="secondary" id="resetDrinks">Reset Log</button>
+ <div class="result" id="drinkResult" aria-live="polite"></div>
+ </div>`
+},
+{
+title:"Physical Activity Basics",
+html:`
+<p>Physical activity includes walking, cycling, dancing, gardening, sports and many other forms of movement.</p>
+<h3>Why move regularly?</h3>
+<ul><li>Supports cardiovascular health.</li><li>Helps maintain physical function.</li><li>Can support mood and well-being.</li><li>Helps reduce long periods of inactivity.</li></ul>
+<p>Adults can work toward 150–300 minutes of moderate-intensity aerobic activity each week, with muscle-strengthening activities on at least two days. Start gradually and adapt activities to your abilities.</p>
+<div class="box orange">If you have a medical condition, disability, pregnancy-related concerns or symptoms during exercise, seek individualized professional guidance. Stop activity if you feel unwell.</div>
+<div class="exercise">
+ <h3>🚶 Weekly Activity Planner</h3>
+ <p>Enter the minutes of activity you completed each day.</p>
+ <div id="activityInputs"></div>
+ <button class="primary" id="calculateActivity">Calculate Weekly Total</button>
+ <div class="result" id="activityResult" aria-live="polite">Enter your activity minutes.</div>
+</div>`
+},
+{
+title:"Building an Exercise Routine",
+html:`
+<p>A good exercise routine fits your abilities, preferences and schedule.</p>
+<h3>Types of movement</h3>
+<div class="grid">
+ <div class="card"><h4>🚶 Aerobic Activity</h4>Walking, cycling or swimming.</div>
+ <div class="card"><h4>💪 Strength Activities</h4>Appropriate resistance exercises or body-weight movements.</div>
+ <div class="card"><h4>🤸 Mobility</h4>Comfortable movements through your available range.</div>
+ <div class="card"><h4>🧘 Balance</h4>Suitable balance activities, especially when helpful for daily function.</div>
+</div>
+<h3>Beginner-friendly approach</h3>
+<ol><li>Choose an enjoyable activity.</li><li>Begin at a manageable level.</li><li>Increase gradually.</li><li>Allow time for recovery.</li><li>Adjust when needed.</li></ol>
+<div class="exercise">
+ <h3>✅ Exercise Planning Check</h3><p>What is a sensible way to begin?</p>
+ <div class="quick" data-answer="0" data-explain="A manageable starting point supports a sustainable routine.">
+  <button class="choice" data-option="0">Start gradually</button>
+  <button class="choice" data-option="1">Ignore pain</button>
+  <button class="choice" data-option="2">Never take rest days</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+</div>`
+},
+{
+title:"Sleep and Recovery",
+html:`
+<p>Sleep is important for physical health, attention, memory and emotional well-being.</p>
+<h3>Healthy sleep habits</h3>
+<ul><li>Keep a consistent sleep and wake schedule.</li><li>Make your sleeping area comfortable.</li><li>Reduce screen use close to bedtime.</li><li>Avoid caffeine late in the day if it affects your sleep.</li><li>Get appropriate physical activity.</li></ul>
+<div class="box blue">Adults aged 18–60 generally need at least 7 hours of sleep each night. Sleep needs differ by age and individual circumstances.</div>
+<div class="exercise">
+ <h3>😴 Sleep Schedule Planner</h3>
+ <label for="bedTime">Planned bedtime</label><input type="time" id="bedTime" value="22:30">
+ <label for="wakeTime">Planned wake-up time</label><input type="time" id="wakeTime" value="06:30">
+ <button class="primary" id="calculateSleep">Calculate Time in Bed</button>
+ <div class="result" id="sleepResult" aria-live="polite">Choose your times.</div>
+ <p class="small">Time in bed is not necessarily the same as actual sleep time.</p>
+</div>`
+},
+{
+title:"Stress Management",
+html:`
+<p>Stress is a response to challenges or pressure. Everyone experiences it differently.</p>
+<h3>Helpful coping strategies</h3>
+<ul><li>Take manageable breaks.</li><li>Talk to someone you trust.</li><li>Try a calming activity.</li><li>Spend time outdoors when possible.</li><li>Make room for enjoyable hobbies.</li><li>Seek professional support when stress feels overwhelming or persistent.</li></ul>
+<div class="box purple">Example: After a difficult study session, take a short break, stretch comfortably or talk with a supportive friend.</div>
+<div class="exercise">
+ <h3>🧠 Stress Reflection</h3>
+ <label for="stressNote">What is one thing you can do to support yourself today?</label>
+ <input id="stressNote" maxlength="180" placeholder="Example: Take a short break">
+ <button class="primary" id="saveStress">Save Reflection</button>
+ <div class="result" id="stressResult" aria-live="polite">Your reflection stays in this browser.</div>
+</div>`
+},
+{
+title:"Mental and Emotional Well-being",
+html:`
+<p>Mental well-being includes how we cope with life, connect with others and care for our emotional needs.</p>
+<h3>Supportive habits</h3>
+<ol><li>Make time for rest.</li><li>Stay connected with supportive people.</li><li>Set realistic expectations.</li><li>Notice your feelings without judging yourself.</li><li>Ask for help when you need it.</li></ol>
+<div class="box">Feeling stressed, sad or worried sometimes does not mean you have failed at healthy living. Support is available, and you do not need to manage everything alone.</div>
+<div class="exercise">
+ <h3>💚 Well-being Reflection</h3>
+ <p>Which habit supports emotional well-being?</p>
+ <div class="quick" data-answer="2" data-explain="Supportive relationships and appropriate help can be valuable.">
+  <button class="choice" data-option="0">Avoid everyone always</button>
+  <button class="choice" data-option="1">Ignore persistent distress</button>
+  <button class="choice" data-option="2">Connect with trusted people</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+</div>`
+},
+{
+title:"Personal Hygiene and Self-Care",
+html:`
+<p>Personal hygiene includes everyday practices that help keep your body clean and reduce the spread of germs.</p>
+<h3>Important habits</h3>
+<ul><li>Wash hands with soap and water at appropriate times.</li><li>Brush teeth regularly using suitable oral-care products.</li><li>Keep clothing and personal items clean.</li><li>Practice safe food handling.</li><li>Follow appropriate personal and menstrual hygiene practices where relevant.</li></ul>
+<div class="box green">Example: Wash hands before handling food and after using the toilet.</div>
+<div class="exercise">
+ <h3>🧼 Hygiene Quiz</h3><p>When is handwashing especially important?</p>
+ <div class="quick" data-answer="1" data-explain="Handwashing before food preparation and after using the toilet is important.">
+  <button class="choice" data-option="0">Only once a week</button>
+  <button class="choice" data-option="1">Before food preparation and after toilet use</button>
+  <button class="choice" data-option="2">Never</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+</div>`
+},
+{
+title:"Healthy Digital Habits",
+html:`
+<p>Digital devices are useful for learning, work and communication. Healthy digital habits involve balancing screen use with other activities.</p>
+<h3>Practical ideas</h3>
+<ul><li>Take comfortable breaks during long screen sessions.</li><li>Adjust your screen and sitting position.</li><li>Make time for offline activities.</li><li>Protect your sleep routine.</li><li>Set boundaries for unnecessary notifications.</li></ul>
+<div class="exercise">
+ <h3>📱 Digital Balance Challenge</h3>
+ <p>Choose one habit to try today.</p>
+ <div class="quick" data-answer="0" data-explain="Taking breaks and balancing screen use with other activities is a sensible habit.">
+  <button class="choice" data-option="0">Take regular breaks</button>
+  <button class="choice" data-option="1">Skip sleep to scroll</button>
+  <button class="choice" data-option="2">Never move from your desk</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+</div>`
+},
+{
+title:"Preventive Health and Safety",
+html:`
+<p>Preventive care involves steps that support health and help identify problems early.</p>
+<h3>Important areas</h3>
+<ul><li>Keep recommended vaccinations up to date.</li><li>Discuss appropriate screenings with a healthcare professional.</li><li>Attend medical or dental appointments when needed.</li><li>Avoid tobacco and nicotine products.</li><li>Understand that alcohol carries health risks.</li><li>Follow safe food, road and workplace practices.</li></ul>
+<div class="box orange">Screening and vaccination needs depend on age, health history, location and other factors. Ask a qualified healthcare professional for personalized guidance.</div>
+<div class="exercise">
+ <h3>🩺 Health Awareness Check</h3><p>Who can help you decide which health screenings are appropriate?</p>
+ <div class="quick" data-answer="1" data-explain="A qualified healthcare professional can consider your personal health needs.">
+  <button class="choice" data-option="0">An anonymous social media post</button>
+  <button class="choice" data-option="1">A qualified healthcare professional</button>
+  <button class="choice" data-option="2">A random advertisement</button>
+  <p class="feedback" aria-live="polite"></p>
+ </div>
+</div>`
+},
+{
+title:"Creating a Sustainable Daily Routine",
+html:`
+<p>A sustainable routine is one you can adjust and maintain over time.</p>
+<h3>Example daily routine</h3>
+<div class="grid">
+ <div class="card"><h4>🌅 Morning</h4>Wake up, eat a suitable breakfast and prepare for the day.</div>
+ <div class="card"><h4>☀️ Afternoon</h4>Eat a balanced meal, move when possible and take breaks.</div>
+ <div class="card"><h4>🌇 Evening</h4>Make time for activity, hobbies or relationships.</div>
+ <div class="card"><h4>🌙 Night</h4>Prepare for sleep and follow a consistent bedtime routine.</div>
+</div>
+<h3>How to build your routine</h3>
+<ol><li>Choose one manageable habit.</li><li>Connect it with an existing routine.</li><li>Track it without judging yourself.</li><li>Adjust when life changes.</li><li>Celebrate small improvements.</li></ol>
+<div class="exercise">
+ <h3>📝 My Healthy Habit</h3>
+ <label for="habitInput">One habit I want to build</label>
+ <input id="habitInput" maxlength="160" placeholder="Example: Walk after lunch">
+ <button class="primary" id="saveHabit">Save My Habit</button>
+ <div class="result" id="habitResult" aria-live="polite"></div>
+</div>`
+},
+{
+title:"7-Day Healthy Habits Challenge",
+html:`
+<p>Use this simple challenge to practice what you learned. Adjust each activity to your needs and abilities.</p>
+<h3>Your seven activities</h3>
+<ol><li>Plan a balanced meal.</li><li>Choose an enjoyable movement activity.</li><li>Practice a consistent bedtime routine.</li><li>Keep safe drinking water accessible.</li><li>Take a screen break.</li><li>Connect with someone supportive.</li><li>Review your progress.</li></ol>
+<div class="exercise">
+ <h3>✅ Interactive Habit Checklist</h3>
+ <p>Mark each activity as you complete it.</p>
+ <div id="habitChecklist"></div>
+ <div class="result" id="habitChecklistResult" aria-live="polite"></div>
+</div>
+<div class="box purple">Missing a day is okay. Healthy living is about sustainable choices, not perfection.</div>`
+},
+{
+title:"Final Healthy Lifestyle Quiz",
+html:`
+<p>Congratulations on reaching the final lesson! Check your understanding with this short assessment.</p>
+<div class="exercise">
+ <h3>🏆 Final Knowledge Check</h3>
+ <div id="finalQuiz"></div>
+ <button class="primary" id="submitQuiz">Submit Answers</button>
+ <div class="result" id="quizResult" aria-live="polite">Answer every question to see your score.</div>
+</div>
+<h3>Your next steps</h3>
+<ol><li>Choose one habit to improve.</li><li>Make your goal realistic.</li><li>Track your progress.</li><li>Adjust your routine as needed.</li><li>Seek professional guidance for individual health concerns.</li></ol>
+<div class="box green">🎉 Small, sustainable actions can help you build a healthier routine.</div>`
+}
+];
+
+const finalQuestions=[
+ ["What is a healthy lifestyle?",["Only exercising","Balanced everyday habits","Avoiding all food"],1],
+ ["Which is a source of dietary fibre?",["Whole grains","Only sugary drinks","Only sweets"],0],
+ ["Why is hydration important?",["It replaces sleep","It supports normal body function","Everyone needs exactly the same amount"],1],
+ ["What is a sensible exercise approach?",["Start gradually","Ignore pain","Avoid recovery"],0],
+ ["What supports healthy sleep?",["Irregular sleep times","Consistent sleep schedule","Late-night caffeine for everyone"],1],
+ ["Which can support mental well-being?",["Seeking support when needed","Ignoring persistent distress","Avoiding all rest"],0],
+ ["Which is a useful hygiene habit?",["Handwashing","Sharing toothbrushes","Skipping food safety"],0],
+ ["How should health routines be built?",["Through perfection","With extreme rules","With sustainable adjustments"],2]
+];
+
+const habitTasks=[
+ "Plan a balanced meal",
+ "Choose suitable movement",
+ "Practice a bedtime routine",
+ "Keep drinking water accessible",
+ "Take a screen break",
+ "Connect with someone supportive",
+ "Review the week's progress"
+];
+
+const $=id=>document.getElementById(id);
+function read(key,fallback){
+ try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
+}
+function save(key,value){
+ try{localStorage.setItem(key,JSON.stringify(value))}catch{}
+}
+let current=0;
+let completed=new Set(
+ (Array.isArray(read("hl_completed",[]))?read("hl_completed",[]):[])
+ .filter(n=>Number.isInteger(n)&&n>=0&&n<lessons.length)
+);
+let habits=new Set(
+ (Array.isArray(read("hl_habits",[]))?read("hl_habits",[]):[])
+ .filter(n=>Number.isInteger(n)&&n>=0&&n<habitTasks.length)
+);
+let drinks=Number(read("hl_drinks",0));
+if(!Number.isInteger(drinks)||drinks<0||drinks>1000)drinks=0;
+
+function result(id,text){if($(id))$(id).textContent=text}
+function bind(id,fn){if($(id))$(id).addEventListener("click",fn)}
+function validNumber(id,{zero=false,integer=false}={}){
+ const el=$(id);
+ if(!el||el.value.trim()==="")return null;
+ const n=Number(el.value);
+ if(!Number.isFinite(n)||n>1000000||(zero?n<0:n<=0)||(integer&&!Number.isInteger(n)))return null;
+ return n;
+}
+
+function updateSidebar(){
+ $("lessonList").replaceChildren();
+ lessons.forEach((lesson,index)=>{
+  const button=document.createElement("button");
+  button.className="lesson-btn"+(current===index?" active":"");
+  button.textContent=(completed.has(index)?"✓ ":"")+(index+1)+". "+lesson.title;
+  button.addEventListener("click",()=>showLesson(index));
+  $("lessonList").appendChild(button);
+ });
+ const percent=Math.round(completed.size/lessons.length*100);
+ result("progressText",percent+"% Completed");
+ $("courseBar").style.width=percent+"%";
+}
+
+function showLesson(index){
+ if(index<0||index>=lessons.length)return;
+ current=index;
+ result("lessonLabel","Lesson "+(index+1)+" of "+lessons.length);
+ result("lessonTitle",lessons[index].title);
+ $("lessonBody").innerHTML=lessons[index].html;
+ $("prevBtn").disabled=index===0;
+ $("nextBtn").textContent=index===lessons.length-1?"Finish Course ✓":"Complete & Next →";
+ updateSidebar();
+ initializeLesson();
+ window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+
+$("prevBtn").addEventListener("click",()=>showLesson(current-1));
+$("nextBtn").addEventListener("click",()=>{
+ if(current===lessons.length-1){
+  const score=gradeQuiz();
+  if(score===null)return;
+  if(score!==finalQuestions.length){
+   alert("Review your answers and try the final quiz again before completing.");
+   return;
+  }
+ }
+ completed.add(current);
+ save("hl_completed",[...completed]);
+ updateSidebar();
+ if(current<lessons.length-1)showLesson(current+1);
+ else alert("🎉 Congratulations! You completed the Healthy Lifestyle Course!");
+});
+
+function initializeLesson(){
+ document.querySelectorAll(".quick").forEach(group=>{
+  group.querySelectorAll(".choice").forEach(button=>{
+   button.setAttribute("aria-pressed","false");
+   button.addEventListener("click",()=>{
+    const correct=Number(button.dataset.option)===Number(group.dataset.answer);
+    group.querySelectorAll(".choice").forEach(b=>{
+     b.classList.remove("selected","correct","wrong");
+     b.setAttribute("aria-pressed","false");
+    });
+    button.classList.add("selected",correct?"correct":"wrong");
+    button.setAttribute("aria-pressed","true");
+    group.querySelector(".feedback").textContent=
+      (correct?"✅ Correct! ":"❌ Try again. ")+group.dataset.explain;
+   });
+  });
+ });
+
+ bind("checkMeal",checkMeal);
+ bind("addDrink",()=>{if(drinks<1000)drinks++;save("hl_drinks",drinks);renderDrinks()});
+ bind("resetDrinks",()=>{drinks=0;save("hl_drinks",0);renderDrinks()});
+ bind("calculateActivity",calculateActivity);
+ bind("calculateSleep",calculateSleep);
+ bind("saveStress",()=>saveText("stressNote","hl_stress","stressResult"));
+ bind("saveHabit",()=>saveText("habitInput","hl_personal_habit","habitResult"));
+ bind("submitQuiz",gradeQuiz);
+
+ if($("mealChoices"))renderMealChoices();
+ if($("drinkResult"))renderDrinks();
+ if($("activityInputs"))renderActivityInputs();
+ if($("stressNote"))loadText("stressNote","hl_stress");
+ if($("habitInput"))loadText("habitInput","hl_personal_habit");
+ if($("habitChecklist"))renderHabitChecklist();
+ if($("finalQuiz"))renderFinalQuiz();
+
+ initializeReveal();
+ updateScrollProgress();
+}
+
+function renderMealChoices(){
+ const items=["Vegetables","Dal or beans","Whole grains","Only sweets"];
+ const root=$("mealChoices");
+ items.forEach((item,index)=>{
+  const label=document.createElement("label");
+  label.className="check-item";
+  const input=document.createElement("input");
+  input.type="checkbox";
+  input.value=index;
+  label.append(input,document.createTextNode(item));
+  root.appendChild(label);
+ });
+}
+function checkMeal(){
+ const selected=[...$("mealChoices").querySelectorAll("input:checked")].map(x=>Number(x.value));
+ if(!selected.length)return result("mealResult","Select some foods first.");
+ const good=[0,1,2].every(n=>selected.includes(n))&&!selected.includes(3);
+ result("mealResult",good?
+  "✅ Great! You included vegetables, protein foods and whole grains.":
+  "Try combining vegetables, a suitable protein source and whole grains. Sweets need not be the main part of a meal.");
+}
+
+function renderDrinks(){
+ result("drinkResult","Drinks logged: "+drinks+". This is a habit log, not a medical hydration assessment.");
+}
+
+function renderActivityInputs(){
+ const days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+ const root=$("activityInputs");
+ const saved=read("hl_activity",[0,0,0,0,0,0,0]);
+ days.forEach((day,index)=>{
+  const label=document.createElement("label");
+  label.htmlFor="day"+index;
+  label.textContent=day+" (minutes)";
+  const input=document.createElement("input");
+  input.type="number";input.min="0";input.max="1440";input.step="1";
+  input.id="day"+index;
+  input.value=Array.isArray(saved)&&Number.isInteger(saved[index])&&saved[index]>=0&&saved[index]<=1440?saved[index]:0;
+  root.append(label,input);
+ });
+ bind("calculateActivity",()=>{
+  const values=days.map((_,i)=>validNumber("day"+i,{zero:true,integer:true}));
+  if(values.some(n=>n===null||n>1440))return result("activityResult","Enter valid minutes from 0 to 1440 for each day.");
+  save("hl_activity",values);
+  const total=values.reduce((a,b)=>a+b,0);
+  result("activityResult","Your logged activity: "+total+" minutes this week. Activity type and intensity also matter; this total alone does not measure guideline achievement.");
+ });
+}
+
+function calculateSleep(){
+ const bedtime=$("bedTime").value;
+ const wake=$("wakeTime").value;
+ if(!bedtime||!wake)return result("sleepResult","Choose both times.");
+ const [bh,bm]=bedtime.split(":").map(Number);
+ const [wh,wm]=wake.split(":").map(Number);
+ let minutes=(wh*60+wm)-(bh*60+bm);
+ if(minutes<=0)minutes+=1440;
+ const hours=Math.floor(minutes/60);
+ const remainder=minutes%60;
+ result("sleepResult","Planned time in bed: "+hours+" hours "+remainder+" minutes. Actual sleep may be shorter.");
+}
+
+function saveText(inputId,key,resultId){
+ const text=$(inputId).value.trim();
+ if(!text)return result(resultId,"Write something first.");
+ save(key,text);
+ result(resultId,"✅ Saved in this browser: "+text);
+}
+function loadText(inputId,key){
+ const text=read(key,"");
+ if(typeof text==="string")$(inputId).value=text;
+}
+
+function renderHabitChecklist(){
+ const root=$("habitChecklist");
+ root.replaceChildren();
+ habitTasks.forEach((task,index)=>{
+  const label=document.createElement("label");
+  label.className="check-item";
+  const input=document.createElement("input");
+  input.type="checkbox";
+  input.checked=habits.has(index);
+  input.addEventListener("change",()=>{
+   if(input.checked)habits.add(index);else habits.delete(index);
+   save("hl_habits",[...habits]);
+   result("habitChecklistResult",habits.size+" of "+habitTasks.length+" activities completed.");
+  });
+  label.append(input,document.createTextNode(task));
+  root.appendChild(label);
+ });
+ result("habitChecklistResult",habits.size+" of "+habitTasks.length+" activities completed.");
+}
+
+function renderFinalQuiz(){
+ const root=$("finalQuiz");
+ root.replaceChildren();
+ finalQuestions.forEach(([question,options],index)=>{
+  const section=document.createElement("section");
+  section.className="card";
+  section.style.marginBottom="15px";
+  const heading=document.createElement("h4");
+  heading.textContent=(index+1)+". "+question;
+  section.appendChild(heading);
+  options.forEach((option,optionIndex)=>{
+   const button=document.createElement("button");
+   button.className="choice";
+   button.textContent=option;
+   button.dataset.option=optionIndex;
+   button.setAttribute("aria-pressed","false");
+   button.addEventListener("click",()=>{
+    section.querySelectorAll(".choice").forEach(b=>{
+     b.classList.remove("selected");
+     b.setAttribute("aria-pressed","false");
+    });
+    button.classList.add("selected");
+    button.setAttribute("aria-pressed","true");
+   });
+   section.appendChild(button);
+  });
+  root.appendChild(section);
+ });
+}
+function gradeQuiz(){
+ const sections=$("finalQuiz")?.querySelectorAll("section");
+ if(!sections)return null;
+ let score=0;
+ for(let i=0;i<sections.length;i++){
+  const selected=sections[i].querySelector(".selected");
+  if(!selected){
+   result("quizResult","Please answer every question first.");
+   return null;
+  }
+  if(Number(selected.dataset.option)===finalQuestions[i][2])score++;
+ }
+ result("quizResult","Your score: "+score+"/"+finalQuestions.length+
+ (score===finalQuestions.length?" 🎉 Excellent!":" Review the lessons and try again."));
+ return score;
+}
+
+let observer;
+function initializeReveal(){
+ if(observer)observer.disconnect();
+ const elements=document.querySelectorAll("#lessonBody h3,#lessonBody .card,#lessonBody .box,#lessonBody .exercise");
+ if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  elements.forEach(el=>el.classList.add("visible"));
+  return;
+ }
+ observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add("visible");
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:.08});
+ elements.forEach(el=>{
+  el.classList.add("reveal");
+  observer.observe(el);
+ });
+}
+
+function updateScrollProgress(){
+ const available=document.documentElement.scrollHeight-window.innerHeight;
+ const percentage=available>0?Math.max(0,Math.min(100,window.scrollY/available*100)):100;
+ $("scrollProgress").style.width=percentage+"%";
+}
+window.addEventListener("scroll",updateScrollProgress,{passive:true});
+window.addEventListener("resize",updateScrollProgress);
+
+showLesson(0);
+</script>
+</body>
+</html>

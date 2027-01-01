@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Positive Mindset Masterclass | Learn & Grow</title>
+
+<style>
+:root {
+  --primary: #6c3df4;
+  --secondary: #a855f7;
+  --dark: #17132b;
+  --muted: #64748b;
+  --light: #f6f4ff;
+  --white: #ffffff;
+  --green: #16a34a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  line-height: 1.8;
+}
+
+header {
+  background: white;
+  padding: 16px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  box-shadow: 0 3px 15px #0000000d;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+header a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 600;
+}
+
+.hero {
+  background: linear-gradient(135deg, #6c3df4, #a855f7, #ec4899);
+  color: white;
+  padding: 85px 7%;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 55px);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  max-width: 720px;
+  margin: auto;
+  font-size: 18px;
+}
+
+.badge {
+  display: inline-block;
+  background: #ffffff30;
+  border: 1px solid #ffffff50;
+  padding: 7px 18px;
+  border-radius: 30px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: #4c1dcb;
+  transform: translateY(-2px);
+}
+
+.hero .btn {
+  background: white;
+  color: var(--primary);
+  margin-top: 28px;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 50px 20px;
+}
+
+.section-title {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 45px;
+}
+
+.stat {
+  background: white;
+  padding: 25px;
+  text-align: center;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px #00000008;
+}
+
+.stat h3 {
+  color: var(--primary);
+  font-size: 27px;
+}
+
+.progress-box {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 35px;
+}
+
+.progress-track {
+  height: 13px;
+  background: #e8e3ff;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #6c3df4, #ec4899);
+  transition: width .4s;
+}
+
+.lesson {
+  background: white;
+  border-radius: 17px;
+  padding: 32px;
+  margin-bottom: 25px;
+  box-shadow: 0 6px 25px #00000008;
+  border: 1px solid #eeeafb;
+}
+
+.lesson-number {
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.lesson h2 {
+  margin: 8px 0 18px;
+  font-size: 25px;
+}
+
+.lesson h3 {
+  margin-top: 23px;
+  margin-bottom: 10px;
+  color: #4c1d95;
+}
+
+.lesson p {
+  margin-bottom: 14px;
+}
+
+.lesson ul,
+.lesson ol {
+  padding-left: 25px;
+  margin-bottom: 18px;
+}
+
+.lesson li {
+  margin-bottom: 9px;
+}
+
+.example {
+  background: #f1edff;
+  padding: 20px;
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.tip {
+  background: #ecfdf5;
+  padding: 20px;
+  border-left: 4px solid #16a34a;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.exercise {
+  background: #fff7ed;
+  padding: 20px;
+  border-left: 4px solid #f97316;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.complete-btn {
+  margin-top: 12px;
+  background: var(--primary);
+}
+
+.complete-btn.done {
+  background: var(--green);
+}
+
+.challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.challenge-day {
+  padding: 20px;
+  background: #f7f4ff;
+  border-radius: 12px;
+}
+
+.quiz-question {
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.quiz-question p {
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.quiz-question label {
+  display: block;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 7px;
+}
+
+.quiz-question label:hover {
+  background: #f3f0ff;
+}
+
+.quiz-question input {
+  margin-right: 8px;
+}
+
+#quizResult {
+  margin-top: 20px;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.certificate {
+  background: white;
+  padding: 40px;
+  text-align: center;
+  border: 7px double var(--primary);
+  border-radius: 15px;
+  margin-top: 30px;
+}
+
+.certificate h2 {
+  color: var(--primary);
+  font-size: 32px;
+}
+
+.certificate input {
+  width: 100%;
+  max-width: 350px;
+  padding: 13px;
+  margin: 18px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+#certificateOutput {
+  display: none;
+  margin-top: 25px;
+  padding: 30px;
+  background: #faf8ff;
+  border: 3px solid #c4b5fd;
+}
+
+#certificateOutput h3 {
+  font-size: 27px;
+  color: var(--primary);
+}
+
+footer {
+  background: #17132b;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+  margin-top: 50px;
+}
+
+@media(max-width: 700px) {
+  header {
+    padding: 15px 5%;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .hero {
+    padding: 65px 20px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .overview,
+  .challenge-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 30px 15px;
+  }
+
+  .lesson {
+    padding: 23px 19px;
+  }
+
+  .lesson h2 {
+    font-size: 22px;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+
+  .certificate {
+    padding: 25px 15px;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #certificateOutput,
+  #certificateOutput * {
+    visibility: visible;
+  }
+
+  #certificateOutput {
+    display: block !important;
+    position: absolute;
+    top: 20px;
+    left: 5%;
+    width: 90%;
+  }
+
+  #certificateOutput button {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌱 Mindset Academy</div>
+  <a href="#lessons">Explore Lessons</a>
+</header>
+
+<section class="hero">
+  <span class="badge">Beginner Friendly • Self-Paced Course</span>
+
+  <h1>Build a Positive Mindset</h1>
+
+  <p>
+    Learn how to think more positively, handle challenges,
+    build confidence, develop healthy habits, and create
+    a better mindset for everyday life.
+  </p>
+
+  <a href="#lessons" class="btn">Start Learning →</a>
+</section>
+
+<main class="container">
+
+  <h2 class="section-title">Welcome to Your Learning Journey</h2>
+
+  <p class="subtitle">
+    This course uses simple English, practical examples,
+    and daily exercises. No previous knowledge is required.
+  </p>
+
+  <div class="overview">
+
+    <div class="stat">
+      <h3>10</h3>
+      <p>Easy Lessons</p>
+    </div>
+
+    <div class="stat">
+      <h3>7 Days</h3>
+      <p>Practice Challenge</p>
+    </div>
+
+    <div class="stat">
+      <h3>100%</h3>
+      <p>Beginner Friendly</p>
+    </div>
+
+  </div>
+
+  <div class="progress-box">
+    <h3>Your Learning Progress</h3>
+    <p id="progressText">0 of 10 lessons completed</p>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <section id="lessons">
+
+    <!-- LESSON 1 -->
+
+    <article class="lesson" data-lesson="1">
+
+      <span class="lesson-number">LESSON 01</span>
+
+      <h2>What Is a Positive Mindset?</h2>
+
+      <p>
+        A positive mindset means looking for helpful possibilities,
+        even when life becomes difficult.
+      </p>
+
+      <p>
+        It does not mean being happy all the time.
+        It means accepting problems and believing that
+        you can take useful steps to improve your situation.
+      </p>
+
+      <h3>Positive vs Negative Thinking</h3>
+
+      <div class="example">
+        <strong>Negative thought:</strong>
+        "I failed my exam. I am not intelligent."
+
+        <br><br>
+
+        <strong>Positive and realistic thought:</strong>
+        "I did not pass this time. I can find out what went wrong
+        and prepare differently."
+      </div>
+
+      <h3>Why Is It Important?</h3>
+
+      <ul>
+        <li>Helps you respond to challenges more constructively.</li>
+        <li>Encourages you to keep learning.</li>
+        <li>Supports confidence through practice.</li>
+        <li>Helps you focus on possible solutions.</li>
+        <li>Encourages healthier self-talk.</li>
+      </ul>
+
+      <div class="exercise">
+        <strong>Practice:</strong>
+        Write one difficult situation you faced recently.
+        Now write one realistic, helpful way to think about it.
+      </div>
+
+      <button class="btn complete-btn" onclick="completeLesson(1)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+    <!-- LESSON 2 -->
+
+    <article class="lesson" data-lesson="2">
+
+      <span class="lesson-number">LESSON 02</span>
+
+      <h2>Understand Your Thoughts</h2>
+
+      <p>
+        Every day, many thoughts enter our minds.
+        Some thoughts are helpful, while others may
+        make us feel worried or discouraged.
+      </p>
+
+      <p>
+        A thought is not always a fact.
+        Learning to notice your thoughts can help
+        you respond more carefully.
+      </p>
+
+      <h3>Three Steps to Understand Thoughts</h3>
+
+      <ol>
+        <li><strong>Notice:</strong> What am I thinking?</li>
+        <li><strong>Question:</strong> Is this thought completely true?</li>
+        <li><strong>Replace:</strong> What is a more balanced thought?</li>
+      </ol>
+
+      <div class="example">
+        <strong>Situation:</strong> You make a mistake while speaking English.
+
+        <br><br>
+
+        <strong>Unhelpful thought:</strong>
+        "Everyone will think I am foolish."
+
+        <br><br>
+
+        <strong>Balanced thought:</strong>
+        "Making mistakes is part of learning a language."
+      </div>
+
+      <div class="tip">
+        <strong>Remember:</strong>
+        You do not need to believe every negative thought.
+        You can examine it before accepting it.
+      </div>
+
+      <div class="exercise">
+        <strong>Practice:</strong>
+        Write down three negative thoughts.
+        For each one, write a more balanced alternative.
+      </div>
+
+      <button class="btn complete-btn" onclick="completeLesson(2)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+    <!-- LESSON 3 -->
+
+    <article class="lesson" data-lesson="3">
+
+      <span class="lesson-number">LESSON 03</span>
+
+      <h2>Develop a Growth Mindset</h2>
+
+      <p>
+        A growth mindset means believing that abilities
+        can improve through learning, practice,
+        useful strategies, and feedback.
+      </p>
+
+      <h3>Fixed Mindset vs Growth Mindset</h3>
+
+      <div class="example">
+        <strong>Fixed mindset:</strong>
+        "I am bad at mathematics."
+
+        <br><br>
+
+        <strong>Growth mindset:</strong>
+        "Mathematics is difficult for me right now,
+        but I can improve with practice and support."
+      </div>
+
+      <h3>How to Build a Growth Mindset</h3>
+
+      <ol>
+        <li>Accept that learning takes time.</li>
+        <li>See mistakes as information.</li>
+        <li>Ask questions when you need help.</li>
+        <li>Try different learning methods.</li>
+        <li>Notice small improvements.</li>
+      </ol>
+
+      <h3>The Power of "Yet"</h3>
+
+      <p>
+        Add the word "yet" when describing
+        a skill you are still learning.
+      </p>
+
+      <div class="example">
+        "I cannot build a website."
+
+        <br><br>
+
+        Change it to:
+
+        <br><br>
+
+        "I cannot build a website yet,
+        but I am learning HTML, CSS, and JavaScript."
+      </div>
+
+      <div class="exercise">
+        <strong>Practice:</strong>
+        Choose one skill you want to improve.
+        Write a small action you can practice today.
+      </div>
+
+      <button class="btn complete-btn" onclick="completeLesson(3)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+    <!-- LESSON 4 -->
+
+    <article class="lesson" data-lesson="4">
+
+      <span class="lesson-number">LESSON 04</span>
+
+      <h2>Overcome Negative Self-Talk</h2>
+
+      <p>
+        Self-talk is the way you speak to yourself
+        inside your mind.
+      </p>
+
+      <p>
+        Negative self-talk often includes
+        harsh judgments such as:
+      </p>
+
+      <ul>
+        <li>"I am useless."</li>
+        <li>"I always fail."</li>
+        <li>"I will never succeed."</li>
+      </ul>
+
+      <p>
+        These statements may feel true,
+        but they are often unfair generalizations.
+      </p>
+
+      <h3>How to Change Negative Self-Talk</h3>
+
+      <ol>
+        <li>Recognize the negative statement.</li>
+        <li>Ask whether you would say it to a friend.</li>
+        <li>Use kinder and more accurate words.</li>
+        <li>Focus on what you can do next.</li>
+      </ol>
+
+      <div class="example">
+        <strong>Instead of:</strong>
+        "I always make mistakes."
+
+        <br><br>
+
+        <strong>Try:</strong>
+        "I made a mistake today. I can learn from it."
+      </div>
+
+      <div class="tip">
+        <strong>Important:</strong>
+        Being kind to yourself does not mean ignoring
+        your mistakes. It means correcting them
+        without insulting yourself.
+      </div>
+
+      <div class="exercise">
+        <strong>Practice:</strong>
+        Imagine your best friend has failed an exam.
+        Write what you would say to encourage them.
+        Now practice speaking to yourself the same way.
+      </div>
+
+      <button class="btn complete-btn" onclick="completeLesson(4)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+    <!-- LESSON 5 -->
+
+    <article class="lesson" data-lesson="5">
+
+      <span class="lesson-number">LESSON 05</span>
+
+      <h2>Build Confidence Step by Step</h2>
+
+      <p>
+        Confidence means trusting your ability
+        to try, learn, and handle situations.
+      </p>
+
+      <p>
+        You do not need to feel completely confident
+        before taking action.
+      </p>
+
+      <h3>Practical Ways to Build Confidence</h3>
+
+      <ul>
+        <li>Start with small, achievable goals.</li>
+        <li>Practice skills regularly.</li>
+        <li>Prepare before important activities.</li>
+        <li>Recognize your progress.</li>
+        <li>Ask for helpful feedback.</li>
+        <li>Avoid comparing your beginning with someone else's experience.</li>
+      </ul>
+
+      <div class="example">
+        <strong>Example:</strong>
+
+        <p>
+          You are afraid of public speaking.
+        </p>
+
+        <ol>
+          <li>Speak for one minute alone.</li>
+          <li>Practice in front of a mirror.</li>
+          <li>Speak to one trusted friend.</li>
+          <li>Practice with a small group.</li>
+        </ol>
+
+        Each step gives you an opportunity
+        to learn and become more comfortable.
+      </div>
+
+      <div class="exercise">
+        <strong>Practice:</strong>
+        Write one activity that makes you nervous.
+        Break it into three smaller steps.
+        Complete the easiest step first.
+      </div>
+
+      <button class="btn complete-btn" onclick="completeLesson(5)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+    <!-- LESSON 6 -->
+
+    <article class="lesson" data-lesson="6">
+
+      <span class="lesson-number">LESSON 06</span>
+
+      <h2>Learn to Handle Failure</h2>
+
+      <p>
+        Failure means an attempt did not produce
+        the result you wanted.
+      </p>
+
+      <p>
+        It does not mean you are a failure as a person.
+      </p>
+
+      <h3>What to Do After a Setback</h3>
+
+      <ol>
+        <li>Accept what happened.</li>
+        <li>Allow yourself to feel disappointed.</li>
+        <li>Identify what was within your control.</li>
+        <li>Look for lessons you can use.</li>
+        <li>Choose a practical next step.</li>
+      </ol>
+
+      <div class="example">
+        <strong>Example:</strong>
+
+        <p>
+          You create a website, but very few people visit it.
+        </p>
+
+        <strong>Unhelpful response:</strong>
+        "My website is terrible. I should quit."
+
+        <br><br>
+
+        <strong>Helpful response:</strong>
+        "My website is not reaching many visitors yet.
+        I can improve its content, usability,
+        and promotion strategy."
+      </div>
+
+      <div class="tip">
+        <strong>Remember:</strong>
+        Some situations are outside your control.
+        Learning from setbacks does not mean
+        blaming yourself for everything.
+      </div>
+
+      <div class="exercise">
+        <strong>Practice:</strong>
+        Think about one past setback.
+        Write one lesson you learned
+        and one action you could take differently.
+      </div>
+
+      <button class="btn complete-btn" onclick="completeLesson(6)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+    <!-- LESSON 7 -->
+
+    <article class="lesson" data-lesson="7">
+
+      <span class="lesson-number">LESSON 07</span>
+
+      <h2>Practice Gratitude</h2>
+
+      <p>
+        Gratitude means recognizing and appreciating
+        good things in your life.
+      </p>
+
+      <p>
+        These things can be big or small.
+      </p>
+
+      <h3>Examples of Gratitude</h3>
+
+      <ul>
+        <li>Having someone who supports you.</li>
+        <li>Learning something useful.</li>
+        <li>Enjoying a peaceful moment.</li>
+        <li>Receiving help from a friend.</li>
+        <li>Completing a difficult task.</li>
+      </ul>
+
+      <h3>Simple Gratitude Journal</h3>
+
+      <p>
+        At the end of the day, write:
+      </p>
+
+      <ol>
+        <li>One thing that went well.</li>
+        <li>One person you appreciate.</li>
+        <li>One small thing you enjoyed.</li>
+      </ol>
+
+      <div class="example">
+        <strong>Example journal:</strong>
+
+        <p>
+          Today I learned a new coding concept.
+          My friend helped me understand a problem.
+          I enjoyed spending time outdoors.
+        </p>
+      </div>
+
+      <div class="tip">
+        <strong>Important:</strong>
+        Gratitude does not mean pretending
+        everything is perfect.
+        You can appreciate good things
+        while also recognizing difficulties.
+      </div>
+
+      <div class="exercise">
+        <strong>Practice:</strong>
+        Write three things you appreciate today.
+        Explain why each one matters to you.
+      </div>
+
+      <button class="btn complete-btn" onclick="completeLesson(7)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+    <!-- LESSON 8 -->
+
+    <article class="lesson" data-lesson="8">
+
+      <span class="lesson-number">LESSON 08</span>
+
+      <h2>Manage Stress with a Balanced Mindset</h2>
+
+      <p>
+        Stress is a natural response to pressure
+        or difficult situations.
+      </p>
+
+      <p>
+        Positive thinking alone cannot remove every problem.
+        However, practical coping strategies may help
+        you respond more calmly.
+      </p>
+
+      <h3>Simple Stress Management Strategies</h3>
+
+      <ul>
+        <li>Take short breaks when needed.</li>
+        <li>Break large tasks into smaller parts.</li>
+        <li>Maintain a realistic daily schedule.</li>
+        <li>Spend time doing enjoyable activities.</li>
+        <li>Talk to someone you trust.</li>
+        <li>Pay attention to sleep and rest.</li>
+      </ul>
+
+      <h3>A Simple Calming Exercise</h3>
+
+      <ol>
+        <li>Sit somewhere comfortable.</li>
+        <li>Relax your shoulders.</li>
+        <li>Breathe gently at a comfortable pace.</li>
+        <li>Notice your surroundings.</li>
+        <li>Choose one manageable next action.</li>
+      </ol>
+
+      <div class="example">
+        <strong>Example:</strong>
+
+        <p>
+          You have five assignments to complete.
+        </p>
+
+        <p>
+          Instead of thinking, "I cannot do anything,"
+          list the assignments, identify deadlines,
+          and start with one manageable task.
+        </p>
+      </div>
+
+      <div class="tip">
+        <strong>Note:</strong>
+        If stress feels overwhelming or continues
+        to affect daily life, consider speaking
+        with a qualified mental health professional.
+      </div>
+
+      <div class="exercise">
+        <strong>Practice:</strong>
+        Write one situation that causes stress.
+        Separate what you can control
+        from what you cannot control.
+      </div>
+
+      <button class="btn complete-btn" onclick="completeLesson(8)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+    <!-- LESSON 9 -->
+
+    <article class="lesson" data-lesson="9">
+
+      <span class="lesson-number">LESSON 09</span>
+
+      <h2>Create Positive Daily Habits</h2>
+
+      <p>
+        A positive mindset is something
+        you can practice through everyday actions.
+      </p>
+
+      <h3>Simple Morning Habits</h3>
+
+      <ul>
+        <li>Choose one realistic goal for the day.</li>
+        <li>Remind yourself that mistakes are part of learning.</li>
+        <li>Plan your most important activity.</li>
+        <li>Take a few moments to prepare calmly.</li>
+      </ul>
+
+      <h3>Simple Evening Habits</h3>
+
+      <ul>
+        <li>Review what you completed.</li>
+        <li>Notice one thing you learned.</li>
+        <li>Write one thing you appreciate.</li>
+        <li>Prepare a simple plan for tomorrow.</li>
+      </ul>
+
+      <div class="example">
+        <strong>Example daily routine:</strong>
+
+        <p>
+          Morning: Choose one learning goal.
+        </p>
+
+        <p>
+          Afternoon: Practice the skill for 20 minutes.
+        </p>
+
+        <p>
+          Evening: Write what you learned
+          and what you want to improve.
+        </p>
+      </div>
+
+      <div class="tip">
+        <strong>Remember:</strong>
+        Consistency is more useful than trying
+        to create a perfect routine.
+        Missing one day does not erase your progress.
+      </div>
+
+      <div class="exercise">
+        <strong>Practice:</strong>
+        Choose two small habits you can realistically
+        include in your daily routine.
+      </div>
+
+      <button class="btn complete-btn" onclick="completeLesson(9)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+    <!-- LESSON 10 -->
+
+    <article class="lesson" data-lesson="10">
+
+      <span class="lesson-number">LESSON 10</span>
+
+      <h2>Build Your Personal Mindset Plan</h2>
+
+      <p>
+        You have learned the main ideas
+        behind developing a positive mindset.
+      </p>
+
+      <p>
+        Now it is time to turn those ideas
+        into a practical personal plan.
+      </p>
+
+      <h3>Step 1: Choose a Goal</h3>
+
+      <p>
+        Decide what you want to improve.
+      </p>
+
+      <div class="example">
+        Example:
+        "I want to become more confident
+        when speaking English."
+      </div>
+
+      <h3>Step 2: Identify Your Challenges</h3>
+
+      <p>
+        Think about what makes your goal difficult.
+      </p>
+
+      <div class="example">
+        Example:
+        "I worry about making mistakes."
+      </div>
+
+      <h3>Step 3: Choose Helpful Thoughts</h3>
+
+      <div class="example">
+        Example:
+        "I am learning. Every conversation
+        gives me an opportunity to practice."
+      </div>
+
+      <h3>Step 4: Create Small Actions</h3>
+
+      <ul>
+        <li>Practice speaking for five minutes.</li>
+        <li>Learn three useful words.</li>
+        <li>Speak to one friend.</li>
+        <li>Review one mistake without self-criticism.</li>
+      </ul>
+
+      <h3>Step 5: Review Your Progress</h3>
+
+      <p>
+        At the end of each week, ask yourself:
+      </p>
+
+      <ol>
+        <li>What did I learn?</li>
+        <li>What improved?</li>
+        <li>What was difficult?</li>
+        <li>What will I try next?</li>
+      </ol>
+
+      <div class="exercise">
+        <strong>Final Activity:</strong>
+        Write your own positive mindset plan
+        using the five steps above.
+      </div>
+
+      <button class="btn complete-btn" onclick="completeLesson(10)">
+        Mark Lesson Complete
+      </button>
+
+    </article>
+
+  </section>
+
+  <!-- 7 DAY CHALLENGE -->
+
+  <section class="lesson">
+
+    <span class="lesson-number">PRACTICAL CHALLENGE</span>
+
+    <h2>🌟 Your 7-Day Positive Mindset Challenge</h2>
+
+    <p>
+      Practice one small activity each day.
+      These activities are suggestions,
+      so adjust them to fit your routine.
+    </p>
+
+    <div class="challenge-grid">
+
+      <div class="challenge-day">
+        <h3>Day 1</h3>
+        <p>
+          Write three things you appreciate.
+        </p>
+      </div>
+
+      <div class="challenge-day">
+        <h3>Day 2</h3>
+        <p>
+          Replace one harsh thought
+          with a balanced thought.
+        </p>
+      </div>
+
+      <div class="challenge-day">
+        <h3>Day 3</h3>
+        <p>
+          Learn or practice one small skill.
+        </p>
+      </div>
+
+      <div class="challenge-day">
+        <h3>Day 4</h3>
+        <p>
+          Write down one achievement,
+          even if it seems small.
+        </p>
+      </div>
+
+      <div class="challenge-day">
+        <h3>Day 5</h3>
+        <p>
+          Encourage someone
+          with a kind message.
+        </p>
+      </div>
+
+      <div class="challenge-day">
+        <h3>Day 6</h3>
+        <p>
+          Think about a past mistake
+          and identify what it taught you.
+        </p>
+      </div>
+
+      <div class="challenge-day">
+        <h3>Day 7</h3>
+        <p>
+          Review your progress
+          and create a goal for next week.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- QUIZ -->
+
+  <section class="lesson" id="quizSection">
+
+    <span class="lesson-number">KNOWLEDGE CHECK</span>
+
+    <h2>🧠 Positive Mindset Final Quiz</h2>
+
+    <p>
+      Test what you learned.
+      Select one answer for each question.
+    </p>
+
+    <form id="quizForm">
+
+      <div class="quiz-question">
+        <p>1. What does a positive mindset mean?</p>
+
+        <label>
+          <input type="radio" name="q1" value="a">
+          Never feeling sad
+        </label>
+
+        <label>
+          <input type="radio" name="q1" value="b">
+          Looking for helpful possibilities during challenges
+        </label>
+
+        <label>
+          <input type="radio" name="q1" value="c">
+          Ignoring every problem
+        </label>
+      </div>
+
+      <div class="quiz-question">
+        <p>2. What is a growth mindset?</p>
+
+        <label>
+          <input type="radio" name="q2" value="a">
+          Believing skills cannot improve
+        </label>
+
+        <label>
+          <input type="radio" name="q2" value="b">
+          Avoiding difficult activities
+        </label>
+
+        <label>
+          <input type="radio" name="q2" value="c">
+          Believing abilities can develop through learning
+        </label>
+      </div>
+
+      <div class="quiz-question">
+        <p>3. Which statement shows balanced self-talk?</p>
+
+        <label>
+          <input type="radio" name="q3" value="a">
+          I made a mistake, and I can learn from it
+        </label>
+
+        <label>
+          <input type="radio" name="q3" value="b">
+          I always fail
+        </label>
+
+        <label>
+          <input type="radio" name="q3" value="c">
+          I must be perfect
+        </label>
+      </div>
+
+      <div class="quiz-question">
+        <p>4. What should you do after a setback?</p>
+
+        <label>
+          <input type="radio" name="q4" value="a">
+          Blame yourself forever
+        </label>
+
+        <label>
+          <input type="radio" name="q4" value="b">
+          Reflect and choose a practical next step
+        </label>
+
+        <label>
+          <input type="radio" name="q4" value="c">
+          Never try again
+        </label>
+      </div>
+
+      <div class="quiz-question">
+        <p>5. What does gratitude involve?</p>
+
+        <label>
+          <input type="radio" name="q5" value="a">
+          Pretending problems do not exist
+        </label>
+
+        <label>
+          <input type="radio" name="q5" value="b">
+          Comparing yourself with others
+        </label>
+
+        <label>
+          <input type="radio" name="q5" value="c">
+          Appreciating meaningful things in life
+        </label>
+      </div>
+
+      <div class="quiz-question">
+        <p>6. Which approach helps build confidence?</p>
+
+        <label>
+          <input type="radio" name="q6" value="a">
+          Practicing small achievable steps
+        </label>
+
+        <label>
+          <input type="radio" name="q6" value="b">
+          Avoiding all challenges
+        </label>
+
+        <label>
+          <input type="radio" name="q6" value="c">
+          Waiting until you feel perfect
+        </label>
+      </div>
+
+      <div class="quiz-question">
+        <p>7. What is a useful response to stress?</p>
+
+        <label>
+          <input type="radio" name="q7" value="a">
+          Ignore all responsibilities
+        </label>
+
+        <label>
+          <input type="radio" name="q7" value="b">
+          Break tasks into manageable steps
+        </label>
+
+        <label>
+          <input type="radio" name="q7" value="c">
+          Blame yourself
+        </label>
+      </div>
+
+      <div class="quiz-question">
+        <p>8. Which statement is correct?</p>
+
+        <label>
+          <input type="radio" name="q8" value="a">
+          Positive people never have problems
+        </label>
+
+        <label>
+          <input type="radio" name="q8" value="b">
+          Negative feelings must always be ignored
+        </label>
+
+        <label>
+          <input type="radio" name="q8" value="c">
+          Positive thinking can include accepting difficult emotions
+        </label>
+      </div>
+
+      <div class="quiz-question">
+        <p>9. What is a useful daily habit?</p>
+
+        <label>
+          <input type="radio" name="q9" value="a">
+          Reviewing progress and learning
+        </label>
+
+        <label>
+          <input type="radio" name="q9" value="b">
+          Constantly criticizing yourself
+        </label>
+
+        <label>
+          <input type="radio" name="q9" value="c">
+          Comparing every achievement with others
+        </label>
+      </div>
+
+      <div class="quiz-question">
+        <p>10. What should a personal mindset plan include?</p>
+
+        <label>
+          <input type="radio" name="q10" value="a">
+          Only big dreams
+        </label>
+
+        <label>
+          <input type="radio" name="q10" value="b">
+          Goals, practical actions, and progress reviews
+        </label>
+
+        <label>
+          <input type="radio" name="q10" value="c">
+          A promise to never make mistakes
+        </label>
+      </div>
+
+      <button type="submit" class="btn">
+        Submit Quiz
+      </button>
+
+    </form>
+
+    <div id="quizResult" aria-live="polite"></div>
+
+  </section>
+
+  <!-- CERTIFICATE -->
+
+  <section class="certificate" id="certificateSection">
+
+    <h2>🏆 Course Completion Certificate</h2>
+
+    <p>
+      Complete all 10 lessons and score at least
+      7 out of 10 on the quiz to unlock
+      your course completion certificate.
+    </p>
+
+    <input
+      type="text"
+      id="studentName"
+      placeholder="Enter your full name"
+      maxlength="70"
+      aria-label="Your full name"
+    >
+
+    <br>
+
+    <button class="btn" onclick="generateCertificate()">
+      Generate Certificate
+    </button>
+
+    <p id="certificateMessage" aria-live="polite"></p>
+
+    <div id="certificateOutput">
+
+      <h3>Certificate of Completion</h3>
+
+      <p>This certificate is proudly presented to</p>
+
+      <h2 id="certName"></h2>
+
+      <p>
+        For successfully completing the
+      </p>
+
+      <h3>Positive Mindset Masterclass</h3>
+
+      <p>
+        Including all 10 lessons and
+        the final knowledge assessment.
+      </p>
+
+      <p id="certDate"></p>
+
+      <p><strong>Mindset Academy</strong></p>
+
+      <p style="font-size:12px;color:#64748b">
+        Self-issued learning certificate.
+        Not an accredited qualification.
+      </p>
+
+      <button class="btn" onclick="window.print()">
+        Print Certificate
+      </button>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+
+  <h3>🌱 Mindset Academy</h3>
+
+  <p>
+    Learn Every Day. Grow Step by Step.
+  </p>
+
+  <p>
+    © 2027 Mindset Academy. All rights reserved.
+  </p>
+
+</footer>
+
+<script>
+const TOTAL_LESSONS = 10;
+
+const correctAnswers = {
+  q1: "b",
+  q2: "c",
+  q3: "a",
+  q4: "b",
+  q5: "c",
+  q6: "a",
+  q7: "b",
+  q8: "c",
+  q9: "a",
+  q10: "b"
+};
+
+const STORAGE_KEY = "positiveMindsetCourseV1";
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(STORAGE_KEY)
+    );
+
+    if (!saved || typeof saved !== "object") {
+      return { lessons: [], quizPassed: false };
+    }
+
+    return {
+      lessons: Array.isArray(saved.lessons)
+        ? saved.lessons.filter(
+            n => Number.isInteger(n) &&
+            n >= 1 &&
+            n <= TOTAL_LESSONS
+          )
+        : [],
+      quizPassed: saved.quizPassed === true
+    };
+  } catch (error) {
+    return { lessons: [], quizPassed: false };
+  }
+}
+
+let progress = loadProgress();
+
+function saveProgress() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(progress)
+    );
+  } catch (error) {
+    console.warn("Progress could not be saved.");
+  }
+}
+
+function completeLesson(number) {
+  if (!progress.lessons.includes(number)) {
+    progress.lessons.push(number);
+  }
+
+  saveProgress();
+  updateProgress();
+}
+
+function updateProgress() {
+  const count = new Set(progress.lessons).size;
+  const percent = (count / TOTAL_LESSONS) * 100;
+
+  document.getElementById("progressText").textContent =
+    `${count} of ${TOTAL_LESSONS} lessons completed (${percent}%)`;
+
+  document.getElementById("progressFill").style.width =
+    percent + "%";
+
+  document.querySelectorAll(".lesson[data-lesson]")
+    .forEach(lesson => {
+      const number = Number(lesson.dataset.lesson);
+      const button = lesson.querySelector(".complete-btn");
+
+      if (progress.lessons.includes(number)) {
+        button.textContent = "✓ Lesson Completed";
+        button.classList.add("done");
+        button.disabled = true;
+      } else {
+        button.textContent = "Mark Lesson Complete";
+        button.classList.remove("done");
+        button.disabled = false;
+      }
+    });
+}
+
+document.getElementById("quizForm")
+  .addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let score = 0;
+    let unanswered = 0;
+
+    for (const [question, answer] of
+      Object.entries(correctAnswers)) {
+
+      const selected = document.querySelector(
+        `input[name="${question}"]:checked`
+      );
+
+      if (!selected) {
+        unanswered++;
+      } else if (selected.value === answer) {
+        score++;
+      }
+    }
+
+    const result = document.getElementById("quizResult");
+
+    if (unanswered > 0) {
+      result.style.color = "#b45309";
+      result.textContent =
+        `Please answer all questions. ${unanswered} remaining.`;
+      return;
+    }
+
+    if (score >= 7) {
+      progress.quizPassed = true;
+      saveProgress();
+
+      result.style.color = "#15803d";
+      result.textContent =
+        `🎉 Excellent! You scored ${score}/10. ` +
+        "You passed the quiz!";
+    } else {
+      result.style.color = "#dc2626";
+      result.textContent =
+        `You scored ${score}/10. ` +
+        "Review the lessons and try again. " +
+        "You need 7 correct answers to pass.";
+    }
+  });
+
+function generateCertificate() {
+  const name = document.getElementById("studentName")
+    .value.trim();
+
+  const message = document.getElementById(
+    "certificateMessage"
+  );
+
+  const completed = new Set(progress.lessons).size;
+
+  document.getElementById("certificateOutput")
+    .style.display = "none";
+
+  if (!name) {
+    message.textContent = "Please enter your name.";
+    return;
+  }
+
+  if (completed < TOTAL_LESSONS) {
+    message.textContent =
+      `Complete all lessons first. ` +
+      `${completed}/${TOTAL_LESSONS} completed.`;
+    return;
+  }
+
+  if (!progress.quizPassed) {
+    message.textContent =
+      "Pass the final quiz with at least 7/10 first.";
+    return;
+  }
+
+  document.getElementById("certName")
+    .textContent = name;
+
+  document.getElementById("certDate")
+    .textContent =
+      "Completion Date: " +
+      new Date().toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+
+  message.textContent =
+    "Congratulations! Your certificate is ready.";
+
+  message.style.color = "#15803d";
+
+  document.getElementById("certificateOutput")
+    .style.display = "block";
+
+  document.getElementById("certificateOutput")
+    .scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>
